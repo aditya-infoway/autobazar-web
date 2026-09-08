@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: 'Inter', system-ui, 'Segoe UI', sans-serif !important;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-50 text-ink;
+    font-family: 'Inter', system-ui, 'Segoe UI', sans-serif !important;
+    overflow-x: hidden;
+    min-height: 100dvh;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+
+  :root {
+    --safe-area-top: env(safe-area-inset-top, 0px);
+    --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+    --mobile-dock-space: calc(5.5rem + var(--safe-area-bottom));
+  }
+
+  .app-header {
+    padding-top: var(--safe-area-top);
+  }
+
+  .app-header-spacer {
+    height: calc(72px + var(--safe-area-top));
+  }
+
+  :root {
+    --app-header-bar: 72px;
+    --safe-area-top: env(safe-area-inset-top, 0px);
+    --app-header-total: calc(var(--app-header-bar) + var(--safe-area-top));
+  }
+
+  .capacitor-ios {
+    --safe-area-top: env(safe-area-inset-top, 0px);
+    --app-header-total: calc(var(--app-header-bar) + var(--safe-area-top));
+  }
+
+  @media (min-width: 1024px) {
+    :root {
+      --app-header-bar: 80px;
+    }
+
+    .capacitor-ios {
+      --app-header-total: calc(var(--app-header-bar) + var(--safe-area-top));
+    }
+  }
+
+  img,
+  video,
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Thin scrollbars (Chrome/Edge/Safari/Firefox) */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, 0.55) transparent;
+    /* slate-500-ish */
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.55);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    /* creates a thinner thumb */
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 0.75);
+    background-clip: content-box;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Poppins', 'Inter', system-ui, sans-serif !important;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  p,
+  span,
+  div,
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  label,
+  li,
+  ul,
+  ol {
+    font-family: 'Inter', system-ui, 'Segoe UI', sans-serif !important;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-blue to-primary-blue-end text-white px-6 py-2.5 rounded-xl font-semibold shadow-md shadow-primary-blue/25 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-300;
+  }
+
+  .btn-secondary {
+    @apply bg-gradient-to-r from-primary-red to-primary-red-end text-white px-6 py-2.5 rounded-xl font-semibold shadow-md shadow-primary-red/20 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-300;
+  }
+
+  /* Custom shadows: @apply cannot mix theme shadow-* with hover: reliably */
+  .card-hover {
+    @apply rounded-2xl transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.01];
+    box-shadow:
+      0 10px 40px -10px rgba(15, 23, 42, 0.12),
+      0 4px 12px -4px rgba(15, 23, 42, 0.08);
+  }
+
+  .card-hover:hover {
+    box-shadow:
+      0 25px 50px -12px rgba(0, 0, 0, 0.15),
+      0 10px 20px -10px rgba(0, 0, 0, 0.1);
+  }
+
+  .card-premium {
+    @apply rounded-2xl border border-gray-100/80 bg-white transition-all duration-300 ease-out hover:-translate-y-0.5;
+    box-shadow:
+      0 10px 40px -10px rgba(15, 23, 42, 0.12),
+      0 4px 12px -4px rgba(15, 23, 42, 0.08);
+  }
+
+  .card-premium:hover {
+    box-shadow:
+      0 25px 50px -12px rgba(0, 0, 0, 0.15),
+      0 10px 20px -10px rgba(0, 0, 0, 0.1);
+  }
+
+  .media-cover {
+    @apply h-full w-full object-cover object-center;
+  }
+
+  .slider-nav-btn {
+    @apply flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/90 text-primary-blue backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:bg-white active:scale-95 sm:h-11 sm:w-11;
+    box-shadow:
+      0 10px 40px -10px rgba(15, 23, 42, 0.12),
+      0 4px 12px -4px rgba(15, 23, 42, 0.08);
+  }
+
+  .slider-nav-btn:hover {
+    box-shadow:
+      0 25px 50px -12px rgba(0, 0, 0, 0.15),
+      0 10px 20px -10px rgba(0, 0, 0, 0.1);
+  }
+
+  .tab-active {
+    @apply border-primary-blue text-primary-blue font-semibold max-sm:border-b-0 sm:border-b-2;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .page-container {
+    @apply container mx-auto w-full max-w-7xl px-3 sm:px-4 md:px-6;
+  }
+
+  .responsive-table-wrap {
+    @apply -mx-3 sm:mx-0 overflow-x-auto scrollbar-hide;
+  }
+
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px] touch-manipulation;
+  }
+
+  .app-header {
+    padding-top: var(--safe-area-top);
+  }
+
+  .app-header-spacer {
+    height: var(--app-header-total);
+    flex-shrink: 0;
+  }
+
+  /* @media (min-width: 1024px) {
+    .app-header-spacer {
+      display: none;
+    }
+  } */
+
+  .sticky-below-header {
+    top: var(--app-header-total);
+  }
+
+  @media (min-width: 1024px) {
+    .sticky-below-header {
+      top: var(--app-header-bar);
+    }
+  }
+
+  .fixed-below-header {
+    top: var(--app-header-total);
+  }
+
+  /* Improved responsive typography */
+  @media (max-width: 640px) {
+
+    h1,
+    .text-h1,
+    .text-h1-lg {
+      font-size: clamp(24px, 6vw, 36px);
+      line-height: 1.3;
+    }
+
+    h2,
+    .text-h2,
+    .text-h2-lg {
+      font-size: clamp(20px, 5.5vw, 28px);
+      line-height: 1.4;
+    }
+
+    h3,
+    .text-h3,
+    .text-h3-lg {
+      font-size: clamp(16px, 4vw, 22px);
+      line-height: 1.5;
+    }
+  }
+
+  /* APK Safe Area Inset Handling */
+  @supports (padding: max(0px)) {
+    .app-header {
+      padding-top: max(var(--safe-area-top, 0px), 0px);
+    }
+  }
+
+  /* Ensure proper spacing below fixed header on all devices */
+  main {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Better mobile responsiveness for padding */
+  .container {
+    @apply px-3 sm:px-4 md:px-6 lg:px-8;
+  }
+}

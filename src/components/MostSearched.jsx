@@ -1,0 +1,218 @@
+import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import { FaArrowRight } from 'react-icons/fa'
+import SafeImage from './ui/SafeImage'
+import { useCategory } from '../context/CategoryContext'
+import ViewAllButton from './ui/ViewAllButton'
+import SectionHeading from './ui/SectionHeading'
+
+const MostSearched = () => {
+  const { selectedCategory } = useCategory()
+  
+  const categoryTabs = {
+    Bike: {
+      title: 'The most Searched Bike',
+      tabs: ['SCOOTERS', 'BEST MILEAGE BIKES', 'SPORTS', 'CRUISERS'],
+      defaultTab: 'SCOOTERS'
+    },
+    Car: {
+      title: 'The most Searched Cars',
+      tabs: ['HATCHBACK', 'SUV', 'SEDAN', 'LUXURY'],
+      defaultTab: 'HATCHBACK'
+    },
+    Tractor: {
+      title: 'The most Searched Tractors',
+      tabs: ['COMPACT', 'UTILITY', 'ROW CROP', 'ORCHARD'],
+      defaultTab: 'COMPACT'
+    },
+    EV: {
+      title: 'The most Searched EVs',
+      tabs: ['E-BIKES', 'E-SCOOTERS', 'E-CARS', 'E-TRUCKS'],
+      defaultTab: 'E-BIKES'
+    }
+  }
+
+  const [activeTab, setActiveTab] = useState(categoryTabs[selectedCategory]?.defaultTab || 'SCOOTERS')
+  const currentCategoryData = categoryTabs[selectedCategory] || categoryTabs.Bike
+
+ const vehicles = {
+    'SCOOTERS': [
+        { name: 'Suzuki Access 125', price: '₹ 1,03,419', image: 'https://cdn.bikedekho.com/processedimages/suzuki/2025-access-125/source/2025-access-12568a80430441e1.jpg?tr=w-360' },
+        { name: 'Honda Activa 6G', price: '₹ 75,000', image: 'https://cdn.bikedekho.com/processedimages/honda/activa-6g/source/activa-6g68a6fb7b20bd3.jpg?tr=w-360' },
+        { name: 'TVS Jupiter', price: '₹ 68,000', image: 'https://cdn.bikedekho.com/processedimages/tvs/jupiter/source/jupiter68c8080e2422c.jpg?tr=w-360'}//imgd.aeplcdn.net/1360x720/n/cw/ec/39841/jupiter-right-side-viewfe.webp?isig=0&q=80' },
+    ],
+    'BEST MILEAGE BIKES': [
+        { name: 'Hero Splendor Plus', price: '₹ 75,000', image: 'https://cdn.bikedekho.com/processedimages/hero-motocorp/hero-motocorp-splendor/source/hero-motocorp-splendor68a6fbffe9b01.jpg?tr=w-360' },
+        { name: 'Bajaj Platina', price: '₹ 65,000', image: 'https://cdn.bikedekho.com/processedimages/bajaj/pulsar-125/source/pulsar-12568a6c4ea16bb2.jpg?tr=w-360' },
+        { name: 'TVS Radeon', price: '₹ 60,000', image: 'https://cdn.bikedekho.com/processedimages/tvs/raider/source/raider68b7fd149e32c.jpg?tr=w-360' },
+    ],
+    'SPORTS': [
+        { name: 'Yamaha R15', price: '₹ 1,80,000', image: 'https://cdn.bikedekho.com/processedimages/kawasaki/kawasaki-ninja-zx-10r/source/kawasaki-ninja-zx-10r68e8e427b3819.jpg?tr=w-360' },
+        { name: 'KTM RC 200', price: '₹ 2,00,000', image: 'https://cdn.bikedekho.com/processedimages/yamaha/mt-15-v2/source/mt-15-v26911d208c13e4.jpg?tr=w-360' },
+        { name: 'Bajaj Pulsar', price: '₹ 1,20,000', image: 'https://cdn.bikedekho.com/processedimages/bajaj/pulsar-n160/source/pulsar-n16068d236047cb91.jpg?tr=w-360' },
+    ],
+    'CRUISERS': [
+        { name: 'Royal Enfield Classic', price: '₹ 2,00,000', image: 'https://cdn.bikedekho.com/processedimages/royal-enfield/roadstar/source/roadstar68c28d299fba9.jpg?tr=w-360' },
+        { name: 'Bajaj Avenger', price: '₹ 1,50,000', image: 'https://cdn.bikedekho.com/processedimages/tvs/retron/source/retron68d3dde65c4d2.jpg?tr=w-360' },
+        { name: 'Java 42', price: '₹ 1,80,000', image: 'https://cdn.bikedekho.com/processedimages/jawa-motorcycles/42-bobber/source/42-bobber68d26def56b31.jpg?tr=w-360' },
+    ],
+    'HATCHBACK': [
+        { name: 'Maruti Swift', price: '₹ 5.73 Lakh', image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/Maruti/Swift/9226/1755777061785/front-left-side-47.jpg?tr=w-300' },
+        { name: 'Hyundai i20', price: '₹ 7.04 Lakh', image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/Hyundai/i20/11092/1755774177956/front-left-side-47.jpg?tr=w-664' },
+        { name: 'Tata Altroz', price: '₹ 6.00 Lakh', image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/Tata/Tiago/10655/1755865829664/front-left-side-47.jpg?tr=w-300' },
+    ],
+    'SUV': [
+        { name: 'Hyundai Creta', price: '₹ 10.73 Lakh', image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/Hyundai/Venue/12694/1763035052031/front-left-side-47.jpg?tr=w-300' },
+        { name: 'Tata Nexon', price: '₹ 7.32 Lakh', image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/Tata/Sierra/12271/1765181428462/front-left-side-47.jpg?tr=w-300' },
+        { name: 'Mahindra XUV300', price: '₹ 7.99 Lakh', image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/Mahindra/Bolero/10754/1761635045988/front-left-side-47.jpg?tr=w-300' },
+    ],
+    'SEDAN': [
+        { name: 'Honda City', price: '₹ 11.71 Lakh', image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/Skoda/Slavia/11810/1762938173534/front-left-side-47.jpg?tr=w-300' },
+        { name: 'Hyundai Verna', price: '₹ 10.69 Lakh', image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/Hyundai/Verna/8703/1755774556647/front-left-side-47.jpg?tr=w-300' },
+        { name: 'Maruti Dzire', price: '₹ 6.26 Lakh', image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/Maruti/Dzire/11387/1758802554630/front-left-side-47.jpg?tr=w-300' },
+    ],
+    'LUXURY': [
+        { name: 'BMW 3 Series', price: '₹ 43.60 Lakh', image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/BMW/M5/11821/1762779160108/front-left-side-47.jpg?tr=w-300' },
+        { name: 'Mercedes C-Class', price: '₹ 44.50 Lakh', image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/Mercedes-Benz/G-Class/10258/1763533134182/front-left-side-47.jpg?tr=w-664' },
+        { name: 'Audi A4', price: '₹ 46.25 Lakh', image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/Audi/A4/10548/1757137106350/front-left-side-47.jpg?impolicy=resize&imwidth=480' },
+    ],
+    'COMPACT': [
+      { name: 'Mahindra 265 DI', price: '₹ 6.50 Lakh', image: 'https://assets.tractorjunction.com/tractor-junction/assets/images/upload/241-di-maha-shakti-1632209992.webp?width=694&height=404' },
+      { name: 'John Deere 5105', price: '₹ 12.50 Lakh', image: 'https://assets.tractorjunction.com/tractor-junction/assets/images/upload/5310-4wd-1632222789.webp?width=347&height=202' },
+        { name: 'Sonalika DI 60', price: '₹ 7.80 Lakh', image: 'https://assets.tractorjunction.com/tractor-junction/assets/images/upload/745-di-iii-sikander-1631526194.webp?width=347&height=202' },
+    ],
+    'UTILITY': [
+      { name: 'Mahindra 265 DI', price: '₹ 6.50 Lakh', image: 'https://assets.tractorjunction.com/tractor-junction/assets/images/upload/241-di-maha-shakti-1632209992.webp?width=694&height=404' },
+      { name: 'John Deere 5105', price: '₹ 12.50 Lakh', image: 'https://assets.tractorjunction.com/tractor-junction/assets/images/upload/5310-4wd-1632222789.webp?width=347&height=202' },
+        { name: 'Sonalika DI 60', price: '₹ 7.80 Lakh', image: 'https://assets.tractorjunction.com/tractor-junction/assets/images/upload/745-di-iii-sikander-1631526194.webp?width=347&height=202' },
+    ],
+    'ROW CROP': [
+      { name: 'Mahindra 265 DI', price: '₹ 6.50 Lakh', image: 'https://assets.tractorjunction.com/tractor-junction/assets/images/upload/241-di-maha-shakti-1632209992.webp?width=694&height=404' },
+      { name: 'John Deere 5105', price: '₹ 12.50 Lakh', image: 'https://assets.tractorjunction.com/tractor-junction/assets/images/upload/5310-4wd-1632222789.webp?width=347&height=202' },
+      { name: 'Sonalika DI 60', price: '₹ 7.80 Lakh', image: 'https://assets.tractorjunction.com/tractor-junction/assets/images/upload/745-di-iii-sikander-1631526194.webp?width=347&height=202' },
+  ],
+    'ORCHARD': [
+      { name: 'Mahindra 265 DI', price: '₹ 6.50 Lakh', image: 'https://assets.tractorjunction.com/tractor-junction/assets/images/upload/241-di-maha-shakti-1632209992.webp?width=694&height=404' },
+      { name: 'John Deere 5105', price: '₹ 12.50 Lakh', image: 'https://assets.tractorjunction.com/tractor-junction/assets/images/upload/5310-4wd-1632222789.webp?width=347&height=202' },
+      { name: 'Sonalika DI 60', price: '₹ 7.80 Lakh', image: 'https://assets.tractorjunction.com/tractor-junction/assets/images/upload/745-di-iii-sikander-1631526194.webp?width=347&height=202' },
+  ],
+    'E-BIKES': [
+        { name: 'Hero Electric Optima', price: '₹ 75,000', image: 'https://cdn.bikedekho.com/processedimages/ola-electric/ola-electric-bike/source/ola-electric-bike68da2a3905058.jpg?tr=w-360' },
+        { name: 'Ather 450X', price: '₹ 1.38 Lakh', image: 'https://cdn.bikedekho.com/processedimages/honda/activa-electric/source/activa-electric68ce3ab3c7624.jpg' },
+        { name: 'Ola S1 Pro', price: '₹ 1.30 Lakh', image: 'https://cdn.bikedekho.com/processedimages/vida/vx2/source/vx268d1139c16533.jpg' },
+    ],
+    'E-SCOOTERS': [
+          { name: 'TVS iQube', price: '₹ 1.17 Lakh', image: 'https://cdn.bikedekho.com/processedimages/tvs/iqube-electric/source/iqube-electric68a806fdb536c.jpg' },
+          { name: 'Bajaj Chetak', price: '₹ 1.15 Lakh', image: 'https://cdn.bikedekho.com/processedimages/ather-energy/2025-450x/source/2025-450x68a6c30d69e5f.jpg' },
+          { name: 'Hero Electric Flash', price: '₹ 85,000', image: 'https://imgd.aeplcdn.net/1360x720/n/cw/ec/46124/hero-flash-lx-right-side-view.webp?isig=0&q=80' },
+      ],
+    'E-CARS': [
+        { name: 'Tata Nexon EV', price: '₹ 14.49 Lakh', image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/MG/Cyberster/12221/1758802623039/front-left-side-47.jpg?tr=w-664' },
+        { name: 'MG Comet EV', price: '₹ 7.98 Lakh', image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/MG/Comet-EV/11556/1755844102300/front-left-side-47.jpg?tr=w-664' },
+        { name: 'Hyundai Kona EV', price: '₹ 23.84 Lakh', image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/Tata/Harrier-EV/9564/1759821423250/front-left-side-47.jpg?tr=w-664' },
+    ],
+
+    'AUTO RICKSHAW': [
+        { name: 'Bajaj Auto Rickshaw', price: '₹ 2.50 Lakh', image: 'https://images.carDekho.com/web/images/bajaj/re-apc/2025/1/bajaj-re-apc-1.jpg' },
+        { name: 'Piaggio Ape', price: '₹ 2.80 Lakh', image: 'https://images.carDekho.com/web/images/piaggio/ape-dx/2025/1/piaggio-ape-dx-1.jpg' },
+        { name: 'Mahindra Alfa', price: '₹ 2.60 Lakh', image: 'https://images.carDekho.com/web/images/mahindra/alfa/2025/1/mahindra-alfa-1.jpg' },
+    ],
+    'GOODS CARRIER': [
+        { name: 'Bajaj Maxima', price: '₹ 3.20 Lakh', image: 'https://images.carDekho.com/web/images/bajaj/maxima-c/2025/1/bajaj-maxima-c-1.jpg' },
+        { name: 'Piaggio Ape Xtra', price: '₹ 3.50 Lakh', image: 'https://images.carDekho.com/web/images/piaggio/ape-xtra/2025/1/piaggio-ape-xtra-1.jpg' },
+        { name: 'Mahindra Champion', price: '₹ 3.00 Lakh', image: 'https://images.carDekho.com/web/images/mahindra/champion-plus-cng/2025/1/mahindra-champion-plus-cng-1.jpg' },
+    ],
+    'PASSENGER': [
+        { name: 'Bajaj RE', price: '₹ 2.40 Lakh', image: 'https://images.carDekho.com/web/images/bajaj/re-ps/2025/1/bajaj-re-ps-1.jpg' },
+        { name: 'TVS King', price: '₹ 2.30 Lakh', image: 'https://images.carDekho.com/web/images/tvs/king-deluxe/2025/1/tvs-king-deluxe-1.jpg' },
+        { name: 'Mahindra Alfa Plus', price: '₹ 2.70 Lakh', image: 'https://images.carDekho.com/web/images/mahindra/alfa-plus/2025/1/mahindra-alfa-plus-1.jpg' },
+    ],
+    'ELECTRIC': [
+        { name: 'Mahindra Treo', price: '₹ 2.50 Lakh', image: 'https://images.carDekho.com/web/images/mahindra/treo-zor/2025/1/mahindra-treo-zor-1.jpg' },
+        { name: 'Piaggio Ape E', price: '₹ 2.80 Lakh', image: 'https://images.carDekho.com/web/images/piaggio/ape-e-city/2025/1/piaggio-ape-e-city-1.jpg' },
+        { name: 'Bajaj RE Electric', price: '₹ 2.60 Lakh', image: 'https://images.carDekho.com/web/images/bajaj/re-e-4s/2025/1/bajaj-re-e-4s-1.jpg' },
+    ]
+};
+
+
+  // Update active tab when category changes
+  useEffect(() => {
+    if (selectedCategory && categoryTabs[selectedCategory]) {
+      setActiveTab(categoryTabs[selectedCategory].defaultTab)
+    }
+  }, [selectedCategory])
+
+  const currentVehicles = vehicles[activeTab] || vehicles['SCOOTERS']
+
+  return (
+    <section className="py-2 sm:py-4 px-0">
+      <div className="flex flex-row justify-between items-center mb-4 sm:mb-6 gap-4">
+        <SectionHeading className="leading-snug">
+          {currentCategoryData.title}
+        </SectionHeading>
+        <ViewAllButton 
+          to={`/vehicles?type=${selectedCategory || 'Car'}`}
+          label={`View All ${selectedCategory === 'Bike' ? 'Bikes' : selectedCategory === 'Car' ? 'Cars' : 'Vehicles'}`}
+        />
+      </div>
+      
+      {/* Tabs — scroll horizontally on mobile */}
+      <div className="-mx-1 mb-5 sm:mb-6">
+        <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-1 px-1 sm:flex-wrap sm:gap-3 sm:overflow-visible">
+          {currentCategoryData.tabs.map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              onClick={() => setActiveTab(tab)}
+              className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-[11px] font-bold uppercase tracking-wide transition-all duration-300 touch-manipulation sm:px-4 sm:py-2 sm:text-body sm:normal-case sm:tracking-normal sm:rounded-none ${
+                activeTab === tab
+                  ? 'bg-primary-blue text-white shadow-md max-sm:!border-b-0 tab-active sm:bg-transparent sm:text-primary-blue sm:shadow-none'
+                  : 'bg-gray-100 text-gray-600 ring-1 ring-gray-200/80 sm:ring-0 sm:bg-transparent hover:text-primary-blue'
+              }`}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Vehicles — horizontal scroll, card width fits phone */}
+      <div className="flex gap-4 overflow-x-auto pb-3 -mx-1 px-1 scrollbar-hide snap-x snap-mandatory">
+        {currentVehicles.map((vehicle, index) => {
+          const vehicleSlug = vehicle.name.toLowerCase().replace(/\s+/g, '-')
+          const categoryType = selectedCategory || 'Car'
+          return (
+          <Link
+            key={index}
+            to={`/vehicle/${categoryType.toLowerCase()}/${vehicleSlug}`}
+            className="flex-shrink-0 w-[min(18rem,85vw)] snap-start bg-white rounded-xl shadow-elevated overflow-hidden card-hover cursor-pointer group border border-gray-100/90 ring-1 ring-black/5 transition-all duration-300 hover:shadow-elevated-lg touch-manipulation"
+          >
+            <div className="relative h-44 sm:h-52 overflow-hidden bg-gray-100">
+              <SafeImage
+                src={vehicle.image}
+                alt={vehicle.name}
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+            </div>
+            <div className="p-4 sm:p-6">
+              <h3 className="text-base sm:text-h3-lg text-gray-800 mb-1.5 group-hover:text-primary-blue transition-colors font-semibold leading-snug line-clamp-2">
+                {vehicle.name}
+              </h3>
+              <p className="text-lg sm:text-xl font-bold text-primary-red mb-0.5">{vehicle.price}</p>
+              <p className="text-xs sm:text-body text-gray-600 mb-3">on Road Price, city</p>
+              <span 
+                className="block w-full text-center bg-primary-red text-white text-sm py-2.5 rounded-xl font-semibold group-hover:bg-primary-blue transition-all duration-300"
+              >
+                See Details
+              </span>
+            </div>
+          </Link>
+          )
+        })}
+      </div>
+
+    </section>
+  )
+}
+
+export default MostSearched

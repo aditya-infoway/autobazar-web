@@ -1,0 +1,304 @@
+import { useState, useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
+import { FaChevronLeft, FaChevronRight } from 'react-icons/fa'
+import { useCategory } from '../context/CategoryContext'
+import SafeImage from './ui/SafeImage'
+import ViewAllButton from './ui/ViewAllButton'
+import SectionHeading from './ui/SectionHeading'
+
+const CompareBikes = () => {
+  const { selectedCategory } = useCategory()
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const sliderRef = useRef(null)
+
+  const categoryData = {
+    Bike: {
+      title: 'Compare Bikes',
+      comparisons: [
+        {
+          vehicle1: {
+            brand: 'Royal Enfield',
+            name: 'Hunter 350',
+            price: '₹ 1,00,000',
+            owner: 'Ownerd',
+            image: 'https://cdn.bikedekho.com/processedimages/royal-enfield/roadstar/source/roadstar68c28d299fba9.jpg?tr=w-360'
+          },
+          vehicle2: {
+            brand: 'Yamaha',
+            name: 'XSR 155',
+            price: '₹ 1,05,000',
+            owner: 'Ownerd',
+            image: 'https://cdn.bikedekho.com/processedimages/yamaha/mt-15-v2/source/mt-15-v26911d208c13e4.jpg?tr=w-360'
+          }
+        },
+        {
+          vehicle1: {
+            brand: 'Honda',
+            name: 'CB350',
+            price: '₹ 1,90,000',
+            owner: 'Ownerd',
+            image: 'https://cdn.bikedekho.com/processedimages/honda/activa-6g/source/activa-6g68a6fb7b20bd3.jpg?tr=w-360'
+          },
+          vehicle2: {
+            brand: 'Bajaj',
+            name: 'Dominar 400',
+            price: '₹ 2,20,000',
+            owner: 'Ownerd',
+            image: 'https://cdn.bikedekho.com/processedimages/bajaj/pulsar-n160/source/pulsar-n16068d236047cb91.jpg?tr=w-360'
+          }
+        }
+      ]
+    },
+    Car: {
+      title: 'Compare Cars',
+      comparisons: [
+        {
+          vehicle1: {
+            brand: 'Maruti',
+            name: 'Swift',
+            price: '₹ 5.73 Lakh',
+            owner: 'Ownerd',
+            image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/Maruti/Swift/9226/1755777061785/front-left-side-47.jpg?tr=w-300'
+          },
+          vehicle2: {
+            brand: 'Hyundai',
+            name: 'i20',
+            price: '₹ 7.04 Lakh',
+            owner: 'Ownerd',
+            image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/Hyundai/i20/11092/1755774177956/front-left-side-47.jpg?tr=w-664'
+          }
+        },
+        {
+          vehicle1: {
+            brand: 'Tata',
+            name: 'Nexon',
+            price: '₹ 7.32 Lakh',
+            owner: 'Ownerd',
+            image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/Tata/Sierra/12271/1765181428462/front-left-side-47.jpg?tr=w-300'
+          },
+          vehicle2: {
+            brand: 'Mahindra',
+            name: 'XUV300',
+            price: '₹ 7.99 Lakh',
+            owner: 'Ownerd',
+            image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/Mahindra/Bolero/10754/1761635045988/front-left-side-47.jpg?tr=w-300'
+          }
+        }
+      ]
+    },
+    Tractor: {
+      title: 'Compare Tractors',
+      comparisons: [
+        {
+          vehicle1: {
+            brand: 'Mahindra',
+            name: '575 DI',
+            price: '₹ 8.50 Lakh',
+            owner: 'Ownerd',
+            image: 'https://assets.tractorjunction.com/tractor-junction/assets/images/upload/241-di-maha-shakti-1632209992.webp?width=694&height=404'
+          },
+          vehicle2: {
+            brand: 'John Deere',
+            name: '5105',
+            price: '₹ 12.50 Lakh',
+            owner: 'Ownerd',
+            image: 'https://assets.tractorjunction.com/tractor-junction/assets/images/upload/5310-4wd-1632222789.webp?width=347&height=202'
+          }
+        },
+        {
+          vehicle1: {
+            brand: 'Sonalika',
+            name: 'DI 60',
+            price: '₹ 7.80 Lakh',
+            owner: 'Ownerd',
+            image: 'https://assets.tractorjunction.com/tractor-junction/assets/images/upload/745-di-iii-sikander-1631526194.webp?width=347&height=202'
+          },
+          vehicle2: {
+            brand: 'Escorts',
+            name: 'Farmtrac 60',
+            price: '₹ 9.20 Lakh',
+            owner: 'Ownerd',
+            image: 'https://assets.tractorjunction.com/tractor-junction/assets/images/upload/241-di-maha-shakti-1632209992.webp?width=694&height=404'
+          }
+        }
+      ]
+    },
+    EV: {
+      title: 'Compare EVs',
+      comparisons: [
+        {
+          vehicle1: {
+            brand: 'Tata',
+            name: 'Nexon EV',
+            price: '₹ 14.49 Lakh',
+            owner: 'Ownerd',
+            image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/Tata/Harrier-EV/9564/1759821423250/front-left-side-47.jpg?tr=w-664'
+          },
+          vehicle2: {
+            brand: 'MG',
+            name: 'Comet EV',
+            price: '₹ 7.98 Lakh',
+            owner: 'Ownerd',
+            image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/MG/Comet-EV/11556/1755844102300/front-left-side-47.jpg?tr=w-664'
+          }
+        },
+        {
+          vehicle1: {
+            brand: 'Ather',
+            name: '450X',
+            price: '₹ 1.38 Lakh',
+            owner: 'Ownerd',
+            image: 'https://cdn.bikedekho.com/processedimages/honda/activa-electric/source/activa-electric68ce3ab3c7624.jpg'
+          },
+          vehicle2: {
+            brand: 'Ola',
+            name: 'S1 Pro',
+            price: '₹ 1.30 Lakh',
+            owner: 'Ownerd',
+            image: 'https://cdn.bikedekho.com/processedimages/vida/vx2/source/vx268d1139c16533.jpg'
+          }
+        }
+      ]
+    }
+  }
+
+  const currentData = categoryData[selectedCategory] || categoryData.Bike
+  const maxIndex = Math.max(0, currentData.comparisons.length - 1)
+
+  const handlePrev = () => {
+    setCurrentIndex((prev) => (prev === 0 ? maxIndex : prev - 1))
+  }
+
+  const handleNext = () => {
+    setCurrentIndex((prev) => (prev === maxIndex ? 0 : prev + 1))
+  }
+
+  useEffect(() => {
+    setCurrentIndex(0)
+  }, [selectedCategory])
+
+  useEffect(() => {
+    if (sliderRef.current) {
+      const container = sliderRef.current
+      const items = container.children
+      if (items[currentIndex]) {
+        const itemWidth = items[currentIndex].offsetWidth
+        const gap = parseInt(window.getComputedStyle(container).gap) || 16
+        container.scrollTo({
+          left: currentIndex * (itemWidth + gap),
+          behavior: 'smooth'
+        })
+      }
+    }
+  }, [currentIndex])
+
+  return (
+    <section className="py-2 sm:py-4 px-0 select-none overflow-hidden">
+      <div className="flex flex-row justify-between items-center mb-4 sm:mb-6 gap-4">
+        <SectionHeading className="whitespace-nowrap overflow-hidden text-ellipsis">
+          {currentData.title}
+        </SectionHeading>
+        
+        <ViewAllButton 
+          to={`/vehicles?type=${selectedCategory || 'Bike'}`} 
+          label="Compare More" 
+        />
+      </div>
+
+      <div className="flex items-center justify-between border-b border-gray-100 mb-5 sm:mb-8 pb-1 gap-4">
+        <div className="text-xs sm:text-sm font-semibold text-gray-500 pb-1">
+          Find the right option for you
+        </div>
+
+        <div className="flex items-center gap-1.5 shrink-0 pb-1">
+          <button
+            type="button"
+            onClick={handlePrev}
+            className="flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-600 shadow-sm hover:border-primary-blue hover:bg-primary-blue hover:text-white transition-all duration-300"
+          >
+            <FaChevronLeft className="text-[10px] sm:text-xs" />
+          </button>
+          <button
+            type="button"
+            onClick={handleNext}
+            className="flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-600 shadow-sm hover:border-primary-blue hover:bg-primary-blue hover:text-white transition-all duration-300"
+          >
+            <FaChevronRight className="text-[10px] sm:text-xs" />
+          </button>
+        </div>
+      </div>
+
+      <div className="-mx-4 px-4 sm:mx-0 sm:px-0">
+        <div 
+          ref={sliderRef}
+          className="flex items-start gap-4 sm:gap-6 overflow-x-auto sm:overflow-x-hidden scrollbar-hide pb-2 w-full"
+        >
+          {currentData.comparisons.map((comparison, index) => (
+            <div
+              key={index}
+              className="bg-white rounded-xl shadow-md border border-gray-100 p-4 sm:p-6 transition-all duration-300 hover:shadow-lg w-[78vw] sm:w-[380px] md:w-[420px] shrink-0"
+            >
+              <div className="flex items-center justify-between mb-4 sm:mb-6 relative">
+                <div className="flex-1 flex flex-col items-center text-center">
+                  <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-lg mb-2 flex items-center justify-center overflow-hidden bg-gray-50 p-1">
+                    <SafeImage
+                      src={comparison.vehicle1.image}
+                      alt={comparison.vehicle1.name}
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                  <h4 className="text-xs sm:text-sm font-bold text-gray-800 line-clamp-1 w-full px-1">
+                    {comparison.vehicle1.brand}
+                  </h4>
+                </div>
+                
+                <div className="px-2 z-10">
+                  <span className="flex items-center justify-center w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-primary-red/10 text-primary-red text-xs sm:text-sm font-black tracking-wider shadow-sm">
+                    VS
+                  </span>
+                </div>
+                
+                <div className="flex-1 flex flex-col items-center text-center">
+                  <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-lg mb-2 flex items-center justify-center overflow-hidden bg-gray-50 p-1">
+                    <SafeImage
+                      src={comparison.vehicle2.image}
+                      alt={comparison.vehicle2.name}
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                  <h4 className="text-xs sm:text-sm font-bold text-gray-800 line-clamp-1 w-full px-1">
+                    {comparison.vehicle2.brand}
+                  </h4>
+                </div>
+              </div>
+
+              <div className="border-t border-gray-100 pt-3 sm:pt-4">
+                <div className="grid grid-cols-2 gap-2 sm:gap-4 mb-4">
+                  <div className="border-r border-gray-100 pr-1 sm:pr-2">
+                    <p className="text-xs sm:text-sm font-bold text-gray-900 truncate">{comparison.vehicle1.name}</p>
+                    <p className="text-xs sm:text-sm text-primary-red font-bold mt-0.5">{comparison.vehicle1.price}</p>
+                    <p className="text-[10px] sm:text-xs text-gray-400 mt-0.5">{comparison.vehicle1.owner}</p>
+                  </div>
+                  <div className="text-right pl-1 sm:pl-2">
+                    <p className="text-xs sm:text-sm font-bold text-gray-900 truncate">{comparison.vehicle2.name}</p>
+                    <p className="text-xs sm:text-sm text-primary-red font-bold mt-0.5">{comparison.vehicle2.price}</p>
+                    <p className="text-[10px] sm:text-xs text-gray-400 mt-0.5">{comparison.vehicle2.owner}</p>
+                  </div>
+                </div>
+                
+                <Link
+                  to={`/compare?v1=${encodeURIComponent(comparison.vehicle1.name)}&v2=${encodeURIComponent(comparison.vehicle2.name)}&type=${selectedCategory || 'Bike'}`}
+                  className="block w-full text-center rounded-lg bg-primary-blue/5 border border-primary-blue/20 py-2 text-xs sm:text-sm font-bold text-primary-blue hover:bg-primary-blue hover:text-white transition-all duration-300"
+                >
+                  Compare Details
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export default CompareBikes
