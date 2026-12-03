@@ -10,7 +10,8 @@ const Footer = () => {
 
   return (
     <>
-      <section className="bg-white py-16 md:py-14">
+      {/* <section className="bg-#EFF6FF py-16 md:py-14"> */}
+      <section className="bg-[#EFF6FF] py-16 md:py-14">
         <div className="max-w-7xl mx-auto px-6">
 
           <Link to="/" className="flex items-center space-x-2 mb-4">
