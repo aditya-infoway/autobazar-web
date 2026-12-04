@@ -21,6 +21,7 @@ import {
   FaChevronRight,
   FaHeart,
   FaMapMarkerAlt,
+  FaEnvelope,
 } from 'react-icons/fa'
 import { Link, useNavigate } from 'react-router-dom'
 import { getStoredUser } from './AuthModal'
@@ -28,33 +29,20 @@ import LocationPickerModal from './location/LocationPickerModal'
 import SafeImage from './ui/SafeImage'
 import { LOGO_IMAGE_FALLBACK } from '../utils/images'
 
+// Top bar content - replace these placeholders with your real details
+const SUPPORT_PHONE = '+91 00000 00000'
+const SUPPORT_EMAIL = 'support@autobazar.example'
+const TOP_BAR_SLOGAN = 'Find your next vehicle. Buy at your pace.'
+
 const buyLinks = [
-  {
-    label: 'Cars',
-    to: '/vehicles?type=Car',
-    desc: 'Sedans, SUVs & hatchbacks',
-    icon: FaCar,
-  },
-  {
-    label: 'Bikes',
-    to: '/vehicles?type=Bike',
-    desc: 'Motorcycles & scooters',
-    icon: FaMotorcycle,
-  },
-  {
-    label: 'EV',
-    to: '/vehicles?type=EV',
-    desc: 'Electric cars & two-wheelers',
-    icon: FaBolt,
-  },
-  {
-    label: 'Tractors',
-    to: '/vehicles?type=Tractor',
-    desc: 'Farm & utility tractors',
-    icon: FaTractor,
-  },
+  { label: 'Cars', to: '/vehicles?type=Car', desc: 'Sedans, SUVs & hatchbacks', icon: FaCar },
+  { label: 'Bikes', to: '/vehicles?type=Bike', desc: 'Motorcycles & scooters', icon: FaMotorcycle },
+  { label: 'EV', to: '/vehicles?type=EV', desc: 'Electric cars & two-wheelers', icon: FaBolt },
+  { label: 'Tractors', to: '/vehicles?type=Tractor', desc: 'Farm & utility tractors', icon: FaTractor },
 ]
 
+// Kept for later (the Finance menu is currently not shown)
+// eslint-disable-next-line no-unused-vars
 const financeLinks = [
   { label: 'Finance hub', to: '/finance', desc: 'Loans & tools' },
   { label: 'EMI calculator', to: '/finance/emi-calculator', desc: 'Live EMI & breakdown' },
@@ -63,19 +51,42 @@ const financeLinks = [
   { label: 'Running cost', to: '/tools/running-cost', desc: 'Fuel & service TCO' },
 ]
 
-// Icon map for the mobile sidebar's flat link list (desktop nav is untouched)
-const mobileLinkIcons = {
-  home: FaHome,
-  sell: FaTags,
-  compare: FaBalanceScale,
-  popular: FaFire,
-  newLaunches: FaRocket,
-  brands: FaCrown,
-  serviceCenters: FaTools,
-  contact: FaPhoneAlt,
-}
+const moreLinks = [
+  { label: 'Popular', to: '/vehicles/popular', icon: FaFire },
+  { label: 'New launches', to: '/vehicles/new-launches', icon: FaRocket },
+  { label: 'Service centers', to: '/service-centers', icon: FaTools },
+  { label: 'Contact', to: '/contact', icon: FaPhoneAlt },
+]
 
 const LOCATION_STORAGE_KEY = 'autobazar_city'
+
+// Desktop nav link style (plain text, blue on hover)
+const navLink =
+  'rounded-sm px-1 py-2 text-sm font-semibold text-slate-700 transition hover:text-primary-blue xl:px-1.5 xl:text-[15px]'
+
+// Outlined and solid button styles for the right side of the header
+const outlineBtn =
+  'flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 transition hover:bg-blue-50 hover:text-primary-blue xl:text-sm'
+const solidBtn =
+  'flex min-h-10 items-center gap-2 rounded-lg bg-primary-blue px-3.5 text-xs font-bold text-white shadow-md transition hover:brightness-110 xl:text-sm'
+
+// One row of the mobile sidebar
+const MobileLink = ({ to, icon: Icon, label, desc, onClick }) => (
+  <Link
+    to={to}
+    onClick={onClick}
+    className="group flex min-h-12 items-center gap-3 rounded-xl px-2 py-1.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+  >
+    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-blue-50 text-primary-blue transition-colors group-hover:bg-primary-blue group-hover:text-white">
+      <Icon className="text-sm" />
+    </span>
+    <span className="min-w-0 flex-1">
+      <span className="block">{label}</span>
+      {desc && <span className="block truncate text-[11px] font-normal text-slate-400">{desc}</span>}
+    </span>
+    <FaChevronRight className="shrink-0 text-[10px] text-slate-300 transition-colors group-hover:text-primary-blue" />
+  </Link>
+)
 
 const Header = () => {
   const navigate = useNavigate()
@@ -169,162 +180,109 @@ const Header = () => {
 
   return (
     <>
-      <header className="app-header bg-white fixed top-0 left-0 right-0 z-50 shadow-md">
+      <header className="app-header fixed left-0 right-0 top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+        {/* Dark top bar (hidden on phones to save space) */}
+        <div className="hidden h-8 bg-[#060f1e] text-blue-100 sm:block">
+          <div className="mx-auto grid h-full w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-4 text-[11px] font-medium lg:grid-cols-[1fr_auto_1fr] lg:gap-4 lg:text-xs">
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                <FaPhoneAlt aria-hidden="true" className="text-[10px] text-blue-300" />
+                {SUPPORT_PHONE}
+              </span>
+              <span className="hidden items-center gap-1.5 whitespace-nowrap md:inline-flex">
+                <FaEnvelope aria-hidden="true" className="text-[10px] text-blue-300" />
+                {SUPPORT_EMAIL}
+              </span>
+            </div>
+            <p className="hidden text-center font-semibold text-white lg:block">{TOP_BAR_SLOGAN}</p>
+            <nav aria-label="Support links" className="flex items-center justify-end gap-3 whitespace-nowrap">
+              <Link to="/contact" className="hover:text-white hover:underline">Help</Link>
+              <Link to="/contact#faq" className="hover:text-white hover:underline">FAQ</Link>
+              <Link to="/contact" className="hover:text-white hover:underline">Contact Us</Link>
+            </nav>
+          </div>
+        </div>
+
         <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between h-[72px] md:h-20">
-            <Link to="/" className="flex items-center space-x-2 group">
+          <div className="flex h-[72px] items-center justify-between gap-2 md:h-20 lg:gap-3">
+            <Link to="/" className="group flex shrink-0 items-center space-x-2">
               <SafeImage
                 src="/logo-dark.png"
                 alt="Auto Bazar"
                 fallbackSrc={LOGO_IMAGE_FALLBACK}
                 loading="eager"
-                className="h-8 md:h-10 w-auto transition-transform duration-300 group-hover:scale-105"
+                className="h-8 w-auto transition-transform duration-300 group-hover:scale-105 md:h-10"
               />
             </Link>
 
-            <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
-              <Link
-                to="/"
-                className="px-3 py-2 rounded-xl text-body-lg font-semibold text-gray-800 hover:text-primary-blue hover:bg-blue-50/80 transition-all duration-200"
-              >
-                Home
-              </Link>
+            <nav aria-label="Main navigation" className="hidden items-center gap-3 lg:flex xl:gap-5">
+              <Link to="/" className={navLink}>Home</Link>
 
-              <div className="relative group">
-                <button
-                  type="button"
-                  className="flex items-center gap-1 px-3 py-2 rounded-xl text-body-lg font-semibold text-gray-800 hover:text-primary-blue hover:bg-blue-50/80 transition-all duration-200"
-                >
+              <div className="group relative">
+                <button type="button" className={`${navLink} flex items-center gap-1`}>
                   Buy vehicle
                   <FaChevronDown className="text-xs opacity-70" />
                 </button>
-                <div className="absolute left-0 top-full pt-2 w-[min(100vw-2rem,520px)] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                  <div className="rounded-2xl border border-gray-100 bg-white shadow-xl shadow-gray-300/40 p-5 grid grid-cols-2 gap-3">
+                <div className="invisible absolute left-0 top-full z-50 w-[min(100vw-2rem,520px)] pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
+                  <div className="grid grid-cols-2 gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xl shadow-slate-300/40">
                     {buyLinks.map((item) => (
                       <Link
                         key={item.label}
                         to={item.to}
-                        className="rounded-xl p-4 hover:bg-gradient-to-br hover:from-blue-50 hover:to-white border border-transparent hover:border-primary-blue/15 transition-all duration-300 hover:shadow-md hover:-translate-y-0.5"
+                        className="rounded-xl border border-transparent p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary-blue/15 hover:bg-blue-50/60 hover:shadow-md"
                       >
-                        <span className="font-bold text-primary-blue block">
-                          {item.label}
-                        </span>
-                        <span className="text-xs text-gray-500 mt-1 block">
-                          {item.desc}
-                        </span>
+                        <span className="block font-bold text-primary-blue">{item.label}</span>
+                        <span className="mt-1 block text-xs text-gray-500">{item.desc}</span>
                       </Link>
                     ))}
                   </div>
                 </div>
               </div>
 
-              {/* <div className="relative group">
-                <button
-                  type="button"
-                  className="flex items-center gap-1 px-3 py-2 rounded-xl text-body-lg font-semibold text-gray-800 hover:text-primary-blue hover:bg-blue-50/80 transition-all duration-200"
-                >
-                  Finance
-                  <FaChevronDown className="text-xs opacity-70" />
-                </button>
-                <div className="absolute left-0 top-full pt-2 w-72 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                  <div className="rounded-2xl border border-gray-100 bg-white shadow-xl p-2">
-                    {financeLinks.map((item) => (
-                      <Link
-                        key={item.label}
-                        to={item.to}
-                        className="block rounded-xl px-4 py-3 hover:bg-primary-blue hover:text-white transition-colors duration-200"
-                      >
-                        <span className="font-semibold text-sm block">
-                          {item.label}
-                        </span>
-                        <span className="text-xs opacity-80">{item.desc}</span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div> */}
+              <Link to="/sell" className={navLink}>Sell</Link>
+              <Link to="/compare" className={navLink}>Compare</Link>
+              <Link to="/brands" className={navLink}>Brands</Link>
 
-              <Link
-                to="/sell"
-                className="px-3 py-2 rounded-xl text-body-lg font-semibold text-gray-800 hover:text-primary-blue hover:bg-blue-50/80 transition-all duration-200"
-              >
-                Sell
-              </Link>
-              <Link
-                to="/compare"
-                className="px-3 py-2 rounded-xl text-body-lg font-semibold text-gray-800 hover:text-primary-blue hover:bg-blue-50/80 transition-all duration-200"
-              >
-                Compare
-              </Link>
-              <Link
-                to="/brands"
-                className="px-3 py-2 rounded-xl text-body-lg font-semibold text-gray-800 hover:text-primary-blue hover:bg-blue-50/80 transition-all duration-200"
-              >
-                Brands
-              </Link>
-              {/* <Link
-                to="/finance#emi"
-                className="px-3 py-2 rounded-xl text-body-lg font-semibold text-white bg-gradient-to-r from-primary-blue to-primary-blue-end shadow-md shadow-primary-blue/20 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
-              >
-                EMI
-              </Link> */}
-
-              <div className="relative group">
-                <button
-                  type="button"
-                  className="flex items-center gap-1 px-3 py-2 rounded-xl text-body-lg font-semibold text-gray-800 hover:text-primary-blue hover:bg-blue-50/80 transition-all duration-200"
-                >
+              <div className="group relative">
+                <button type="button" className={`${navLink} flex items-center gap-1`}>
                   More
                   <FaChevronDown className="text-xs opacity-70" />
                 </button>
-                <div className="absolute right-0 top-full pt-2 w-52 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                  <div className="rounded-2xl border border-gray-100 bg-white shadow-xl py-2">
-                    <Link
-                      to="/vehicles/popular"
-                      className="block px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 rounded-lg mx-1"
-                    >
-                      Popular
-                    </Link>
-                    <Link
-                      to="/vehicles/new-launches"
-                      className="block px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 rounded-lg mx-1"
-                    >
-                      New launches
-                    </Link>
-                    <Link
-                      to="/service-centers"
-                      className="block px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 rounded-lg mx-1"
-                    >
-                      Service centers
-                    </Link>
-                    <Link
-                      to="/contact"
-                      className="block px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 rounded-lg mx-1"
-                    >
-                      Contact
-                    </Link>
+                <div className="invisible absolute right-0 top-full z-50 w-52 pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
+                  <div className="rounded-xl border border-slate-200 bg-white py-2 shadow-xl">
+                    {moreLinks.map((item) => (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        className="mx-1 block rounded-lg px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-primary-blue"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
                   </div>
                 </div>
               </div>
             </nav>
 
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden items-center gap-2 lg:flex">
               <button
                 type="button"
                 onClick={() => setLocationOpen(true)}
-                className="flex items-center gap-2 rounded-xl px-3.5 py-2.5 font-semibold text-gray-800 hover:text-primary-blue hover:bg-blue-50/80 transition-all duration-200"
+                className={outlineBtn}
                 title="Select location"
               >
                 <FaMapMarkerAlt className="text-primary-blue" />
-                <span className="hidden xl:inline max-w-[100px] truncate">
-                  {selectedCity}
-                </span>
+                <span className="hidden max-w-[100px] truncate xl:inline">{selectedCity}</span>
               </button>
-              <div>
-                <Link to="/wishlist" className="flex items-center gap-2 rounded-xl px-3.5 py-2.5 font-semibold text-gray-800 hover:text-primary-blue hover:bg-blue-50/80 transition-all duration-200">
-                  <FaHeart className="text-xl text-red-500" />
-                </Link>
-              </div>
+
+              <Link
+                to="/wishlist"
+                aria-label="Wishlist"
+                className="grid h-10 w-10 place-items-center rounded-lg transition hover:bg-red-50"
+              >
+                <FaHeart className="text-xl text-red-500" />
+              </Link>
+
               <div className="relative">
                 {user?.verified ? (
                   <>
@@ -334,30 +292,30 @@ const Header = () => {
                         e.preventDefault()
                         setAccountOpen((v) => !v)
                       }}
-                      className="flex items-center gap-2 rounded-xl px-3.5 py-2.5 font-semibold text-gray-800 hover:text-primary-blue hover:bg-blue-50/80 transition-all duration-200"
+                      className={outlineBtn}
                       aria-haspopup="menu"
                       aria-expanded={accountOpen}
                       title="Account"
                     >
-                      <FaUserCircle className="text-xl" />
+                      <FaUserCircle className="text-lg" />
                       <span className="hidden xl:inline">Account</span>
                       <FaChevronDown className="text-xs opacity-70" />
                     </button>
 
                     {accountOpen && (
                       <div
-                        className="absolute right-0 top-full pt-2 z-50"
+                        className="absolute right-0 top-full z-50 pt-2"
                         role="menu"
                         onMouseLeave={() => setAccountOpen(false)}
                       >
-                        <div className="w-56 rounded-2xl border border-gray-100 bg-white shadow-xl py-2">
+                        <div className="w-56 rounded-xl border border-slate-200 bg-white py-2 shadow-xl">
                           <button
                             type="button"
                             onClick={() => {
                               setAccountOpen(false)
                               navigate('/account')
                             }}
-                            className="w-full text-left px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 rounded-lg mx-1"
+                            className="mx-1 w-[calc(100%-0.5rem)] rounded-lg px-4 py-2.5 text-left text-sm font-semibold text-slate-700 hover:bg-gray-50"
                             role="menuitem"
                           >
                             Profile
@@ -365,7 +323,7 @@ const Header = () => {
                           <button
                             type="button"
                             onClick={openVendorRegistration}
-                            className="w-full text-left px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 rounded-lg mx-1 flex items-center gap-2"
+                            className="mx-1 flex w-[calc(100%-0.5rem)] items-center gap-2 rounded-lg px-4 py-2.5 text-left text-sm font-semibold text-slate-700 hover:bg-gray-50"
                             role="menuitem"
                           >
                             <FaStore className="text-primary-blue" />
@@ -374,7 +332,7 @@ const Header = () => {
                           <button
                             type="button"
                             onClick={logout}
-                            className="w-full text-left px-4 py-2.5 text-sm font-semibold text-primary-red hover:bg-red-50 rounded-lg mx-1 flex items-center gap-2"
+                            className="mx-1 flex w-[calc(100%-0.5rem)] items-center gap-2 rounded-lg px-4 py-2.5 text-left text-sm font-semibold text-primary-red hover:bg-red-50"
                             role="menuitem"
                           >
                             <FaSignOutAlt />
@@ -392,30 +350,30 @@ const Header = () => {
                         e.preventDefault()
                         setSignInOpen((v) => !v)
                       }}
-                      className="flex items-center gap-2 rounded-xl px-3.5 py-2.5 font-semibold text-gray-800 hover:text-primary-blue hover:bg-blue-50/80 transition-all duration-200"
+                      className={solidBtn}
                       aria-haspopup="menu"
                       aria-expanded={signInOpen}
                       title="Sign in"
                     >
-                      <FaUserCircle className="text-xl" />
-                      <span className="hidden xl:inline">Sign in</span>
-                      <FaChevronDown className="text-xs opacity-70" />
+                      <FaUserCircle className="text-lg" />
+                      <span>Sign in</span>
+                      <FaChevronDown className="text-xs opacity-80" />
                     </button>
 
                     {signInOpen && (
                       <div
-                        className="absolute right-0 top-full pt-2 z-50"
+                        className="absolute right-0 top-full z-50 pt-2"
                         role="menu"
                         onMouseLeave={() => setSignInOpen(false)}
                       >
-                        <div className="w-56 rounded-2xl border border-gray-100 bg-white shadow-xl py-2">
+                        <div className="w-56 rounded-xl border border-slate-200 bg-white py-2 shadow-xl">
                           <button
                             type="button"
                             onClick={(e) => {
                               setSignInOpen(false)
                               openAuth(e)
                             }}
-                            className="w-full text-left px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 rounded-lg mx-1"
+                            className="mx-1 w-[calc(100%-0.5rem)] rounded-lg px-4 py-2.5 text-left text-sm font-semibold text-slate-700 hover:bg-gray-50"
                             role="menuitem"
                           >
                             Sign in
@@ -423,7 +381,7 @@ const Header = () => {
                           <button
                             type="button"
                             onClick={openAuthAsVendor}
-                            className="w-full text-left px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 rounded-lg mx-1 flex items-center gap-2"
+                            className="mx-1 flex w-[calc(100%-0.5rem)] items-center gap-2 rounded-lg px-4 py-2.5 text-left text-sm font-semibold text-slate-700 hover:bg-gray-50"
                             role="menuitem"
                           >
                             <FaStore className="text-primary-blue" />
@@ -437,48 +395,52 @@ const Header = () => {
               </div>
             </div>
 
-            {/* Mobile-only location trigger */}
-            <button
-              type="button"
-              onClick={() => setLocationOpen(true)}
-              className="lg:hidden flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-gray-800 hover:bg-blue-50/80 transition-colors duration-200 max-w-[110px]"
-              aria-label="Select location"
-            >
-              <FaMapMarkerAlt className="text-primary-blue shrink-0" />
-              <span className="text-xs font-semibold truncate">{selectedCity}</span>
-            </button>
+            {/* Mobile: location trigger and menu button */}
+            <div className="ml-auto flex items-center gap-1.5 lg:hidden">
+              <button
+                type="button"
+                onClick={() => setLocationOpen(true)}
+                className="flex max-w-[120px] items-center gap-1.5 rounded-lg px-2.5 py-2 text-slate-800 transition-colors hover:bg-blue-50"
+                aria-label="Select location"
+              >
+                <FaMapMarkerAlt className="shrink-0 text-primary-blue" />
+                <span className="truncate text-xs font-semibold">{selectedCity}</span>
+              </button>
 
-            <button
-              className="lg:hidden menu-toggle text-2xl text-gray-700 hover:text-primary-blue transition-colors z-[60] relative p-2 rounded-xl hover:bg-gray-100"
-              onClick={(e) => {
-                e.stopPropagation()
-                setIsMenuOpen(!isMenuOpen)
-              }}
-              aria-label="Toggle menu"
-            >
-              {isMenuOpen ? <FaTimes /> : <FaBars />}
-            </button>
+              <button
+                className="menu-toggle relative z-[60] grid h-11 w-11 place-items-center rounded-xl border border-slate-200 bg-white text-xl text-slate-700 transition hover:bg-blue-50 hover:text-primary-blue"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setIsMenuOpen(!isMenuOpen)
+                }}
+                aria-label="Toggle menu"
+                aria-expanded={isMenuOpen}
+              >
+                {isMenuOpen ? <FaTimes /> : <FaBars />}
+              </button>
+            </div>
           </div>
         </div>
       </header>
 
+      {/* Spacers: one for the main bar, one for the top bar (sm and up) */}
       <div className="app-header-spacer" aria-hidden="true" />
+      <div className="hidden h-8 sm:block" aria-hidden="true" />
 
       {isMenuOpen && (
         <div
-          className="fixed inset-0 bg-black/50 z-[70] lg:hidden transition-opacity duration-300"
+          className="fixed inset-0 z-[70] bg-[#060f1e]/50 transition-opacity duration-300 lg:hidden"
           onClick={() => setIsMenuOpen(false)}
         />
       )}
 
-      {/* ============ MOBILE SIDEBAR — premium redesign, icons + tighter type ============ */}
+      {/* Mobile sidebar: slides in from the right */}
       <div
-        className={`mobile-sidebar fixed top-0 left-0 h-full w-80 max-w-[85vw] bg-white shadow-2xl z-[75] transform transition-transform duration-300 ease-in-out lg:hidden pt-[var(--safe-area-top)] ${isMenuOpen ? 'translate-x-0' : '-translate-x-full'
-          }`}
+        aria-hidden={!isMenuOpen}
+        className={`mobile-sidebar fixed right-0 top-0 z-[75] h-full w-[calc(100%-1.5rem)] max-w-sm transform border-l border-slate-200 bg-white pt-[var(--safe-area-top)] shadow-2xl transition-all duration-300 ease-in-out lg:hidden ${isMenuOpen ? 'visible translate-x-0' : 'invisible translate-x-full'}`}
       >
-        <div className="flex flex-col h-full">
-          {/* Header */}
-          <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 shrink-0 bg-gradient-to-r from-gray-50 to-white">
+        <div className="flex h-full flex-col">
+          <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 sm:px-5">
             <Link to="/" className="flex items-center space-x-2" onClick={handleLinkClick}>
               <SafeImage
                 src="/logo-dark.png"
@@ -490,209 +452,104 @@ const Header = () => {
             </Link>
             <button
               onClick={() => setIsMenuOpen(false)}
-              className="text-gray-500 hover:text-primary-blue transition-colors p-2 rounded-full hover:bg-gray-100"
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-200 text-slate-700 transition hover:bg-blue-50 hover:text-primary-blue"
               aria-label="Close menu"
             >
               <FaTimes className="text-lg" />
             </button>
           </div>
 
-          <nav className="flex flex-col flex-1 px-4 py-4 overflow-y-auto">
-            {/* Home */}
-            <Link
-              to="/"
-              className="group flex items-center gap-3 py-2.5 px-3 rounded-xl text-gray-800 hover:bg-gradient-to-r hover:from-primary-blue hover:to-primary-blue-end hover:text-white transition-all duration-200"
-              onClick={handleLinkClick}
-            >
-              <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-blue-50 text-primary-blue group-hover:bg-white/20 group-hover:text-white transition-colors shrink-0">
-                <FaHome className="text-sm" />
-              </span>
-              <span className="text-sm font-semibold flex-1">Home</span>
-              <FaChevronRight className="text-[10px] opacity-0 group-hover:opacity-70 transition-opacity" />
-            </Link>
+          <nav aria-label="Mobile navigation" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5">
+            <p className="mb-2 text-base font-extrabold text-[#060f1e]">Explore Auto Bazar</p>
 
-            {/* Buy vehicle */}
-            <p className="px-3 pt-4 pb-1.5 text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-              Buy vehicle
-            </p>
-            <div className="space-y-0.5">
-              {buyLinks.map((item) => {
-                const Icon = item.icon
-                return (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    className="group flex items-center gap-3 py-2.5 px-3 rounded-xl hover:bg-blue-50/70 transition-colors duration-200"
-                    onClick={handleLinkClick}
-                  >
-                    <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-blue-50 text-primary-blue group-hover:bg-primary-blue group-hover:text-white transition-colors shrink-0">
-                      <Icon className="text-sm" />
-                    </span>
-                    <span className="flex-1 min-w-0">
-                      <span className="block text-sm font-semibold text-gray-800">
-                        {item.label}
-                      </span>
-                      <span className="block text-[11px] text-gray-400 truncate">
-                        {item.desc}
-                      </span>
-                    </span>
-                    <FaChevronRight className="text-[10px] text-gray-300 group-hover:text-primary-blue transition-colors shrink-0" />
-                  </Link>
-                )
-              })}
+            <div className="grid gap-1">
+              <MobileLink to="/" icon={FaHome} label="Home" onClick={handleLinkClick} />
             </div>
 
-            {/* Sell / Compare */}
-            <div className="mt-4 pt-4 border-t border-gray-100 space-y-0.5">
-              <Link
-                to="/sell"
-                className="group flex items-center gap-3 py-2.5 px-3 rounded-xl text-gray-800 hover:bg-gray-50 transition-colors"
-                onClick={handleLinkClick}
-              >
-                <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-red-50 text-primary-red shrink-0">
-                  <mobileLinkIcons.sell className="text-sm" />
-                </span>
-                <span className="text-sm font-semibold flex-1">Sell</span>
-                <FaChevronRight className="text-[10px] text-gray-300 group-hover:text-primary-red transition-colors" />
-              </Link>
-              <Link
-                to="/compare"
-                className="group flex items-center gap-3 py-2.5 px-3 rounded-xl text-gray-800 hover:bg-gray-50 transition-colors"
-                onClick={handleLinkClick}
-              >
-                <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-gray-100 text-gray-600 shrink-0">
-                  <mobileLinkIcons.compare className="text-sm" />
-                </span>
-                <span className="text-sm font-semibold flex-1">Compare</span>
-                <FaChevronRight className="text-[10px] text-gray-300 group-hover:text-gray-500 transition-colors" />
-              </Link>
+            <p className="px-2 pb-1.5 pt-4 text-[10px] font-bold uppercase tracking-widest text-slate-400">Buy vehicle</p>
+            <div className="grid gap-1">
+              {buyLinks.map((item) => (
+                <MobileLink key={item.to} to={item.to} icon={item.icon} label={item.label} desc={item.desc} onClick={handleLinkClick} />
+              ))}
             </div>
 
-            {/* More */}
-            <p className="px-3 pt-4 pb-1.5 text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-              More
-            </p>
-            <div className="space-y-0.5">
-              <Link
-                to="/vehicles/popular"
-                className="group flex items-center gap-3 py-2.5 px-3 rounded-xl text-gray-800 hover:bg-gray-50 transition-colors"
-                onClick={handleLinkClick}
-              >
-                <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-orange-50 text-orange-500 shrink-0">
-                  <mobileLinkIcons.popular className="text-sm" />
-                </span>
-                <span className="text-sm font-semibold flex-1">Popular</span>
-                <FaChevronRight className="text-[10px] text-gray-300 group-hover:text-gray-500 transition-colors" />
-              </Link>
-              <Link
-                to="/vehicles/new-launches"
-                className="group flex items-center gap-3 py-2.5 px-3 rounded-xl text-gray-800 hover:bg-gray-50 transition-colors"
-                onClick={handleLinkClick}
-              >
-                <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-purple-50 text-purple-500 shrink-0">
-                  <mobileLinkIcons.newLaunches className="text-sm" />
-                </span>
-                <span className="text-sm font-semibold flex-1">New launches</span>
-                <FaChevronRight className="text-[10px] text-gray-300 group-hover:text-gray-500 transition-colors" />
-              </Link>
-              <Link
-                to="/brands"
-                className="group flex items-center gap-3 py-2.5 px-3 rounded-xl text-gray-800 hover:bg-gray-50 transition-colors"
-                onClick={handleLinkClick}
-              >
-                <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-yellow-50 text-yellow-500 shrink-0">
-                  <mobileLinkIcons.brands className="text-sm" />
-                </span>
-                <span className="text-sm font-semibold flex-1">Brands</span>
-                <FaChevronRight className="text-[10px] text-gray-300 group-hover:text-gray-500 transition-colors" />
-              </Link>
-              <Link
-                to="/service-centers"
-                className="group flex items-center gap-3 py-2.5 px-3 rounded-xl text-gray-800 hover:bg-gray-50 transition-colors"
-                onClick={handleLinkClick}
-              >
-                <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-teal-50 text-teal-500 shrink-0">
-                  <mobileLinkIcons.serviceCenters className="text-sm" />
-                </span>
-                <span className="text-sm font-semibold flex-1">Service centers</span>
-                <FaChevronRight className="text-[10px] text-gray-300 group-hover:text-gray-500 transition-colors" />
-              </Link>
-              <Link
-                to="/contact"
-                className="group flex items-center gap-3 py-2.5 px-3 rounded-xl text-gray-800 hover:bg-gray-50 transition-colors"
-                onClick={handleLinkClick}
-              >
-                <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-green-50 text-green-500 shrink-0">
-                  <mobileLinkIcons.contact className="text-sm" />
-                </span>
-                <span className="text-sm font-semibold flex-1">Contact</span>
-                <FaChevronRight className="text-[10px] text-gray-300 group-hover:text-gray-500 transition-colors" />
-              </Link>
+            <div className="mt-4 grid gap-1 border-t border-slate-200 pt-4">
+              <MobileLink to="/sell" icon={FaTags} label="Sell" onClick={handleLinkClick} />
+              <MobileLink to="/compare" icon={FaBalanceScale} label="Compare" onClick={handleLinkClick} />
             </div>
 
-            {/* Account / Auth actions */}
-            <div className="mt-auto pt-5 border-t border-gray-100">
-              {user?.verified ? (
-                <div className="space-y-2 px-1">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      navigate('/account')
-                      handleLinkClick()
-                    }}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-gray-200 text-sm font-semibold text-gray-800 hover:bg-gray-50 transition"
-                  >
-                    <FaUserCircle className="text-base" /> Profile
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      openVendorRegistration()
-                      handleLinkClick()
-                    }}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-primary-blue/30 text-sm font-semibold text-primary-blue hover:bg-blue-50 transition"
-                  >
-                    <FaStore className="text-base" /> Vendor Registration
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      logout()
-                      handleLinkClick()
-                    }}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-gray-200 text-sm font-semibold text-gray-800 hover:bg-gray-50 transition"
-                  >
-                    <FaSignOutAlt className="text-base" /> Logout
-                  </button>
-                </div>
-              ) : (
-                <div className="space-y-2 px-1">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      openAuth()
-                      handleLinkClick()
-                    }}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-primary-red to-primary-red-end shadow-lg shadow-red-200/50"
-                  >
-                    <FaUserCircle className="text-base" />
-                    Sign in
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      openAuthAsVendor()
-                      handleLinkClick()
-                    }}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold text-primary-blue border border-primary-blue/30 hover:bg-blue-50 transition"
-                  >
-                    <FaStore className="text-base" />
-                    Vendor Registration
-                  </button>
-                </div>
-              )}
+            <p className="px-2 pb-1.5 pt-4 text-[10px] font-bold uppercase tracking-widest text-slate-400">More</p>
+            <div className="grid gap-1">
+              <MobileLink to="/vehicles/popular" icon={FaFire} label="Popular" onClick={handleLinkClick} />
+              <MobileLink to="/vehicles/new-launches" icon={FaRocket} label="New launches" onClick={handleLinkClick} />
+              <MobileLink to="/brands" icon={FaCrown} label="Brands" onClick={handleLinkClick} />
+              <MobileLink to="/service-centers" icon={FaTools} label="Service centers" onClick={handleLinkClick} />
+              <MobileLink to="/contact" icon={FaPhoneAlt} label="Contact" onClick={handleLinkClick} />
             </div>
           </nav>
+
+          {/* Account / auth actions */}
+          <div className="grid shrink-0 gap-2 border-t border-slate-200 bg-slate-50 px-4 py-3 sm:px-5">
+            {user?.verified ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigate('/account')
+                    handleLinkClick()
+                  }}
+                  className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white text-sm font-bold text-slate-800 transition hover:bg-blue-50"
+                >
+                  <FaUserCircle className="text-base" /> Profile
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    openVendorRegistration()
+                    handleLinkClick()
+                  }}
+                  className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-primary-blue/30 bg-white text-sm font-bold text-primary-blue transition hover:bg-blue-50"
+                >
+                  <FaStore className="text-base" /> Vendor Registration
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    logout()
+                    handleLinkClick()
+                  }}
+                  className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white text-sm font-bold text-slate-800 transition hover:bg-gray-50"
+                >
+                  <FaSignOutAlt className="text-base" /> Logout
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    openAuth()
+                    handleLinkClick()
+                  }}
+                  className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary-blue text-sm font-bold text-white shadow-md transition hover:brightness-110"
+                >
+                  <FaUserCircle className="text-base" />
+                  Sign in
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    openAuthAsVendor()
+                    handleLinkClick()
+                  }}
+                  className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-primary-blue/30 bg-white text-sm font-bold text-primary-blue transition hover:bg-blue-50"
+                >
+                  <FaStore className="text-base" />
+                  Vendor Registration
+                </button>
+              </>
+            )}
+          </div>
         </div>
       </div>
 

@@ -1,3 +1,4 @@
+
 import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa'
@@ -14,19 +15,19 @@ const AutomobileByBrands = () => {
   const sliderRef = useRef(null)
 
   const tabs = ['Bike', 'Car', 'Tractor', 'EV']
-  
+
   const tabToCategory = {
-    'Bike': 'Bike',
-    'Car': 'Car',
-    'Tractor': 'Tractor',
-    'EV': 'EV'
+    Bike: 'Bike',
+    Car: 'Car',
+    Tractor: 'Tractor',
+    EV: 'EV'
   }
 
   const categoryToTab = {
-    'Bike': 'Bike',
-    'Car': 'Car',
-    'Tractor': 'Tractor',
-    'EV': 'EV'
+    Bike: 'Bike',
+    Car: 'Car',
+    Tractor: 'Tractor',
+    EV: 'EV'
   }
 
   useEffect(() => {
@@ -39,46 +40,50 @@ const AutomobileByBrands = () => {
   const handleTabChange = (tab) => {
     setActiveTab(tab)
     setCurrentIndex(0)
+
     if (tabToCategory[tab]) {
       setSelectedCategory(tabToCategory[tab])
     }
   }
-  
+
   const brands = {
-    'Bike': [
+    Bike: [
       { name: 'Hero', logo: '/img/hero.avif' },
       { name: 'Honda', logo: '/img/honda.avif' },
       { name: 'Yamaha', logo: '/img/yamaha.avif' },
       { name: 'Royal Enfield', logo: '/img/royal-enfield.avif' },
-      { name: 'Suzuki', logo: '/img/suzuki.avif' },
-      { name: 'Bajaj', logo: '/img/bajaj.avif' },
-      { name: 'TVS', logo: '/img/tvs.avif' },
-      { name: 'KTM', logo: '/img/ktm.avif' },
+      { name: 'Suzuki', logo: '/img/szuki.webp' },
+      { name: 'Bajaj', logo: '/img/bajaj.jpg' },
+      { name: 'TVS', logo: '/img/TVS.png' },
+      { name: 'KTM', logo: '/img/ktm.jpg' },
     ],
-    'Car': [
+
+    Car: [
       { name: 'Maruti', logo: '/img/maruti.avif' },
       { name: 'Hyundai', logo: '/img/hyundai.avif' },
       { name: 'Tata', logo: '/img/tata.avif' },
       { name: 'Toyota', logo: '/img/toyota.avif' },
-      { name: 'Mahindra', logo: '/img/mahindra.avif' },
-      { name: 'Kia', logo: '/img/kia.avif' },
-      { name: 'Honda', logo: '/img/honda-car.avif' },
+      { name: 'Mahindra', logo: '/img/mahindra.webp' },
+      { name: 'Kia', logo: '/img/kia.jpg' },
+      { name: 'Honda', logo: '/img/honda.png' },
     ],
-    'Tractor': [
-      { name: 'Massey', logo: '/img/mf.png' },
+
+    Tractor: [
+      { name: 'Massey', logo: '/img/Massey.png' },
       { name: 'John Deere', logo: '/img/jd.png' },
       { name: 'Sonalika', logo: '/img/images.png' },
-      { name: 'New olendH', logo: '/img/nh.png' },
-      { name: 'Mahindra', logo: '/img/mahindra-tractor.png' },
-      { name: 'Swaraj', logo: '/img/swaraj.png' },
+      { name: 'New olendH', logo: '/img/newholland.jpg' },
+      { name: 'Mahindra', logo: '/img/mahindratractor.jpg' },
+      { name: 'Swaraj', logo: '/img/swaraj.webp' },
     ],
-    'EV': [
+
+    EV: [
       { name: 'Hero Electric', logo: '/img/hero.avif' },
       { name: 'Ather', logo: '/img/ather-energy.avif' },
       { name: 'Ola Electric', logo: '/img/ola-electric.avif' },
       { name: 'Oben', logo: '/img/oben.avif' },
-      { name: 'TVS iQube', logo: '/img/tvs.avif' },
-      { name: 'Simple Energy', logo: '/img/simple.avif' },
+      { name: 'TVS iQube', logo: '/img/EVTVS.png' },
+      { name: 'Simple Energy', logo: '/img/Simpleev.avif' },
     ],
   }
 
@@ -95,9 +100,11 @@ const AutomobileByBrands = () => {
 
   useEffect(() => {
     if (activeBrands.length <= 1) return
+
     const interval = setInterval(() => {
       handleNext()
     }, 3000)
+
     return () => clearInterval(interval)
   }, [currentIndex, activeBrands])
 
@@ -105,9 +112,11 @@ const AutomobileByBrands = () => {
     if (sliderRef.current) {
       const container = sliderRef.current
       const items = container.children
+
       if (items[currentIndex]) {
         const itemWidth = items[currentIndex].offsetWidth
         const gap = parseInt(window.getComputedStyle(container).gap) || 16
+
         container.scrollTo({
           left: currentIndex * (itemWidth + gap),
           behavior: 'smooth'
@@ -117,17 +126,19 @@ const AutomobileByBrands = () => {
   }, [currentIndex])
 
   return (
-    <section className="py-2 sm:py-4 px-0 select-none overflow-hidden">
+   <section className="py-2 sm:py-4 px-0 select-none overflow-visible">
       <div className="flex flex-row justify-between items-center mb-4 sm:mb-6 gap-4">
         <SectionHeading className="whitespace-nowrap">
           Automobile by Brands
         </SectionHeading>
-        
+
         <ViewAllButton to="/brands" label="View All Brands" />
       </div>
 
       <div className="flex items-center justify-between border-b border-gray-100 mb-5 sm:mb-8 pb-1 gap-4">
+
         <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-1 sm:flex-wrap sm:overflow-visible sm:gap-4 max-w-[70%] sm:max-w-none">
+
           {tabs.map((tab) => (
             <button
               key={tab}
@@ -142,9 +153,11 @@ const AutomobileByBrands = () => {
               {tab}
             </button>
           ))}
+
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0 pb-1">
+
           <button
             type="button"
             onClick={handlePrev}
@@ -152,6 +165,7 @@ const AutomobileByBrands = () => {
           >
             <FaChevronLeft className="text-[10px] sm:text-xs" />
           </button>
+
           <button
             type="button"
             onClick={handleNext}
@@ -159,39 +173,60 @@ const AutomobileByBrands = () => {
           >
             <FaChevronRight className="text-[10px] sm:text-xs" />
           </button>
+
         </div>
       </div>
 
       <div className="-mx-4 px-4 sm:mx-0 sm:px-0">
-        <div 
+
+        <div
           ref={sliderRef}
-          className="flex items-start gap-4 sm:gap-6 overflow-x-auto sm:overflow-x-hidden scrollbar-hide pb-2 w-full touch-pan-x"
+          className="flex items-start gap-4 sm:gap-6 overflow-x-auto scrollbar-hide py-3 w-full touch-pan-x"
         >
+
           {activeBrands.map((brand, index) => {
             const vehicleType = tabToCategory[activeTab] || 'Car'
+
             return (
               <Link
                 key={index}
                 to={`/stores?type=${vehicleType}&brand=${encodeURIComponent(brand.name)}`}
                 className="flex flex-col items-center group cursor-pointer transition-all duration-300 touch-manipulation w-[84px] sm:w-[120px] md:w-[135px] shrink-0"
               >
-                <div className="w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center mb-2 sm:mb-3 overflow-hidden bg-white p-2 shadow-elevated ring-2 ring-gray-100 transition-all duration-300 group-hover:scale-[1.03] group-hover:bg-primary-blue group-hover:ring-primary-blue/30 group-hover:shadow-elevated-lg">
+
+                {/* Perfect Round Brand Circle */}
+                <div
+                  className="relative box-border w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 min-w-16 sm:min-w-24 md:min-w-28 shrink-0 aspect-square rounded-full overflow-hidden flex items-center justify-center mb-2 sm:mb-3 bg-white p-3 sm:p-4 shadow-elevated ring-2 ring-gray-100 transition-all duration-300 group-hover:ring-primary-blue group-hover:shadow-elevated-lg"
+                >
+
                   <SafeImage
                     src={brand.logo}
-                    alt=""
+                    alt={`${brand.name} logo`}
                     loading="lazy"
                     fallbackSrc={LOGO_IMAGE_FALLBACK}
-                    className="h-full w-full object-contain object-center transition-transform duration-300 group-hover:scale-105"
+                    className="
+                      block
+                      w-full h-full
+                      max-w-full max-h-full
+                      object-contain
+                      object-center
+                    "
                   />
+
                 </div>
+
+                {/* Brand Name */}
                 <span className="text-center text-[11px] sm:text-sm font-semibold text-gray-800 group-hover:text-primary-blue transition-colors leading-tight line-clamp-1 w-full px-1">
                   {brand.name}
                 </span>
+
               </Link>
             )
           })}
+
         </div>
       </div>
+
     </section>
   )
 }

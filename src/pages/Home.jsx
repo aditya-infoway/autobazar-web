@@ -8,6 +8,7 @@ import CompareBikes from '../components/CompareBikes'
 import ShowroomNearby from '../components/ShowroomNearby'
 import InquirySection from '../components/InquirySection'
 import InfoSection from '../components/InfoSection'
+
 import HelpSection from '../components/HelpSection'
 import Footer from '../components/Footer'
 import Upcoming from '../components/upcomming'
@@ -16,74 +17,94 @@ import Featured from '../components/Featured'
 import HotDeal from '../components/HotDeal'
 import PromoBannerSet from '../components/MarkettingBanner'
 
+// Full-width plain background band.
+// tone="dark"  = dark blue (#203B5C), tone="light" = white.
+// The bands below alternate: white, blue, white, blue ...
+// To swap a section, just change its tone.
+const Band = ({ tone = 'light', children }) => {
+  const dark = tone === 'dark'
+  return (
+    <section className={dark ? 'bg-[#EFF6FF] text-white' : 'bg-white'}>
+      <div className="container mx-auto max-w-7xl px-3 py-6 sm:px-4 sm:py-8 md:py-10">
+        {children}
+      </div>
+    </section>
+  )
+}
+
 const Home = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-bg-yellow/80">
+    <div className="min-h-screen bg-white">
       <Header />
 
-      <main className="py-3 sm:py-5 px-0 sm:px-2">
-        <section className="mb-3 sm:mb-5 px-3 sm:px-4">
-          <HeroSlider />
-        </section>
+      <main>
+        {/* Hero is dark blue, so the first band is white */}
+        <HeroSlider />
 
-        <div className="container mx-auto max-w-7xl px-3 sm:px-4 space-y-8 sm:space-y-10 md:space-y-12">
-          <section>
-            <AdBanner />
-          </section>
+        <Band tone="light">
+          <AdBanner />
+        </Band>
 
+        <Band tone="dark">
           <CategoryImages />
+        </Band>
 
-          <section>
-            <AutomobileByBrands />
-          </section>
+        <Band tone="light">
+          <AutomobileByBrands />
+        </Band>
 
-          <section>
-            <MostSearched />
-          </section>
+        <Band tone="dark">
+          <MostSearched />
+        </Band>
 
-          <section>
-            <GetOffers />
-          </section>
+        <Band tone="light">
+          <GetOffers />
+        </Band>
 
-          <section>
-            <Upcoming />
-          </section>
-          <section>
-            <PromoBannerSet />
+        <Band tone="dark">
+          <Upcoming />
+        </Band>
 
-          </section>
-          <section>
-            <Featured />
-          </section>
-          <section>
-            <HotDeal />
-          </section>
-          <section>
-            <CompareBikes />
-          </section>
+        <Band tone="light">
+          <PromoBannerSet />
+        </Band>
 
-          <section>
-            <AdBanner />
-          </section>
-          
-          <section>
-            <ShowroomNearby />
-          </section>
+        <Band tone="dark">
+          <Featured />
+        </Band>
 
-          <section>
-            <HelpSection />
-          </section>
+        <Band tone="light">
+          <HotDeal />
+        </Band>
 
-          <section>
-            <InfoSection />
-          </section>
+        <Band tone="dark">
+          <CompareBikes />
+        </Band>
 
-          <section>
-            <InquirySection />
-          </section>
-        </div>
+        <Band tone="light">
+          <AdBanner />
+        </Band>
+
+        <Band tone="dark">
+          <ShowroomNearby />
+        </Band>
+
+        <Band tone="light">
+          <HelpSection />
+        </Band>
+
+        <Band tone="dark">
+          <InfoSection />
+        </Band>
+
+        <Band tone="light">
+          <InquirySection />
+        </Band>
+        {/* <Band tone="dark">
+          <infosection />
+        </Band> */}
       </main>
-
+      
       <Footer />
     </div>
   )

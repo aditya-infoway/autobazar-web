@@ -1,13 +1,31 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { FaArrowRight } from 'react-icons/fa'
+import { FaArrowRight, FaChevronLeft, FaChevronRight, FaStar } from 'react-icons/fa'
 import SafeImage from './ui/SafeImage'
 import { useCategory } from '../context/CategoryContext'
-import ViewAllButton from './ui/ViewAllButton'
 import SectionHeading from './ui/SectionHeading'
+
+// Big image shown on the right side of the cards (one per category).
+// To change a picture, just replace its path or link here.
+const sideBanners = {
+  Bike: '/img/vehicles/autobajarbike.webp',
+  EV: '/img/vehicles/autobajarev.webp',
+  Car: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80',
+  Tractor: 'https://assets.tractorjunction.com/tractor-junction/assets/images/upload/241-di-maha-shakti-1632209992.webp?width=694&height=404',
+}
+
+// Round Previous / Next button: far left and far right of the whole block, centered vertically.
+// Hidden on phones (the cards swipe there) and shown from the sm size up.
+const sideBtn =
+  'hidden h-10 w-10 shrink-0 place-items-center self-center rounded-full border border-slate-200 bg-white text-primary-blue shadow-md transition-all duration-200 hover:border-primary-blue hover:bg-blue-50 disabled:cursor-not-allowed disabled:border-slate-100 disabled:bg-slate-50 disabled:text-slate-300 disabled:shadow-none sm:grid'
 
 const Featured = () => {
   const { selectedCategory } = useCategory()
+  const scrollerRef = useRef(null)
+  const [edge, setEdge] = useState({ start: true, end: false })
 
+  // Each category has 6 vehicles so the row can slide (3 are visible on large screens).
+  // The last 3 vehicles of every category are sample data - replace them with your real vehicles.
   const categoryData = {
     Bike: {
       title: 'Featured Bikes',
@@ -26,6 +44,21 @@ const Featured = () => {
           name: 'Bajaj Pulsar',
           price: '₹ 1,20,000 onwards',
           image: 'https://cdn.bikedekho.com/processedimages/bajaj/pulsar-n160/source/pulsar-n16068d236047cb91.jpg?tr=w-360'
+        },
+        {
+          name: 'Yamaha MT-15 V2',
+          price: '₹ 1,70,000 onwards',
+          image: 'https://cdn.bikedekho.com/processedimages/yamaha/mt-15-v2/source/mt-15-v26911d208c13e4.jpg?tr=w-360'
+        },
+        {
+          name: 'TVS Raider',
+          price: '₹ 95,000 onwards',
+          image: 'https://cdn.bikedekho.com/processedimages/tvs/raider/source/raider68b7fd149e32c.jpg?tr=w-360'
+        },
+        {
+          name: 'Jawa 42 Bobber',
+          price: '₹ 1,80,000 onwards',
+          image: 'https://cdn.bikedekho.com/processedimages/jawa-motorcycles/42-bobber/source/42-bobber68d26def56b31.jpg?tr=w-360'
         },
       ]
     },
@@ -47,6 +80,21 @@ const Featured = () => {
           price: '₹ 7.32 Lakh onwards',
           image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/Tata/Sierra/12271/1765181428462/front-left-side-47.jpg?tr=w-300'
         },
+        {
+          name: 'Hyundai Verna',
+          price: '₹ 10.69 Lakh onwards',
+          image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/Hyundai/Verna/8703/1755774556647/front-left-side-47.jpg?tr=w-300'
+        },
+        {
+          name: 'Honda City',
+          price: '₹ 11.71 Lakh onwards',
+          image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/Skoda/Slavia/11810/1762938173534/front-left-side-47.jpg?tr=w-300'
+        },
+        {
+          name: 'Audi A4',
+          price: '₹ 46.25 Lakh onwards',
+          image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/Audi/A4/10548/1757137106350/front-left-side-47.jpg?impolicy=resize&imwidth=480'
+        },
       ]
     },
     Tractor: {
@@ -65,6 +113,21 @@ const Featured = () => {
         {
           name: 'Sonalika DI 60',
           price: '₹ 7.80 Lakh onwards',
+          image: 'https://assets.tractorjunction.com/tractor-junction/assets/images/upload/745-di-iii-sikander-1631526194.webp?width=347&height=202'
+        },
+        {
+          name: 'Massey Ferguson 241 DI',
+          price: '₹ 6.50 Lakh onwards',
+          image: 'https://assets.tractorjunction.com/tractor-junction/assets/images/upload/241-di-maha-shakti-1632209992.webp?width=694&height=404'
+        },
+        {
+          name: 'John Deere 5310 4WD',
+          price: '₹ 14.00 Lakh onwards',
+          image: 'https://assets.tractorjunction.com/tractor-junction/assets/images/upload/5310-4wd-1632222789.webp?width=347&height=202'
+        },
+        {
+          name: 'Sonalika Sikander 745 DI',
+          price: '₹ 8.20 Lakh onwards',
           image: 'https://assets.tractorjunction.com/tractor-junction/assets/images/upload/745-di-iii-sikander-1631526194.webp?width=347&height=202'
         },
       ]
@@ -87,50 +150,186 @@ const Featured = () => {
           price: '₹ 1.30 Lakh onwards',
           image: 'https://cdn.bikedekho.com/processedimages/vida/vx2/source/vx268d1139c16533.jpg'
         },
+        {
+          name: 'MG Comet EV',
+          price: '₹ 7.98 Lakh onwards',
+          image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/MG/Comet-EV/11556/1755844102300/front-left-side-47.jpg?tr=w-664'
+        },
+        {
+          name: 'TVS iQube',
+          price: '₹ 1.17 Lakh onwards',
+          image: 'https://cdn.bikedekho.com/processedimages/tvs/iqube-electric/source/iqube-electric68a806fdb536c.jpg'
+        },
+        {
+          name: 'Bajaj Chetak',
+          price: '₹ 1.15 Lakh onwards',
+          image: 'https://cdn.bikedekho.com/processedimages/ather-energy/2025-450x/source/2025-450x68a6c30d69e5f.jpg'
+        },
       ]
     }
   }
 
   const currentData = categoryData[selectedCategory] || categoryData.Car
+  const categoryType = selectedCategory || 'Car'
+  const sideImage = sideBanners[categoryType] || sideBanners.Car
+
+  // Keep the side buttons in sync with the scroll position
+  const updateEdge = useCallback(() => {
+    const el = scrollerRef.current
+    if (!el) return
+    setEdge({
+      start: el.scrollLeft <= 2,
+      end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 2,
+    })
+  }, [])
+
+  useEffect(() => {
+    updateEdge()
+    const el = scrollerRef.current
+    el?.addEventListener('scroll', updateEdge, { passive: true })
+    window.addEventListener('resize', updateEdge)
+    return () => {
+      el?.removeEventListener('scroll', updateEdge)
+      window.removeEventListener('resize', updateEdge)
+    }
+  }, [updateEdge, selectedCategory])
+
+  // Go back to the first card when the category changes
+  useEffect(() => {
+    scrollerRef.current?.scrollTo({ left: 0 })
+  }, [selectedCategory])
+
+  // Scroll one card to the left (-1) or right (1)
+  const scrollByCard = (direction) => {
+    const el = scrollerRef.current
+    if (!el) return
+    const card = el.children[0]
+    const gap = parseInt(window.getComputedStyle(el).columnGap) || 16
+    const step = card ? card.offsetWidth + gap : el.clientWidth * 0.8
+    el.scrollBy({ left: direction * step, behavior: 'smooth' })
+  }
 
   return (
     <section className="py-2 sm:py-4 px-0">
-      <div className="flex flex-row justify-between items-center mb-4 sm:mb-6 gap-4">
+      {/* Heading on the left, View All on the right */}
+      <div className="mb-5 flex flex-row items-center justify-between gap-4 sm:mb-6">
         <SectionHeading className="leading-snug">
           {currentData.title}
         </SectionHeading>
-        <ViewAllButton
-          to={`/vehicles?type=${selectedCategory || 'Car'}`}
-          label="View All Offers"
-        />
+
+        <Link
+          to={`/vehicles?type=${categoryType}`}
+          className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg bg-primary-blue px-3 text-xs font-bold text-white shadow-md transition hover:brightness-110 sm:px-4 sm:text-sm"
+        >
+          View All Offers <FaArrowRight aria-hidden="true" className="text-xs" />
+        </Link>
       </div>
-      
-      <div className="flex gap-4 overflow-x-auto pb-3 -mx-1 px-1 scrollbar-hide snap-x snap-mandatory">
-        {currentData.offers.map((offer, index) => {
-          const vehicleSlug = offer.name.toLowerCase().replace(/\s+/g, '-')
-          return (
-          <Link
-            key={index}
-            to={`/vehicle/${selectedCategory.toLowerCase()}/${vehicleSlug}`}
-            className="flex-shrink-0 w-[min(17.5rem,85vw)] snap-start bg-white rounded-xl shadow-elevated overflow-hidden card-hover group border border-gray-100/90 ring-1 ring-black/5 transition-shadow hover:shadow-elevated-lg touch-manipulation"
+
+      {/* Cards on the left (with Previous / Next on both sides), the big image on the right (large screens only) */}
+      <div className="flex items-stretch gap-2 sm:gap-3">
+        {/* Previous button: far left, centered */}
+        <button
+          type="button"
+          onClick={() => scrollByCard(-1)}
+          disabled={edge.start}
+          aria-label="Previous"
+          className={sideBtn}
+        >
+          <FaChevronLeft aria-hidden="true" className="text-xs" />
+        </button>
+
+        {/* Cards and the big image */}
+        <div className="min-w-0 flex-1 lg:flex lg:items-stretch lg:gap-4">
+          <div
+            ref={scrollerRef}
+            className="flex min-w-0 flex-1 gap-4 overflow-x-auto pb-3 -mx-1 px-1 scrollbar-hide snap-x snap-mandatory sm:gap-6 lg:mx-0 lg:px-0"
           >
-            <div className="relative h-40 sm:h-48 overflow-hidden bg-gray-100">
-              <SafeImage
-                src={offer.image}
-                alt={offer.name}
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-              />
-            </div>
-            <div className="p-4 sm:p-5">
-              <h3 className="text-sm sm:text-card-title text-gray-800 mb-1.5 leading-snug line-clamp-2">{offer.name}</h3>
-              <p className="text-base sm:text-body-lg font-semibold text-primary-red mb-3">{offer.price}</p>
-              <span className="flex w-full items-center justify-center bg-primary-red text-white py-2.5 rounded-xl text-sm font-semibold group-hover:opacity-95 transition-all">
-                View December Offers
-              </span>
-            </div>
-          </Link>
-          )
-        })}
+            {currentData.offers.map((offer, index) => {
+              const vehicleSlug = offer.name.toLowerCase().replace(/\s+/g, '-')
+              return (
+                <Link
+                  key={index}
+                  to={`/vehicle/${categoryType.toLowerCase()}/${vehicleSlug}`}
+                  className="group flex w-[78%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 touch-manipulation hover:border-primary-blue hover:shadow-elevated sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"
+                >
+                  <div className="relative h-44 overflow-hidden bg-gray-100 sm:h-48">
+                    <SafeImage
+                      src={offer.image}
+                      alt={offer.name}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+
+                  <div className="flex flex-1 flex-col p-4">
+                    <h3 className="line-clamp-1 text-base font-extrabold text-slate-900 sm:text-lg">
+                      {offer.name}
+                    </h3>
+                    <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-500">
+                      <FaStar aria-hidden="true" className="text-primary-blue" />
+                      Featured
+                    </p>
+
+                    {/* Price box with its own border */}
+                    <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5">
+                      <p className="text-[10px] font-semibold uppercase tracking-wide text-primary-blue">
+                        Starting price
+                      </p>
+                      <p className="text-lg font-extrabold text-slate-900">{offer.price}</p>
+                    </div>
+
+                    {/* Black button, turns blue on hover */}
+                    <div className="mt-auto pt-4">
+                      <span className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-slate-950 px-4 text-sm font-bold text-white transition-colors group-hover:bg-primary-blue">
+                        View December Offers
+                        <FaArrowRight aria-hidden="true" className="text-xs" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              )
+            })}
+          </div>
+
+        {/* Big side image with text and a button */}
+        <Link
+          to={`/vehicles?type=${categoryType}`}
+          aria-label={`View featured ${categoryType} vehicles`}
+          className="group relative mb-3 hidden w-[min(20rem,26%)] shrink-0 overflow-hidden rounded-2xl border border-slate-200 bg-gray-100 shadow-sm transition-all duration-300 hover:border-primary-blue hover:shadow-elevated lg:block"
+        >
+          <SafeImage
+            key={sideImage}
+            src={sideImage}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          {/* Dark fade so the text is readable */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+
+          <div className="absolute inset-x-0 bottom-0 p-5">
+            <p className="mb-2 inline-block rounded-full bg-primary-red px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+              Featured
+            </p>
+            <h3 className="text-2xl font-extrabold leading-tight text-white drop-shadow">
+              Premium Selection Exclusive
+            </h3>
+            <span className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-lg bg-white px-4 text-sm font-bold text-primary-red shadow-md transition-colors group-hover:bg-primary-red group-hover:text-white">
+              View All Offers
+              <FaArrowRight aria-hidden="true" className="text-xs" />
+            </span>
+          </div>
+        </Link>
+        </div>
+
+        {/* Next button: far right, centered */}
+        <button
+          type="button"
+          onClick={() => scrollByCard(1)}
+          disabled={edge.end}
+          aria-label="Next"
+          className={sideBtn}
+        >
+          <FaChevronRight aria-hidden="true" className="text-xs" />
+        </button>
       </div>
     </section>
   )

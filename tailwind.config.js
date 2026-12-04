@@ -22,6 +22,9 @@ export default {
           end: '#B5060F',
         },
         'bg-yellow': '#FBF8DD',
+        // Page backgrounds: change these two values to re-color the whole site
+        'surface-dark': '#DCE3EA', // dark blue band
+        'surface-card': '#FFFFFF', // white band
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'Segoe UI', 'sans-serif'],

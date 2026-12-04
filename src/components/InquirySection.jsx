@@ -37,7 +37,7 @@ const InquirySection = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             {/* Left Side - Information */}
             <div className="text-white">
-              <SectionHeading className="text-white mb-3">Generate Your Inquiry</SectionHeading>
+              <SectionHeading className="!text-white mb-3">Generate Your Inquiry</SectionHeading>
               <p className="text-body-lg mb-6 opacity-90">
                 Looking for a specific vehicle? Fill out our quick inquiry form and our team will get back to you with the best options and deals.
               </p>

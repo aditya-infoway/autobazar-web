@@ -4,45 +4,64 @@ import SafeImage from './ui/SafeImage'
 import { LOGO_IMAGE_FALLBACK } from '../utils/images'
 import { FaFacebook, FaTwitter, FaInstagram, FaLinkedin, FaPhone, FaEnvelope, FaMapMarkerAlt, FaChevronRight } from 'react-icons/fa'
 
+// Picture on the right side of the "Find Your Perfect Vehicle" section.
+// To change it, replace this path or link.
+ const SECTION_IMAGE = '/img/vehicles/footer.png'
+
 const Footer = () => {
   // but keep showing on mobile web / responsive browser view.
   if (Capacitor.isNativePlatform()) return null
 
   return (
     <>
-      <section className="bg-white py-16 md:py-14">
+      {/* <section className="bg-#EFF6FF py-16 md:py-14"> */}
+      <section className="bg-[#EFF6FF] py-16 md:py-14">
         <div className="max-w-7xl mx-auto px-6">
+          {/* Text on the left, picture on the right (stacked on phones and tablets) */}
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
+            <div>
+              <Link to="/" className="flex items-center space-x-2 mb-4">
+                <SafeImage
+                  src="/logo.png"
+                  alt="Auto Bazar"
+                  fallbackSrc={LOGO_IMAGE_FALLBACK}
+                  loading="eager"
+                  className="h-12 md:h-14 w-auto"
+                />
+              </Link>
 
-          <Link to="/" className="flex items-center space-x-2 mb-4">
-            <SafeImage
-              src="/logo.png"
-              alt="Auto Bazar"
-              fallbackSrc={LOGO_IMAGE_FALLBACK}
-              loading="eager"
-              className="h-12 md:h-14 w-auto"
-            />
-          </Link>
+              <h2 className="font-poppins font-extrabold leading-tight text-4xl md:text-7xl text-[#003399]">
+                Find Your
+                <br />
+                Perfect Vehicle
+              </h2>
 
-          <h2 className="font-poppins font-extrabold leading-tight text-4xl md:text-7xl text-[#003399]">
-            Find Your
-            <br />
-            Perfect Vehicle
-          </h2>
+              <p className="mt-6 text-xl font-semibold text-primary-red">
+                Cars • Bikes • EVs • Tractors
+              </p>
 
-          <p className="mt-6 text-xl font-semibold text-primary-red">
-            Cars • Bikes • EVs • Tractors
-          </p>
+              <p className="mt-6 max-w-2xl text-lg text-slate-600 leading-7">
+                Trusted by thousands across India. Compare brands,
+                discover the best deals, and connect with verified
+                dealers—all in one place.
+              </p>
 
-          <p className="mt-6 max-w-2xl text-lg text-slate-600 leading-7">
-            Trusted by thousands across India. Compare brands,
-            discover the best deals, and connect with verified
-            dealers—all in one place.
-          </p>
+              <button className="mt-10 bg-primary-red flex gap-2 items-center hover:bg-red-700 text-white px-8 py-4 rounded-xl font-semibold transition">
+                Explore Vehicles <FaChevronRight size={14} />
+              </button>
+            </div>
 
-          <button className="mt-10 bg-primary-red flex gap-2 items-center hover:bg-red-700 text-white px-8 py-4 rounded-xl font-semibold transition">
-            Explore Vehicles <FaChevronRight size={14} />
-          </button>
-
+            {/* Side image */}
+              <div className="relative h-64 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-elevated-lg sm:h-80 lg:h-[30rem]">
+               <SafeImage
+                src={SECTION_IMAGE}
+                alt="Cars, bikes, EVs and tractors on Auto Bazar"
+                className="absolute inset-0 h-full w-full object-cover"
+              />  
+                {/* Soft fade at the bottom for depth */} 
+              <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+             </div> 
+          </div> 
         </div>
       </section>
       <footer className="bg-gray-900 text-gray-300">
