@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
@@ -27,7 +28,6 @@ const slides = [
     label: 'Mahindra',
     image: '/img/vehicles/autobajarevv.webp',
   },
-  // autobajarbike.webp
   {
     id: 3,
     title: 'THE ULTIMATE DRIVING EXPERIENCE',
@@ -42,7 +42,6 @@ const slides = [
     label: 'EV Collection',
     image: '/img/vehicles/autobajarbike.webp',
   },
-  // autobajarev.webp
 ]
 
 const vehicleData = {
@@ -103,10 +102,12 @@ const vehicleData = {
 const HeroSlider = () => {
   const navigate = useNavigate()
   const { selectedCategory, setSelectedCategory } = useCategory()
+
   const [currentSlide, setCurrentSlide] = useState(0)
   const [paused, setPaused] = useState(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
   )
+
   const [selectedType, setSelectedType] = useState(selectedCategory)
   const [showBrandDropdown, setShowBrandDropdown] = useState(false)
   const [showModelDropdown, setShowModelDropdown] = useState(false)
@@ -119,15 +120,18 @@ const HeroSlider = () => {
     setSelectedType(selectedCategory)
   }, [selectedCategory])
 
-  // Auto-advance slides (stops when the user pauses or picks a slide)
+  // Auto slide
   useEffect(() => {
     if (paused) return
+
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length)
     }, 6000)
+
     return () => clearInterval(timer)
   }, [paused])
 
+  // Close dropdown on outside click
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (!event.target.closest('.vehicle-search-form')) {
@@ -138,6 +142,7 @@ const HeroSlider = () => {
     }
 
     document.addEventListener('mousedown', handleClickOutside)
+
     return () => {
       document.removeEventListener('mousedown', handleClickOutside)
     }
@@ -161,15 +166,18 @@ const HeroSlider = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault()
+
     if (selectedType && selectedBrand && selectedBudget) {
       const params = new URLSearchParams({
         type: selectedType,
         brand: selectedBrand,
         budget: selectedBudget
       })
+
       if (selectedModel) {
         params.append('model', selectedModel)
       }
+
       navigate(`/vehicles?${params.toString()}`)
     } else {
       alert('Please fill all required fields (Vehicle Type, Brand, and Budget)')
@@ -177,27 +185,42 @@ const HeroSlider = () => {
   }
 
   const currentData = vehicleData[selectedType] || vehicleData.Car
-  const availableModels = selectedBrand && currentData.models[selectedBrand]
-    ? currentData.models[selectedBrand]
-    : []
 
-  const dropdownList = 'absolute left-0 right-0 top-full z-50 mt-1 max-h-48 overflow-y-auto rounded-lg border border-gray-200 bg-white shadow-xl'
-  const fieldButton = 'flex h-11 w-full items-center justify-between rounded-lg border bg-white px-3 text-left transition'
+  const availableModels =
+    selectedBrand && currentData.models[selectedBrand]
+      ? currentData.models[selectedBrand]
+      : []
 
-  // Search card (rendered once and used for mobile and desktop)
+  const dropdownList =
+    'absolute left-0 right-0 top-full z-50 mt-1 max-h-48 overflow-y-auto rounded-lg border border-gray-200 bg-white shadow-xl'
+
+  const fieldButton =
+    'flex h-11 w-full items-center justify-between rounded-lg border bg-white px-3 text-left transition'
+
+  // Search card
   const formPanel = (
     <div className="w-full rounded-2xl bg-white p-4 text-slate-950 shadow-xl shadow-black/20 sm:p-6">
-      <h3 className="text-lg font-extrabold tracking-tight sm:text-xl">Find your right vehicle</h3>
+
+      <h3 className="text-lg font-extrabold tracking-tight sm:text-xl">
+        Find your right vehicle
+      </h3>
 
       <form className="vehicle-search-form mt-4" onSubmit={handleSubmit}>
-        <div className="mb-4 flex border-b border-gray-200" role="radiogroup" aria-label="Vehicle type">
+
+        {/* Vehicle tabs */}
+        <div
+          className="mb-4 flex border-b border-gray-200"
+          role="radiogroup"
+          aria-label="Vehicle type"
+        >
           {['Bike', 'Car', 'Tractor', 'EV'].map((type) => (
             <label
               key={type}
-              className={`min-w-0 flex-1 cursor-pointer border-b-2 pb-2.5 text-center text-xs font-bold transition-all sm:text-sm md:text-[16px] ${selectedType === type
+              className={`min-w-0 flex-1 cursor-pointer border-b-2 pb-2.5 text-center text-xs font-bold transition-all sm:text-sm md:text-[16px] ${
+                selectedType === type
                   ? 'border-primary-blue text-primary-blue'
                   : 'border-transparent text-[#5f6368] hover:text-[#24272c]'
-                }`}
+              }`}
             >
               <input
                 type="radio"
@@ -206,6 +229,7 @@ const HeroSlider = () => {
                 checked={selectedType === type}
                 onChange={(e) => {
                   const newType = e.target.value
+
                   setSelectedType(newType)
                   setSelectedCategory(newType)
                   setSelectedBrand('')
@@ -214,21 +238,37 @@ const HeroSlider = () => {
                 }}
                 className="sr-only"
               />
+
               {type}
             </label>
           ))}
         </div>
 
+        {/* Filter type */}
         <div className="mb-4 flex gap-4 text-xs font-semibold text-[#5f6368]">
           <label className="flex cursor-pointer items-center gap-1.5 text-primary-blue">
-            <input type="radio" defaultChecked className="accent-primary-blue" name="filterStyle" /> By Budget
+            <input
+              type="radio"
+              defaultChecked
+              className="accent-primary-blue"
+              name="filterStyle"
+            />
+            By Budget
           </label>
+
           <label className="flex cursor-not-allowed items-center gap-1.5 opacity-60">
-            <input type="radio" disabled className="accent-primary-blue" name="filterStyle" /> By Brand
+            <input
+              type="radio"
+              disabled
+              className="accent-primary-blue"
+              name="filterStyle"
+            />
+            By Brand
           </label>
         </div>
 
         <div className="space-y-3">
+
           {/* Brand */}
           <div className="relative">
             <button
@@ -243,10 +283,12 @@ const HeroSlider = () => {
             >
               <span className="flex items-center gap-2 truncate text-sm text-[#24272c]">
                 <FaTag className="shrink-0 text-xs text-gray-400" />
+
                 <span className={selectedBrand ? 'font-medium text-gray-900' : 'text-gray-400'}>
                   {selectedBrand || 'Select Brand'}
                 </span>
               </span>
+
               <FaChevronDown className="shrink-0 text-xs text-gray-400" />
             </button>
 
@@ -260,8 +302,11 @@ const HeroSlider = () => {
                       e.stopPropagation()
                       handleBrandSelect(brand)
                     }}
-                    className={`w-full px-4 py-2 text-left text-sm transition hover:bg-gray-50 ${selectedBrand === brand ? 'bg-gray-50 font-bold text-primary-blue' : 'text-gray-700'
-                      }`}
+                    className={`w-full px-4 py-2 text-left text-sm transition hover:bg-gray-50 ${
+                      selectedBrand === brand
+                        ? 'bg-gray-50 font-bold text-primary-blue'
+                        : 'text-gray-700'
+                    }`}
                   >
                     {brand}
                   </button>
@@ -276,6 +321,7 @@ const HeroSlider = () => {
               type="button"
               onClick={(e) => {
                 e.stopPropagation()
+
                 if (selectedBrand) {
                   setShowModelDropdown(!showModelDropdown)
                   setShowBrandDropdown(false)
@@ -283,15 +329,20 @@ const HeroSlider = () => {
                 }
               }}
               disabled={!selectedBrand}
-              className={`${fieldButton} ${selectedBrand ? 'border-gray-300 hover:border-gray-400' : 'cursor-not-allowed border-gray-100 bg-gray-50 opacity-60'
-                }`}
+              className={`${fieldButton} ${
+                selectedBrand
+                  ? 'border-gray-300 hover:border-gray-400'
+                  : 'cursor-not-allowed border-gray-100 bg-gray-50 opacity-60'
+              }`}
             >
               <span className="flex items-center gap-2 truncate text-sm text-[#24272c]">
                 <FaCarSide className="shrink-0 text-xs text-gray-400" />
+
                 <span className={selectedModel ? 'font-medium text-gray-900' : 'text-gray-400'}>
                   {selectedModel || 'Select Model (Optional)'}
                 </span>
               </span>
+
               <FaChevronDown className="shrink-0 text-xs text-gray-400" />
             </button>
 
@@ -305,8 +356,11 @@ const HeroSlider = () => {
                       e.stopPropagation()
                       handleModelSelect(model)
                     }}
-                    className={`w-full px-4 py-2 text-left text-sm transition hover:bg-gray-50 ${selectedModel === model ? 'bg-gray-50 font-bold text-primary-blue' : 'text-gray-700'
-                      }`}
+                    className={`w-full px-4 py-2 text-left text-sm transition hover:bg-gray-50 ${
+                      selectedModel === model
+                        ? 'bg-gray-50 font-bold text-primary-blue'
+                        : 'text-gray-700'
+                    }`}
                   >
                     {model}
                   </button>
@@ -329,10 +383,12 @@ const HeroSlider = () => {
             >
               <span className="flex items-center gap-2 truncate text-sm text-[#24272c]">
                 <FaWallet className="shrink-0 text-xs text-gray-400" />
+
                 <span className={selectedBudget ? 'font-medium text-gray-900' : 'text-gray-400'}>
                   {selectedBudget || 'Select Budget'}
                 </span>
               </span>
+
               <FaChevronDown className="shrink-0 text-xs text-gray-400" />
             </button>
 
@@ -346,8 +402,11 @@ const HeroSlider = () => {
                       e.stopPropagation()
                       handleBudgetSelect(budget)
                     }}
-                    className={`w-full px-4 py-2 text-left text-sm transition hover:bg-gray-50 ${selectedBudget === budget ? 'bg-gray-50 font-bold text-primary-blue' : 'text-gray-700'
-                      }`}
+                    className={`w-full px-4 py-2 text-left text-sm transition hover:bg-gray-50 ${
+                      selectedBudget === budget
+                        ? 'bg-gray-50 font-bold text-primary-blue'
+                        : 'text-gray-700'
+                    }`}
                   >
                     {budget}
                   </button>
@@ -356,6 +415,7 @@ const HeroSlider = () => {
             )}
           </div>
 
+          {/* Search button */}
           <button
             type="submit"
             className="mt-1 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#003399] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#002a80] active:scale-[0.99]"
@@ -363,6 +423,7 @@ const HeroSlider = () => {
             <FaSearch className="text-sm" aria-hidden="true" />
             <span>Search</span>
           </button>
+
         </div>
       </form>
 
@@ -375,53 +436,104 @@ const HeroSlider = () => {
   )
 
   return (
-    <section id="home" className="relative isolate z-10 bg-[#060f1e] text-white">
-      <div className="mx-auto w-full max-w-7xl px-3 pt-8 sm:px-4 sm:pt-10 lg:grid lg:min-h-[clamp(35rem,33.333vw,42rem)] lg:content-center lg:pb-16 lg:pt-10">
-        {/* Slide text (all slides share one grid cell, so the height never jumps) */}
-        <div className="mx-auto grid w-full max-w-xl lg:mx-0 lg:max-w-[min(50%,36rem)]">
-          {slides.map((slide, index) => (
-            <div
-              key={slide.id}
-              aria-hidden={index !== currentSlide}
-              className={`[grid-area:1/1] motion-safe:transition-opacity motion-safe:duration-700 ${index === currentSlide ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
-            >
-              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-blue-100 sm:mb-4">
-                <span aria-hidden="true" className="h-0.5 w-6 shrink-0 bg-primary-red" /> {slide.subtitle}
-              </p>
-              <h2 className="text-[clamp(1.75rem,7vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.03em] lg:text-[clamp(2rem,3.2vw,2.75rem)]">
-                {slide.title}
-              </h2>
-            </div>
-          ))}
-        </div>
+    <section
+      id="home"
+      className="relative isolate overflow-hidden bg-[#060f1e] text-white"
+    >
 
-        {/* Banner image: below the text on mobile, behind the content on desktop */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none relative -mx-3 mt-4 aspect-[2/1] sm:mx-auto sm:w-full sm:max-w-xl lg:absolute lg:left-[8%] lg:right-0 lg:top-1/2 lg:-z-10 lg:mx-0 lg:mt-0 lg:aspect-[3/1] lg:w-auto lg:max-w-[135rem] lg:-translate-y-1/2"
-        >
-          {slides.map((slide, index) => (
-            <SafeImage
-              key={slide.id}
-              src={slide.image}
-              alt=""
-              loading={index === 0 ? 'eager' : 'lazy'}
-              className={`absolute inset-0 h-full w-full object-cover object-center motion-safe:transition-opacity motion-safe:duration-700 ${currentSlide === index ? 'opacity-100' : 'opacity-0'}`}
-            />
-          ))}
-          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,#060f1e,transparent_12%_92%,#060f1e)] lg:bg-[linear-gradient(to_bottom,#060f1e,transparent_13%_86%,#060f1e),linear-gradient(to_right,#060f1e_0%,transparent_41%)]" />
-        </div>
+      {/* DESKTOP IMAGE - FULL WIDTH ON RIGHT */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[72%] lg:block"
+      >
+        {slides.map((slide, index) => (
+          <SafeImage
+            key={slide.id}
+            src={slide.image}
+            alt=""
+            loading={index === 0 ? 'eager' : 'lazy'}
+            // className={`absolute inset-0 h-full w-full object-contain object-right transition-opacity duration-700 ${
+            //   currentSlide === index ? 'opacity-100' : 'opacity-0'
+            // }`}
+            className={`absolute inset-0 h-full w-full object-contain object-right transition-opacity duration-700 ${currentSlide === index ? 'opacity-100' : 'opacity-0'}`}
+          />
+        ))}
 
-        {/* Search card */}
-        <div className="relative mx-auto mt-2 w-full max-w-xl lg:mx-0 lg:mt-6 lg:max-w-[28rem]">
-          {formPanel}
+        {/* Fade only on the left side behind the search card */}
+        <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(to_right,#060f1e_0%,rgba(6,15,30,0.85)_18%,rgba(6,15,30,0.35)_38%,transparent_60%)]" />
+      </div>
+
+      {/* MAIN CONTENT */}
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col justify-center px-3 py-8 sm:px-4 sm:py-10 lg:min-h-[35rem] lg:py-12">
+
+        <div className="w-full max-w-xl lg:max-w-[29rem]">
+
+          {/* SLIDE TEXT */}
+          <div className="grid w-full">
+
+            {slides.map((slide, index) => (
+              <div
+                key={slide.id}
+                aria-hidden={index !== currentSlide}
+                className={`[grid-area:1/1] transition-opacity duration-700 ${
+                  index === currentSlide
+                    ? 'opacity-100'
+                    : 'pointer-events-none opacity-0'
+                }`}
+              >
+                <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-blue-100 sm:mb-4">
+                  <span
+                    aria-hidden="true"
+                    className="h-0.5 w-6 shrink-0 bg-primary-red"
+                  />
+
+                  {slide.subtitle}
+                </p>
+
+                <h2 className="text-[clamp(1.75rem,7vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.03em] lg:text-[clamp(2rem,3.2vw,2.75rem)]">
+                  {slide.title}
+                </h2>
+              </div>
+            ))}
+
+          </div>
+
+          {/* MOBILE IMAGE */}
+          <div
+            aria-hidden="true"
+            className="relative mx-auto mt-5 aspect-[16/9] w-full overflow-hidden lg:hidden"
+          >
+            {slides.map((slide, index) => (
+              <SafeImage
+                key={slide.id}
+                src={slide.image}
+                alt=""
+                loading={index === 0 ? 'eager' : 'lazy'}
+                className={`absolute inset-0 h-full w-full object-contain object-center transition-opacity duration-700 ${
+                  currentSlide === index ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            ))}
+          </div>
+
+          {/* SEARCH CARD */}
+          <div className="relative mt-5 w-full lg:mt-6">
+            {formPanel}
+          </div>
+
         </div>
       </div>
 
-      {/* Bottom bar: slide dots and pause / play button */}
-      <div className="relative mx-auto w-full max-w-7xl px-3 pb-4 pt-3 sm:px-4 lg:absolute lg:inset-x-0 lg:bottom-0 lg:pt-0">
+      {/* SLIDER CONTROLS */}
+      <div className="relative z-20 mx-auto w-full max-w-7xl px-3 pb-4 pt-3 sm:px-4 lg:absolute lg:inset-x-0 lg:bottom-0 lg:pb-4 lg:pt-0">
         <div className="mx-auto flex max-w-xl items-center justify-end lg:max-w-none">
-          <div className="flex items-center" role="group" aria-label="Banner slides">
+
+          <div
+            className="flex items-center"
+            role="group"
+            aria-label="Banner slides"
+          >
+
             {slides.map((slide, index) => (
               <button
                 key={slide.id}
@@ -434,25 +546,35 @@ const HeroSlider = () => {
                 aria-pressed={currentSlide === index}
                 className="grid h-11 w-6 place-items-center rounded-md sm:w-8"
               >
-                <span className={`h-1.5 rounded-full transition-all duration-300 ${currentSlide === index ? 'w-5 bg-white' : 'w-2 bg-white/55'}`} />
+                <span
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    currentSlide === index
+                      ? 'w-5 bg-white'
+                      : 'w-2 bg-white/55'
+                  }`}
+                />
               </button>
             ))}
+
             <button
               type="button"
               onClick={() => setPaused((value) => !value)}
               aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
               className="ml-1 grid h-10 w-10 place-items-center rounded-full border border-white/40 bg-[#060f1e]/70 text-white transition hover:bg-primary-blue"
             >
-              {paused ? <FaPlay aria-hidden="true" className="text-[11px]" /> : <FaPause aria-hidden="true" className="text-[11px]" />}
+              {paused ? (
+                <FaPlay aria-hidden="true" className="text-[11px]" />
+              ) : (
+                <FaPause aria-hidden="true" className="text-[11px]" />
+              )}
             </button>
+
           </div>
         </div>
       </div>
+
     </section>
   )
 }
 
 export default HeroSlider
-
-
-//
