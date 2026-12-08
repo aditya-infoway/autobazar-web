@@ -1,7 +1,7 @@
+// src/pages/VehicleDetail.jsx
 import { useState, useEffect, useMemo } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import {
-  FaArrowLeft,
   FaHeart,
   FaShareAlt,
   FaPhone,
@@ -14,6 +14,11 @@ import {
   FaTachometerAlt,
   FaUserFriends,
   FaChevronLeft,
+  FaChevronRight,
+  FaStar,
+  FaSearchPlus,
+  FaSyncAlt,
+  FaShieldAlt,
 } from 'react-icons/fa'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
@@ -36,17 +41,33 @@ function parseLakhRupee(str) {
   return 800000
 }
 
+const COLOR_OPTIONS = [
+  { name: 'Midnight Black', className: 'bg-slate-900' },
+  { name: 'Pearl White', className: 'bg-slate-100' },
+  { name: 'Racing Red', className: 'bg-red-600' },
+  { name: 'Ocean Blue', className: 'bg-blue-700' },
+]
+
 const VehicleDetail = () => {
   const { id, category } = useParams()
   const navigate = useNavigate()
-  const { priceMultiplier } = useCity()
+  const { cityId, priceMultiplier } = useCity()
   const { addView } = useRecentlyViewed()
   const { add, canAdd, isInCompare, resolveKeyByName } = useCompareList()
   const { toggle: toggleWishlist, isInWishlist } = useWishlist()
+
   const [selectedImage, setSelectedImage] = useState(0)
   const [selectedVariant, setSelectedVariant] = useState(0)
+  const [selectedColor, setSelectedColor] = useState(0)
+  const [activeTab, setActiveTab] = useState('overview')
   const [leadOpen, setLeadOpen] = useState(false)
   const [exitShown, setExitShown] = useState(false)
+
+  // Interactive Hover Zoom & 360° Drag Rotation State
+  const [isZoomed, setIsZoomed] = useState(false)
+  const [zoomPos, setZoomPos] = useState({ x: 50, y: 50 })
+  const [is360Mode, setIs360Mode] = useState(false)
+  const [dragStartX, setDragStartX] = useState(null)
 
   useEffect(() => {
     const h = () => setLeadOpen(true)
@@ -76,6 +97,7 @@ const VehicleDetail = () => {
     brand: 'Maruti',
     price: '₹ 5.73 - 8.67 Lakh',
     year: '2024',
+    rating: 4.5,
     fuelType: 'Petrol',
     transmission: 'Manual',
     mileage: '23.2 kmpl',
@@ -110,7 +132,7 @@ const VehicleDetail = () => {
         'Fuel Type': 'Petrol',
       },
       'Dimensions & Weight': {
-        Length: '3840 mm',   
+        Length: '3840 mm',
         Width: '1735 mm',
         Height: '1530 mm',
         Wheelbase: '2450 mm',
@@ -125,11 +147,21 @@ const VehicleDetail = () => {
     },
   }
 
-  const variantPriceStr = vehicleData.variants[selectedVariant]?.price
+  const variantObj = vehicleData.variants[selectedVariant] || vehicleData.variants[0]
+  const variantPriceStr = variantObj?.price
+
   const emiPrincipal = useMemo(
     () => parseLakhRupee(variantPriceStr),
     [variantPriceStr]
   )
+
+  const approxMonthlyEmi = useMemo(() => {
+    const monthlyRate = 0.095 / 12
+    const months = 60
+    const loan = emiPrincipal * 0.85
+    const emi = (loan * monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate, months) - 1)
+    return Math.round(emi).toLocaleString('en-IN')
+  }, [emiPrincipal])
 
   const displayPrice = useMemo(
     () => adjustPriceDisplayForCity(vehicleData.price, priceMultiplier),
@@ -138,6 +170,8 @@ const VehicleDetail = () => {
 
   const catalogKey = resolveKeyByName(vehicleData.name)
   const compareAdded = Boolean(catalogKey && isInCompare(catalogKey))
+  const wishlistKey = `${vehicleName}-${category}`
+  const wishlisted = isInWishlist(wishlistKey)
 
   useEffect(() => {
     addView({
@@ -151,7 +185,7 @@ const VehicleDetail = () => {
 
   const categoryLabel = category
     ? category.charAt(0).toUpperCase() + category.slice(1)
-    : 'Cars'
+    : 'Car'
 
   const quickSpecs = [
     { icon: FaGasPump, label: 'Fuel', value: vehicleData.fuelType },
@@ -160,144 +194,402 @@ const VehicleDetail = () => {
     { icon: FaUserFriends, label: 'Seating', value: vehicleData.seating },
   ]
 
+  const jumpTabs = [
+    { id: 'overview', label: 'Overview' },
+    { id: 'variants', label: 'Variants & Price' },
+    { id: 'specs', label: 'Specs & Features' },
+    { id: 'emi', label: 'EMI Calculator' },
+  ]
+
+  const handleJump = (tabId) => {
+    setActiveTab(tabId)
+    const el = document.getElementById(`section-${tabId}`)
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  const prevImage = () =>
+    setSelectedImage((prev) => (prev - 1 + vehicleData.images.length) % vehicleData.images.length)
+  const nextImage = () =>
+    setSelectedImage((prev) => (prev + 1) % vehicleData.images.length)
+
+  // Hover Zoom + 360° Drag Handlers
+  const handleStageMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    if (is360Mode) {
+      if (dragStartX !== null) {
+        const delta = e.clientX - dragStartX
+        if (Math.abs(delta) > 45) {
+          setDragStartX(e.clientX)
+          if (delta > 0) nextImage()
+          else prevImage()
+        }
+      }
+      return
+    }
+    const x = ((e.clientX - rect.left) / rect.width) * 100
+    const y = ((e.clientY - rect.top) / rect.height) * 100
+    setZoomPos({ x: Math.max(0, Math.min(100, x)), y: Math.max(0, Math.min(100, y)) })
+  }
+
   return (
-    <div className="min-h-screen bg-gray-50  lg:pb-10">
+    <div className="min-h-screen bg-[#F4F6FA] pb-14">
       <Header />
 
-      <main className="container mx-auto px-4 md:px-6 py-6 md:py-10 max-w-[1400px]">
-        <div className="sticky sticky-below-header z-30 -mx-4 px-4 md:px-0 py-0 mb-6 bg-gray-50/95 backdrop-blur border-b border-gray-200/80 md:static md:border-0 md:bg-transparent md:mb-6 md:py-0 md:mx-0">
+      <main className="container mx-auto px-4 md:px-6 py-5 md:py-8 max-w-[1400px]">
+        {/* Sticky Location Selector */}
+        <div className="sticky sticky-below-header z-30 -mx-4 px-4 md:px-0 mb-5 bg-[#F4F6FA]/95 backdrop-blur border-b border-gray-200/80 md:static md:border-0 md:bg-transparent md:mx-0">
           <LocationSelector />
         </div>
-        
-        <Link
-          to="/vehicles"
-          className="inline-flex items-center text-sm text-primary-blue hover:text-primary-red mb-5 font-semibold transition-colors"
-        >
-          <FaChevronLeft className="mr-2 text-xs" />
-          Back to listings
-        </Link>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 space-y-5">
-            {/* Gallery */}
-            <div className="rounded-2xl bg-white border border-gray-200/80 shadow-sm overflow-hidden">
-              <div className="relative h-64 sm:h-[26rem] bg-gray-100">
-                <SafeImage
-                  src={vehicleData.images[selectedImage]}
-                  alt={vehicleData.name}
-                  className="h-full w-full object-cover"
-                  loading={selectedImage === 0 ? 'eager' : 'lazy'}
+        {/* Modern Hero Title Header (No Breadcrumb) */}
+        <div
+          id="section-overview"
+          className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white border border-gray-200/80 rounded-2xl p-4 md:p-6 mb-5 shadow-sm"
+        >
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                to="/vehicles"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-100 hover:bg-primary-blue hover:text-white text-xs font-bold text-gray-700 transition-colors"
+              >
+                <FaChevronLeft className="text-[9px]" />
+                <span>All Vehicles</span>
+              </Link>
+              <span className="px-2.5 py-1 rounded-full bg-blue-50 text-primary-blue text-[11px] font-bold uppercase tracking-wider">
+                {vehicleData.year} {categoryLabel}
+              </span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200/70 text-amber-700 text-[11px] font-bold">
+                <FaStar className="text-amber-400 text-[10px]" />
+                {vehicleData.rating} / 5
+              </span>
+            </div>
+
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-extrabold text-gray-900 tracking-tight">
+              {vehicleData.year} {vehicleData.name}
+            </h1>
+            <p className="text-xs sm:text-sm text-gray-500 flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-1.5 font-medium text-gray-700">
+                <FaMapMarkerAlt className="text-primary-red text-xs" />
+                {cityId || 'Ahmedabad, Gujarat'}
+              </span>
+              <span>•</span>
+              <span>{vehicleData.brand} Certified Showroom</span>
+              <span>•</span>
+              <span className="text-emerald-600 font-semibold">Instant Offers Available</span>
+            </p>
+          </div>
+
+          {/* Color Swatches */}
+          <div className="flex flex-col items-start md:items-end gap-1.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+              Color: <span className="text-gray-800">{COLOR_OPTIONS[selectedColor].name}</span>
+            </span>
+            <div className="flex items-center gap-2">
+              {COLOR_OPTIONS.map((color, idx) => (
+                <button
+                  key={color.name}
+                  type="button"
+                  title={color.name}
+                  onClick={() => setSelectedColor(idx)}
+                  className={`w-6 h-6 rounded-full border border-gray-300 transition-all ${color.className} ${
+                    selectedColor === idx ? 'ring-2 ring-primary-blue ring-offset-2 scale-110' : 'opacity-80 hover:opacity-100'
+                  }`}
                 />
-                <div className="absolute top-3 right-3 flex space-x-2">
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Sub-Navigation Jump Tabs */}
+        <div className="bg-white border border-gray-200/80 rounded-xl px-4 md:px-6 mb-6 shadow-sm overflow-x-auto scrollbar-hide">
+          <div className="flex items-center gap-7 min-w-max">
+            {jumpTabs.map((tab) => {
+              const isActive = activeTab === tab.id
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => handleJump(tab.id)}
+                  className={`py-3.5 text-xs md:text-sm font-bold uppercase tracking-wide border-b-2 transition-colors ${
+                    isActive
+                      ? 'border-primary-red text-primary-red'
+                      : 'border-transparent text-gray-500 hover:text-primary-blue'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Main Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left Column */}
+          <div className="lg:col-span-8 space-y-6">
+            {/* Gallery with Vertical Thumbnails + 360° & Hover Zoom */}
+            <div className="rounded-2xl bg-white border border-gray-200/80 shadow-sm p-3 md:p-4">
+              <div className="flex flex-col-reverse sm:flex-row gap-3">
+                {/* Vertical Thumbnails */}
+                <div className="flex sm:flex-col gap-2.5 overflow-x-auto sm:overflow-y-auto sm:w-24 flex-shrink-0 scrollbar-hide">
+                  {vehicleData.images.map((img, index) => {
+                    const labels = ['Exterior', 'Angle 2', 'Showcase']
+                    return (
+                      <button
+                        key={index}
+                        type="button"
+                        onClick={() => setSelectedImage(index)}
+                        className={`relative flex-shrink-0 w-24 h-16 sm:w-full sm:h-20 rounded-xl overflow-hidden border-2 transition-all group ${
+                          selectedImage === index
+                            ? 'border-primary-red ring-2 ring-primary-red/20'
+                            : 'border-gray-200 opacity-75 hover:opacity-100'
+                        }`}
+                      >
+                        <SafeImage
+                          src={img}
+                          alt={`${vehicleData.name} ${labels[index] || index + 1}`}
+                          className="h-full w-full object-cover"
+                          loading="lazy"
+                        />
+                        <span className="absolute bottom-1 left-1 right-1 text-[9px] font-bold text-white bg-black/60 rounded px-1 py-0.5 text-center truncate">
+                          {labels[index] || `View ${index + 1}`}
+                        </span>
+                      </button>
+                    )
+                  })}
+
+                  {/* 360° Toggle Thumbnail Tile */}
                   <button
                     type="button"
                     onClick={() => {
-                      const productToSave = {
-                        id: vehicleName + '-' + category,
-                        category: category || 'car',
-                        slug: id,
-                        name: vehicleData.name,
-                        brand: vehicleData.brand,
-                        price: displayPrice,
-                        image: vehicleData.images[0],
-                        mileage: vehicleData.mileage,
-                        fuelType: vehicleData.fuelType,
-                      }
-                      toggleWishlist(productToSave)
+                      setIs360Mode((prev) => !prev)
+                      setIsZoomed(false)
                     }}
-                    className={`p-2.5 rounded-full shadow-sm hover:scale-105 transition-transform ${isInWishlist(vehicleName + '-' + category) ? 'bg-red-100' : 'bg-white/95'
-                      }`}
-                    aria-label="Add to wishlist"
+                    className={`flex-shrink-0 w-24 h-16 sm:w-full sm:h-20 rounded-xl border-2 flex flex-col items-center justify-center gap-1 transition-all ${
+                      is360Mode
+                        ? 'border-primary-blue bg-primary-blue text-white shadow-md'
+                        : 'border-dashed border-gray-300 bg-gray-50 text-primary-blue hover:border-primary-blue'
+                    }`}
                   >
-                    <FaHeart className={`text-sm ${isInWishlist(vehicleName + '-' + category) ? 'text-red-600' : 'text-gray-500'}`} />
-                  </button>
-                  <button
-                    type="button"
-                    className="bg-white/95 p-2.5 rounded-full shadow-sm hover:scale-105 transition-transform"
-                    aria-label="Share"
-                  >
-                    <FaShareAlt className="text-gray-500 text-sm" />
+                    <FaSyncAlt className={`text-sm ${is360Mode ? 'animate-spin' : ''}`} />
+                    <span className="text-[10px] font-extrabold uppercase tracking-wide">360° Spin</span>
                   </button>
                 </div>
-              </div>
-              <div className="flex gap-2 p-3 overflow-x-auto scrollbar-hide bg-gray-50/60">
-                {vehicleData.images.map((img, index) => (
-                  <button
-                    key={index}
-                    type="button"
-                    onClick={() => setSelectedImage(index)}
-                    className={`flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 transition-all ${selectedImage === index ? 'border-primary-blue' : 'border-transparent opacity-70 hover:opacity-100'
-                      }`}
-                  >
-                    <SafeImage
-                      src={img}
-                      alt={`${vehicleData.name} ${index + 1}`}
-                      className="h-full w-full object-cover"
-                      loading="lazy"
-                    />
-                  </button>
-                ))}
-              </div>
-            </div>
 
-            {/* EMI */}
-            <div className="rounded-2xl bg-white border border-gray-200/80 shadow-sm p-5 hidden">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-                <h3 className="text-base font-bold text-gray-900">EMI for this variant</h3>
-                <Link
-                  to="/compare"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-blue hover:text-primary-red transition-colors"
+                {/* Main Interactive Image Stage */}
+                <div
+                  onMouseEnter={() => {
+                    if (!is360Mode) setIsZoomed(true)
+                  }}
+                  onMouseLeave={() => {
+                    setIsZoomed(false)
+                    setDragStartX(null)
+                  }}
+                  onMouseDown={(e) => {
+                    if (is360Mode) setDragStartX(e.clientX)
+                  }}
+                  onMouseUp={() => setDragStartX(null)}
+                  onMouseMove={handleStageMouseMove}
+                  className={`relative flex-1 rounded-2xl overflow-hidden bg-slate-950 h-64 sm:h-[27rem] select-none ${
+                    is360Mode ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'
+                  }`}
                 >
-                  <FaBalanceScale className="text-xs" />
-                  Compare models
-                </Link>
+                  <SafeImage
+                    src={vehicleData.images[selectedImage]}
+                    alt={vehicleData.name}
+                    style={
+                      isZoomed && !is360Mode
+                        ? {
+                            transform: 'scale(1.8)',
+                            transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`,
+                          }
+                        : {
+                            transform: 'scale(1)',
+                            transformOrigin: '50% 50%',
+                          }
+                    }
+                    className="h-full w-full object-cover transition-transform duration-200 ease-out pointer-events-none"
+                    loading={selectedImage === 0 ? 'eager' : 'lazy'}
+                  />
+
+                  {/* Top-Left Mode Indicator Badge */}
+                  <div className="absolute top-3 left-3 flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        setIs360Mode((prev) => !prev)
+                        setIsZoomed(false)
+                      }}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold backdrop-blur-md shadow transition-colors ${
+                        is360Mode
+                          ? 'bg-primary-red text-white'
+                          : 'bg-black/60 text-white hover:bg-black/80'
+                      }`}
+                    >
+                      <FaSyncAlt className={`text-[10px] ${is360Mode ? 'animate-spin' : ''}`} />
+                      <span>{is360Mode ? '360° Active (Drag Left/Right)' : '360° View'}</span>
+                    </button>
+
+                    {!is360Mode && (
+                      <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/90 text-gray-800 text-[10px] font-bold shadow">
+                        <FaSearchPlus className="text-primary-blue text-[10px]" />
+                        <span>{isZoomed ? 'Zoom Active' : 'Hover to Zoom'}</span>
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Top-Right Wishlist & Share */}
+                  <div className="absolute top-3 right-3 flex gap-2">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        toggleWishlist({
+                          id: wishlistKey,
+                          category: category || 'car',
+                          slug: id,
+                          name: vehicleData.name,
+                          brand: vehicleData.brand,
+                          price: displayPrice,
+                          image: vehicleData.images[0],
+                          mileage: vehicleData.mileage,
+                          fuelType: vehicleData.fuelType,
+                        })
+                      }}
+                      className={`p-2.5 rounded-full shadow-md backdrop-blur-sm transition-transform hover:scale-105 ${
+                        wishlisted ? 'bg-red-100 text-red-600' : 'bg-white/95 text-gray-600'
+                      }`}
+                      aria-label="Add to wishlist"
+                    >
+                      <FaHeart className="text-sm" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        if (navigator.share) {
+                          navigator.share({ title: vehicleData.name, url: window.location.href }).catch(() => {})
+                        }
+                      }}
+                      className="bg-white/95 text-gray-600 p-2.5 rounded-full shadow-md backdrop-blur-sm hover:scale-105 transition-transform"
+                      aria-label="Share"
+                    >
+                      <FaShareAlt className="text-sm" />
+                    </button>
+                  </div>
+
+                  {/* Bottom Counter & Prev/Next Arrows */}
+                  <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/65 backdrop-blur-sm text-white text-xs font-semibold">
+                    Angle {selectedImage + 1} / {vehicleData.images.length}
+                  </div>
+                  <div className="absolute bottom-3 right-3 flex gap-2">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        prevImage()
+                      }}
+                      aria-label="Previous angle"
+                      className="w-8 h-8 rounded-full bg-black/65 hover:bg-black/85 text-white flex items-center justify-center backdrop-blur-sm transition-colors"
+                    >
+                      <FaChevronLeft className="text-xs" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        nextImage()
+                      }}
+                      aria-label="Next angle"
+                      className="w-8 h-8 rounded-full bg-black/65 hover:bg-black/85 text-white flex items-center justify-center backdrop-blur-sm transition-colors"
+                    >
+                      <FaChevronRight className="text-xs" />
+                    </button>
+                  </div>
+                </div>
               </div>
-              <EMICalculator key={selectedVariant} vehiclePrice={emiPrincipal} showChart />
+
+              {/* Trust Badges Strip */}
+              <div className="grid grid-cols-3 gap-2.5 mt-4 pt-3 border-t border-gray-100 text-center">
+                <div className="bg-blue-50/60 rounded-xl py-2 px-3">
+                  <p className="text-[11px] font-extrabold text-primary-blue">Verified Listing</p>
+                  <p className="text-[10px] text-gray-500">Updated {vehicleData.year} Pricing</p>
+                </div>
+                <div className="bg-emerald-50/70 rounded-xl py-2 px-3">
+                  <p className="text-[11px] font-extrabold text-emerald-700">EMI from ₹{approxMonthlyEmi}/mo</p>
+                  <p className="text-[10px] text-gray-500">Easy Dealer Finance</p>
+                </div>
+                <div className="bg-amber-50/70 rounded-xl py-2 px-3">
+                  <p className="text-[11px] font-extrabold text-amber-700">Priority Test Drive</p>
+                  <p className="text-[10px] text-gray-500">At Nearest Showroom</p>
+                </div>
+              </div>
             </div>
 
-            {/* Variants */}
-            <div className="rounded-2xl bg-white border border-gray-200/80 shadow-sm p-5">
-              <h3 className="text-base font-bold text-gray-900 mb-3">Select variant</h3>
-              <div className="grid sm:grid-cols-2 gap-2.5">
-                {vehicleData.variants.map((variant, index) => (
-                  <button
-                    key={variant.name}
-                    type="button"
-                    onClick={() => setSelectedVariant(index)}
-                    className={`text-left p-3.5 rounded-xl border transition-all ${selectedVariant === index
-                      ? 'border-primary-blue bg-primary-light shadow-sm'
-                      : 'border-gray-200 hover:border-gray-300'
+            {/* Variants Selector */}
+            <div id="section-variants" className="rounded-2xl bg-white border border-gray-200/80 shadow-sm p-5 md:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <h2 className="text-lg font-display font-extrabold text-gray-900">Select Variant</h2>
+                  <p className="text-xs text-gray-500">Choose a trim to update estimated EMI & offers</p>
+                </div>
+                <span className="text-xs font-bold text-primary-blue bg-blue-50 px-3 py-1 rounded-full">
+                  {vehicleData.variants.length} Variants
+                </span>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-3">
+                {vehicleData.variants.map((variant, index) => {
+                  const active = selectedVariant === index
+                  return (
+                    <button
+                      key={variant.name}
+                      type="button"
+                      onClick={() => setSelectedVariant(index)}
+                      className={`text-left p-4 rounded-xl border-2 transition-all ${
+                        active
+                          ? 'border-primary-blue bg-blue-50/40 shadow-sm'
+                          : 'border-gray-200/80 hover:border-gray-300 bg-white'
                       }`}
-                  >
-                    <div className="flex justify-between items-start gap-3">
-                      <div className="min-w-0">
-                        <h4 className="font-bold text-sm text-gray-900">{variant.name}</h4>
-                        <p className="text-xs text-gray-500 truncate">{variant.features.join(', ')}</p>
+                    >
+                      <div className="flex justify-between items-start gap-3">
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <h3 className="font-extrabold text-sm text-gray-900">{variant.name}</h3>
+                            {active && (
+                              <span className="px-2 py-0.5 rounded bg-primary-blue text-white text-[10px] font-bold">
+                                Selected
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs text-gray-500 mt-1 truncate">{variant.features.join(' • ')}</p>
+                        </div>
+                        <p className="text-sm font-extrabold text-primary-red whitespace-nowrap">{variant.price}</p>
                       </div>
-                      <p className="text-sm font-bold text-primary-red whitespace-nowrap">{variant.price}</p>
-                    </div>
-                  </button>
-                ))}
+                    </button>
+                  )
+                })}
               </div>
             </div>
 
             {/* Specifications */}
-            <div className="rounded-2xl bg-white border border-gray-200/80 shadow-sm p-5">
-              <h3 className="text-base font-bold text-gray-900 mb-4">Specifications</h3>
-              <div className="space-y-5">
+            <div id="section-specs" className="rounded-2xl bg-white border border-gray-200/80 shadow-sm p-5 md:p-6">
+              <h2 className="text-lg font-display font-extrabold text-gray-900 mb-4">Specifications & Features</h2>
+              <div className="space-y-4">
                 {Object.entries(vehicleData.specifications).map(([specCategory, specs]) => (
-                  <div key={specCategory}>
-                    <h4 className="text-xs font-bold uppercase tracking-wide text-gray-400 mb-2.5">
+                  <div key={specCategory} className="rounded-xl border border-gray-100 bg-gray-50/70 p-4">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-primary-blue mb-3">
                       {specCategory}
-                    </h4>
-                    <div className="grid sm:grid-cols-2 gap-x-6 gap-y-0 rounded-xl bg-gray-50/70 px-4">
+                    </h3>
+                    <div className="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
                       {Object.entries(specs).map(([key, value]) => (
                         <div
                           key={key}
-                          className="flex justify-between items-center py-2.5 border-b border-gray-100 last:border-0 sm:[&:nth-last-child(-n+2)]:border-0"
+                          className="flex justify-between items-center py-2 border-b border-gray-200/60 last:border-0"
                         >
-                          <span className="text-sm text-gray-500">{key}</span>
-                          <span className="text-sm font-semibold text-gray-900 text-right">{value}</span>
+                          <span className="text-xs sm:text-sm text-gray-500">{key}</span>
+                          <span className="text-xs sm:text-sm font-bold text-gray-900 text-right">{value}</span>
                         </div>
                       ))}
                     </div>
@@ -305,95 +597,123 @@ const VehicleDetail = () => {
                 ))}
               </div>
             </div>
+
+            {/* Interactive EMI Calculator */}
+            <div id="section-emi" className="rounded-2xl bg-white border border-gray-200/80 shadow-sm p-5 md:p-6">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                <div>
+                  <h2 className="text-lg font-display font-extrabold text-gray-900">EMI Calculator — {variantObj.name}</h2>
+                  <p className="text-xs text-gray-500">Adjust loan tenure and down payment to estimate monthly cost</p>
+                </div>
+                <Link
+                  to="/compare"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-primary-blue hover:text-primary-red transition-colors"
+                >
+                  <FaBalanceScale className="text-xs" />
+                  Compare Models
+                </Link>
+              </div>
+              <EMICalculator key={selectedVariant} vehiclePrice={emiPrincipal} showChart />
+            </div>
           </div>
 
-          {/* Sidebar */}
-          <div className="lg:col-span-1">
-            <div className="rounded-2xl bg-white border border-gray-200/80 shadow-sm p-5 lg:sticky lg:top-24">
-              <h1 className="text-xl md:text-2xl font-bold text-gray-900 mb-1 leading-tight">
-                {vehicleData.name}
-              </h1>
-              <p className="text-sm text-gray-500 mb-4">
-                {vehicleData.brand} • {vehicleData.year}
-              </p>
-
-              <div className="mb-4 pb-4 border-b border-gray-100">
-                <p className="text-2xl font-bold text-primary-red mb-1">{displayPrice}</p>
-                <p className="text-xs text-gray-400">
-                  Indicative range for your city (on-road factors approximated)
+          {/* Right Column: Deep-Navy Summary Card */}
+          <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+            <div className="rounded-2xl bg-gradient-to-br from-[#0B1739] via-[#102354] to-[#17337A] text-white p-5 md:p-6 shadow-xl border border-blue-900/40">
+              <div className="pb-4 border-b border-white/10">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-blue-200">
+                    Price Summary • {variantObj.name}
+                  </span>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">
+                    <FaShieldAlt className="text-[9px]" /> Best Deal
+                  </span>
+                </div>
+                <p className="text-2xl md:text-3xl font-extrabold text-white mt-1.5">{displayPrice}</p>
+                <p className="text-[11px] text-blue-200/85 mt-1">
+                  Selected trim: <strong className="text-white">{variantPriceStr}</strong> • EMI ~₹{approxMonthlyEmi}/mo
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-2 mb-4 pb-4 border-b border-gray-100">
+              {/* 2x2 Quick Specs */}
+              <div className="grid grid-cols-2 gap-2.5 my-4">
                 {quickSpecs.map(({ icon: Icon, label, value }) => (
-                  <div key={label} className="flex items-center gap-2 bg-gray-50 rounded-lg px-2.5 py-2">
-                    <Icon className="text-primary-blue text-sm flex-shrink-0" />
+                  <div key={label} className="flex items-center gap-2.5 bg-white/10 border border-white/10 rounded-xl px-3 py-2.5">
+                    <Icon className="text-blue-300 text-sm flex-shrink-0" />
                     <div className="min-w-0">
-                      <p className="text-[10px] text-gray-400 leading-tight">{label}</p>
-                      <p className="text-xs font-bold text-gray-900 truncate">{value}</p>
+                      <p className="text-[10px] text-blue-200/80 leading-tight">{label}</p>
+                      <p className="text-xs font-bold text-white truncate">{value}</p>
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="mb-5">
-                <h3 className="text-xs font-bold uppercase tracking-wide text-gray-400 mb-2.5">Key features</h3>
+              {/* Key Features */}
+              <div className="bg-white/5 border border-white/10 rounded-xl p-3.5 mb-5">
+                <h3 className="text-[11px] font-bold uppercase tracking-wider text-blue-200 mb-2.5">
+                  Key Highlights
+                </h3>
                 <div className="grid grid-cols-2 gap-x-2 gap-y-1.5">
                   {vehicleData.features.slice(0, 6).map((feature, index) => (
-                    <div key={index} className="flex items-center text-xs text-gray-700">
-                      <FaCheck className="text-primary-blue mr-1.5 text-[10px] shrink-0" />
+                    <div key={index} className="flex items-center text-xs text-blue-50">
+                      <FaCheck className="text-emerald-400 mr-1.5 text-[10px] shrink-0" />
                       <span className="truncate">{feature}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
+              {/* Action Buttons */}
               <div className="space-y-2.5">
                 <button
                   type="button"
                   onClick={() => setLeadOpen(true)}
-                  className="w-full rounded-xl py-3 text-sm font-bold text-white bg-gradient-to-r from-primary-red to-primary-red-end shadow-sm transition-all hover:shadow-md active:scale-[0.98]"
+                  className="w-full rounded-xl py-3 text-sm font-bold text-white bg-gradient-to-r from-primary-red to-primary-red-end shadow-lg transition-all hover:brightness-110 active:scale-[0.98]"
                 >
-                  Get best price
+                  Get Best Price & Offers
                 </button>
-                <button
-                  type="button"
-                  className="w-full rounded-xl bg-white border border-primary-blue text-primary-blue py-2.5 text-sm font-bold hover:bg-primary-light transition-colors"
-                >
-                  Book test drive
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (catalogKey && !compareAdded && canAdd) add(catalogKey)
-                    navigate('/compare')
-                  }}
-                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-gray-100 text-gray-800 py-2.5 text-sm font-bold hover:bg-gray-200 transition-colors"
-                >
-                  <FaBalanceScale className="text-xs" />
-                  {compareAdded ? 'View compare' : 'Add to compare'}
-                </button>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setLeadOpen(true)}
+                    className="rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white py-2.5 text-xs font-bold transition-colors"
+                  >
+                    Book Test Drive
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (catalogKey && !compareAdded && canAdd) add(catalogKey)
+                      navigate('/compare')
+                    }}
+                    className="flex items-center justify-center gap-1.5 rounded-xl bg-white text-[#0B1739] py-2.5 text-xs font-bold hover:bg-blue-50 transition-colors"
+                  >
+                    <FaBalanceScale className="text-xs" />
+                    {compareAdded ? 'In Compare' : 'Compare'}
+                  </button>
+                </div>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-gray-100">
-                <h3 className="text-xs font-bold uppercase tracking-wide text-gray-400 mb-2.5">Contact dealer</h3>
-                <div className="space-y-1.5">
-                  <div className="flex items-center text-xs text-gray-600">
-                    <FaPhone className="mr-2 text-primary-blue text-xs shrink-0" />
-                    +91 98765 43210
-                  </div>
-                  <div className="flex items-center text-xs text-gray-600">
-                    <FaEnvelope className="mr-2 text-primary-blue text-xs shrink-0" />
-                    dealer@autobazar.com
-                  </div>
-                  <div className="flex items-center text-xs text-gray-600">
-                    <FaMapMarkerAlt className="mr-2 text-primary-blue text-xs shrink-0" />
-                    Ahmedabad, Gujarat
-                  </div>
+              {/* Contact Dealer */}
+              <div className="mt-5 pt-4 border-t border-white/10 space-y-1.5 text-xs text-blue-100">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-blue-200 mb-2">
+                  Authorized Dealer
+                </p>
+                <div className="flex items-center gap-2">
+                  <FaPhone className="text-blue-300 text-xs shrink-0" />
+                  <span>+91 98765 43210</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <FaEnvelope className="text-blue-300 text-xs shrink-0" />
+                  <span>dealer@autobazar.com</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <FaMapMarkerAlt className="text-blue-300 text-xs shrink-0" />
+                  <span>{cityId || 'Ahmedabad, Gujarat'}</span>
                 </div>
               </div>
             </div>
-          </div>
+          </aside>
         </div>
       </main>
 

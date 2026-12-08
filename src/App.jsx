@@ -41,7 +41,7 @@ import Wishlist from './pages/Wishlist'
 import Admin from './pages/Admin'
 import './App.css'
 
-/** Reserves mobile space for the fixed action dock on every route. */
+/** Reserves mobile space for the fixed action dock and pins the footer to the bottom with zero gap below it. */
 function RouteShell({ children }) {
   const { pathname } = useLocation()
   const hideDock = pathname.startsWith('/admin')
@@ -50,7 +50,7 @@ function RouteShell({ children }) {
       className={
         hideDock
           ? ''
-          : 'min-h-[100dvh] pb-[var(--mobile-dock-space)] lg:pb-0'
+          : 'flex min-h-[100dvh] flex-col pb-[var(--mobile-dock-space)] lg:pb-0 [&>*]:flex [&>*]:flex-1 [&>*]:flex-col [&>*]:!pb-0 [&_footer]:mt-auto'
       }
     >
       {children}
@@ -109,11 +109,10 @@ function App() {
               <Route path="/admin" element={<Admin />} />
             </Routes>
           </RouteShell>
-        </Router>    
+        </Router>
       </CityProvider>
     </CategoryProvider>
   )
 }
 
 export default App
-

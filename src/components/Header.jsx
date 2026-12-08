@@ -23,7 +23,7 @@ import {
   FaMapMarkerAlt,
   FaEnvelope,
 } from 'react-icons/fa'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { getStoredUser } from './AuthModal'
 import LocationPickerModal from './location/LocationPickerModal'
 import SafeImage from './ui/SafeImage'
@@ -59,6 +59,117 @@ const moreLinks = [
 ]
 
 const LOCATION_STORAGE_KEY = 'autobazar_city'
+
+const ROUTE_LABELS = {
+  brands: 'Brands',
+  categories: 'Categories',
+  contact: 'Contact Us',
+  vehicles: 'Vehicles',
+  popular: 'Popular Vehicles',
+  'new-launches': 'New Launches',
+  stores: 'Brand Stores',
+  about: 'About Us',
+  privacy: 'Privacy Policy',
+  terms: 'Terms & Conditions',
+  sitemap: 'Sitemap',
+  account: 'Account',
+  'service-centers': 'Service Centers',
+  finance: 'Finance',
+  'emi-calculator': 'EMI Calculator',
+  'loan-eligibility': 'Loan Eligibility',
+  recommendation: 'Recommendations',
+  tools: 'Tools',
+  'budget-planner': 'Budget Planner',
+  'running-cost': 'Running Cost',
+  sell: 'Sell Vehicle',
+  compare: 'Compare',
+  wishlist: 'Wishlist',
+}
+
+function formatSlug(slug) {
+  return decodeURIComponent(slug)
+    .split('-')
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ')
+}
+
+function SiteBreadcrumb() {
+  const { pathname, search } = useLocation()
+
+  if (pathname === '/' || pathname.startsWith('/admin') || pathname === '/signin') {
+    return null
+  }
+
+  const segments = pathname.split('/').filter(Boolean)
+  const searchParams = new URLSearchParams(search)
+  const items = [{ label: 'Home', to: '/' }]
+
+  if (segments[0] === 'vehicle' && segments.length >= 3) {
+    const category = segments[1]
+    const vehicleSlug = segments[2]
+    const categoryTitle = category.toLowerCase() === 'ev'
+      ? 'EVs'
+      : `${category.charAt(0).toUpperCase() + category.slice(1)}s`
+    const typeParam = category.toLowerCase() === 'ev'
+      ? 'EV'
+      : category.charAt(0).toUpperCase() + category.slice(1)
+
+    items.push({ label: 'Vehicles', to: '/vehicles' })
+    items.push({ label: categoryTitle, to: `/vehicles?type=${typeParam}` })
+    items.push({ label: formatSlug(vehicleSlug), to: null })
+  } else if (segments[0] === 'vehicles' && segments.length === 1) {
+    const type = searchParams.get('type')
+    const brand = searchParams.get('brand')
+    items.push({ label: 'Vehicles', to: type || brand ? '/vehicles' : null })
+    if (type) {
+      items.push({
+        label: type,
+        to: brand ? `/vehicles?type=${encodeURIComponent(type)}` : null,
+      })
+    }
+    if (brand) {
+      items.push({ label: brand, to: null })
+    }
+  } else {
+    let accPath = ''
+    segments.forEach((seg, idx) => {
+      accPath += `/${seg}`
+      const isLast = idx === segments.length - 1
+      const label = ROUTE_LABELS[seg] || formatSlug(seg)
+      items.push({ label, to: isLast ? null : accPath })
+    })
+  }
+
+  return (
+    <div className="border-b border-slate-200/80 bg-slate-50/90">
+      <nav
+        aria-label="Breadcrumb"
+        className="container mx-auto flex flex-wrap items-center gap-1.5 px-4 py-2.5 text-xs text-slate-500 sm:text-[13px]"
+      >
+        {items.map((item, idx) => {
+          const isLast = idx === items.length - 1
+          return (
+            <span key={`${item.label}-${idx}`} className="inline-flex items-center gap-1.5">
+              {idx > 0 && <FaChevronRight className="text-[9px] text-slate-300" />}
+              {item.to && !isLast ? (
+                <Link
+                  to={item.to}
+                  className="inline-flex items-center gap-1 font-semibold text-slate-600 transition hover:text-primary-blue"
+                >
+                  {idx === 0 && <FaHome className="text-[11px] text-primary-blue" />}
+                  <span>{item.label}</span>
+                </Link>
+              ) : (
+                <span className="font-bold text-primary-blue">{item.label}</span>
+              )}
+            </span>
+          )
+        })}
+      </nav>
+    </div>
+  )
+}
 
 // Desktop nav link style (plain text, blue on hover)
 const navLink =
@@ -426,6 +537,9 @@ const Header = () => {
       {/* Spacers: one for the main bar, one for the top bar (sm and up) */}
       <div className="app-header-spacer" aria-hidden="true" />
       <div className="hidden h-8 sm:block" aria-hidden="true" />
+
+      {/* Global Breadcrumb Bar (All pages except Home, Admin, SignIn) */}
+      <SiteBreadcrumb />
 
       {isMenuOpen && (
         <div

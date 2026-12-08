@@ -32,7 +32,36 @@ const BIKE_IMG = {
   vida: 'https://cdn.bikedekho.com/processedimages/vida/vx2/source/vx268d1139c16533.jpg',
   iqube: 'https://cdn.bikedekho.com/processedimages/tvs/iqube-electric/source/iqube-electric68a806fdb536c.jpg',
   ather: 'https://cdn.bikedekho.com/processedimages/ather-energy/2025-450x/source/2025-450x68a6c30d69e5f.jpg',
-  flash: 'https://imgd.aeplcdn.net/1360x720/n/cw/ec/46124/hero-flash-lx-right-side-view.webp?isig=0&q=80',
+  flash: 'https://img.aeplcdn.net/1360x720/n/cw/ec/46124/hero-flash-lx-right-side-view.webp?isig=0&q=80',
+}
+
+// Your own pictures live in public/img/vehicles/. A vehicle with a "local" name (for example local: 'access')
+// first tries /img/vehicles/access.webp, .jpg, .jpeg, .png and .avif.
+// If none of them exists, it falls back to the web picture in "image", so nothing ever shows broken.
+const LOCAL_EXTS = ['webp', 'jpg', 'jpeg', 'png', 'avif']
+
+function VehicleImage({ local, src, alt, className }) {
+  // "local" can be one name ('activa') or a list of names (['access125', 'accsec125'])
+  const names = Array.isArray(local) ? local : local ? [local] : []
+  const candidates = [
+    ...names.flatMap((name) => LOCAL_EXTS.map((ext) => `/img/vehicles/${name}.${ext}`)),
+    src,
+  ]
+  const [index, setIndex] = useState(0)
+
+  useEffect(() => {
+    setIndex(0)
+  }, [local, src])
+
+  return (
+    <img
+      src={candidates[index]}
+      alt={alt}
+      loading="lazy"
+      className={className}
+      onError={() => setIndex((i) => Math.min(i + 1, candidates.length - 1))}
+    />
+  )
 }
 
 // Previous / next arrow button style (turns light grey when it cannot move)
@@ -74,13 +103,13 @@ const MostSearched = () => {
   // The last 4 vehicles of every Bike tab are sample data - replace them with your real vehicles.
   const vehicles = {
     'SCOOTERS': [
-      { name: 'Suzuki Access 125', price: '₹ 1,03,419', image: BIKE_IMG.access },
-      { name: 'Honda Activa 6G', price: '₹ 75,000', image: BIKE_IMG.activa },
-      { name: 'TVS Jupiter', price: '₹ 68,000', image: BIKE_IMG.jupiter },
-      { name: 'TVS iQube', price: '₹ 1.17 Lakh', image: BIKE_IMG.iqube },
-      { name: 'Ather 450X', price: '₹ 1.38 Lakh', image: BIKE_IMG.ather },
-      { name: 'Hero Electric Flash', price: '₹ 85,000', image: BIKE_IMG.flash },
-      { name: 'Vida VX2', price: '₹ 1,10,000', image: BIKE_IMG.vida },
+      { name: 'Suzuki Access 125', price: '₹ 1,03,419', image: BIKE_IMG.access, local: ['access125', 'accsec125'] },
+      { name: 'Honda Activa 6G', price: '₹ 75,000', image: BIKE_IMG.activa, local: 'activa' },
+      { name: 'TVS Jupiter', price: '₹ 68,000', image: BIKE_IMG.jupiter, local: 'jupiter' },
+      { name: 'TVS iQube', price: '₹ 1.17 Lakh', image: BIKE_IMG.iqube, local: 'tvsiqube' },
+      { name: 'Ather 450X', price: '₹ 1.38 Lakh', image: BIKE_IMG.ather, local: 'ather450' },
+      { name: 'Hero Electric Flash', price: '₹ 85,000', image: BIKE_IMG.flash, local: 'flash' },
+      { name: 'Vida VX2', price: '₹ 1,10,000', image: BIKE_IMG.vida, local: ['VIDAA', 'vide', 'vida'] },
     ],
     'BEST MILEAGE BIKES': [
       { name: 'Hero Splendor Plus', price: '₹ 75,000', image: BIKE_IMG.splendor },
@@ -151,13 +180,13 @@ const MostSearched = () => {
     ],
     'E-BIKES': [
       { name: 'Hero Electric Optima', price: '₹ 75,000', image: 'https://cdn.bikedekho.com/processedimages/ola-electric/ola-electric-bike/source/ola-electric-bike68da2a3905058.jpg?tr=w-360' },
-      { name: 'Ather 450X', price: '₹ 1.38 Lakh', image: 'https://cdn.bikedekho.com/processedimages/honda/activa-electric/source/activa-electric68ce3ab3c7624.jpg' },
+      { name: 'Ather 450X', price: '₹ 1.38 Lakh', image: 'https://cdn.bikedekho.com/processedimages/honda/activa-electric/source/activa-electric68ce3ab3c7624.jpg', local: 'ather450' },
       { name: 'Ola S1 Pro', price: '₹ 1.30 Lakh', image: 'https://cdn.bikedekho.com/processedimages/vida/vx2/source/vx268d1139c16533.jpg' },
     ],
     'E-SCOOTERS': [
-      { name: 'TVS iQube', price: '₹ 1.17 Lakh', image: 'https://cdn.bikedekho.com/processedimages/tvs/iqube-electric/source/iqube-electric68a806fdb536c.jpg' },
+      { name: 'TVS iQube', price: '₹ 1.17 Lakh', image: 'https://cdn.bikedekho.com/processedimages/tvs/iqube-electric/source/iqube-electric68a806fdb536c.jpg', local: 'tvsiqube' },
       { name: 'Bajaj Chetak', price: '₹ 1.15 Lakh', image: 'https://cdn.bikedekho.com/processedimages/ather-energy/2025-450x/source/2025-450x68a6c30d69e5f.jpg' },
-      { name: 'Hero Electric Flash', price: '₹ 85,000', image: 'https://imgd.aeplcdn.net/1360x720/n/cw/ec/46124/hero-flash-lx-right-side-view.webp?isig=0&q=80' },
+      { name: 'Hero Electric Flash', price: '₹ 85,000', image: 'https://img.aeplcdn.net/1360x720/n/cw/ec/46124/hero-flash-lx-right-side-view.webp?isig=0&q=80', local: 'flash' },
     ],
     'E-CARS': [
       { name: 'Tata Nexon EV', price: '₹ 14.49 Lakh', image: 'https://stimg.cardekho.com/images/carexteriorimages/630x420/MG/Cyberster/12221/1758802623039/front-left-side-47.jpg?tr=w-664' },
@@ -308,7 +337,8 @@ const MostSearched = () => {
               }`}
             >
               <div className="relative h-44 overflow-hidden bg-gray-100 sm:h-48">
-                <SafeImage
+                <VehicleImage
+                  local={vehicle.local}
                   src={vehicle.image}
                   alt={vehicle.name}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -348,14 +378,16 @@ const MostSearched = () => {
           /* Big card with the full details of the 7th vehicle */
           <Link
             to={vehicleHref(featured)}
-            className="group hidden w-[min(20rem,26%)] shrink-0 flex-col overflow-hidden rounded-2xl border-2 border-primary-blue/40 bg-white shadow-sm transition-all duration-300 hover:border-primary-blue hover:shadow-elevated lg:flex"
+            className="group hidden w-[min(24rem,32%)] shrink-0 flex-col overflow-hidden rounded-2xl border-2 border-primary-blue/40 bg-white shadow-sm transition-all duration-300 hover:border-primary-blue hover:shadow-elevated lg:flex"
           >
-            <div className="relative min-h-[16rem] flex-1 overflow-hidden bg-gray-100">
-              <SafeImage
+            <div className="relative min-h-[18rem] flex-1 overflow-hidden bg-gradient-to-b from-slate-50 to-slate-200">
+              {/* The picture fills the whole height and width of the big card */}
+              <VehicleImage
                 key={featured.image}
+                local={featured.local}
                 src={featured.image}
                 alt={featured.name}
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
               />
               <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-primary-red px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow">
                 <FaFire aria-hidden="true" className="text-[10px]" />

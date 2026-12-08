@@ -1,3 +1,4 @@
+
 import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { FaChevronLeft, FaChevronRight, FaPause, FaPlay } from 'react-icons/fa'
@@ -22,13 +23,13 @@ const ShowroomNearby = () => {
   }
 
   const cities = [
-    'Ahmedabad',
-    'Surat',
-    'Vadodara',
-    'Jamnagar',
-    'Bhavnagar',
-    'Mehsana',
-    'Rajkot',
+    { name: 'Ahmedabad', image: '/img/city/ahemdabad.png' },
+    { name: 'Surat', image: '/img/city/surat.png' },
+    { name: 'Vadodara', image: '/img/city/vadodara.png' },
+    { name: 'Jamnagar', image: '/img/city/jamnagar.png' },
+    { name: 'Bhavnagar', image: '/img/city/bhavnagar.png' },
+    { name: 'Mehsana', image: '/img/city/mehsana.png' },
+    { name: 'Rajkot', image: '/img/city/rajkot.png' },
   ]
 
   const title = categoryTitles[selectedCategory] || categoryTitles['Bike']
@@ -104,24 +105,26 @@ const ShowroomNearby = () => {
         </div>
       </div>
 
-      {/* Slider: white city cards in one row */}
-      <div className="-mx-4 px-4 sm:mx-0 sm:px-0">
+      {/* Slider: city cards with round landmark images */}
+      <div className="-mx-4 px-4 pt-2 -mt-2 sm:mx-0 sm:px-0">
         <div
           ref={sliderRef}
-          className="flex items-stretch gap-4 sm:gap-6 overflow-x-auto sm:overflow-x-hidden scrollbar-hide pb-2 w-full touch-pan-x"
+          className="flex items-stretch gap-4 sm:gap-6 overflow-x-auto sm:overflow-x-hidden scrollbar-hide py-3 w-full touch-pan-x"
         >
           {cities.map((city, index) => (
             <Link
               key={index}
-              to={`/stores?city=${encodeURIComponent(city)}&type=${selectedCategory || 'Bike'}`}
-              className="group flex min-h-[120px] w-[42%] shrink-0 flex-col items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 touch-manipulation hover:-translate-y-0.5 hover:border-primary-blue/40 hover:shadow-elevated sm:min-h-[134px] sm:w-[calc((100%-3*1.5rem)/4)] lg:w-[calc((100%-4*1.5rem)/5)]"
+              to={`/stores?city=${encodeURIComponent(city.name)}&type=${selectedCategory || 'Bike'}`}
+              className="group flex min-h-[160px] w-[42%] shrink-0 flex-col items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 touch-manipulation  hover:border-primary-blue/40 hover:shadow-elevated sm:min-h-[134px] sm:w-[calc((100%-3*1.5rem)/4)] lg:w-[calc((100%-4*1.5rem)/5)]"
             >
-              <span className="grid h-14 w-14 place-items-center rounded-full bg-blue-50 font-display text-2xl font-black text-primary-blue transition-colors duration-300 group-hover:bg-primary-blue group-hover:text-white sm:h-16 sm:w-16">
-                {city.charAt(0)}
-              </span>
+              <img
+                src={city.image}
+                alt={`${city.name} landmark`}
+                className="h-28 w-36 rounded-lg object-cover transition-transform duration-300 group-hover:scale-105 sm:h-32 sm:w-44"
+              />
 
               <span className="w-full px-1 text-center text-xs sm:text-sm font-semibold leading-tight text-gray-800 transition-colors group-hover:text-primary-blue line-clamp-1">
-                {city}
+                {city.name}
               </span>
             </Link>
           ))}

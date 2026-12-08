@@ -191,12 +191,12 @@ const AutomobileByBrands = () => {
               <Link
                 key={index}
                 to={`/stores?type=${vehicleType}&brand=${encodeURIComponent(brand.name)}`}
-                className="flex flex-col items-center group cursor-pointer transition-all duration-300 touch-manipulation w-[84px] sm:w-[120px] md:w-[135px] shrink-0"
+                className="flex flex-col items-center group cursor-pointer transition-all duration-300 touch-manipulation w-[92px] sm:w-[132px] md:w-[148px] shrink-0"
               >
 
                 {/* Perfect Round Brand Circle */}
                 <div
-                  className="relative box-border w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 min-w-16 sm:min-w-24 md:min-w-28 shrink-0 aspect-square rounded-full overflow-hidden flex items-center justify-center mb-2 sm:mb-3 bg-white p-3 sm:p-4 shadow-elevated ring-2 ring-gray-100 transition-all duration-300 group-hover:ring-primary-blue group-hover:shadow-elevated-lg"
+                  className="relative box-border w-[72px] h-[72px] sm:w-28 sm:h-28 md:w-32 md:h-32 min-w-[72px] sm:min-w-28 md:min-w-32 shrink-0 aspect-square rounded-full overflow-hidden flex items-center justify-center mb-2 sm:mb-3 bg-white p-1.5 sm:p-2 shadow-elevated ring-2 ring-gray-100 transition-all duration-300 group-hover:ring-primary-blue group-hover:shadow-elevated-lg"
                 >
 
                   <SafeImage
