@@ -1,6 +1,3 @@
-
-
-// src/pages/VehicleList.jsx
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
 import {
@@ -28,6 +25,55 @@ import SafeImage from '../components/ui/SafeImage'
 import { LOGO_IMAGE_FALLBACK } from '../utils/images'
 import StoreDetailHeader from '../components/StoreDetailHeader'
 import { getStoreById } from '../data/storeData'
+
+// Brand logos (the same files your "Automobile by Brands" section uses).
+// A brand without a file here (MG, Nissan, Skoda) shows its first letter in the circle.
+const BRAND_LOGOS = {
+  Bike: {
+    Hero: '/img/hero.avif',
+    Honda: '/img/honda.avif',
+    Bajaj: '/img/bajaj.jpg',
+    TVS: '/img/TVS.png',
+    Yamaha: '/img/yamaha.avif',
+    'Royal Enfield': '/img/royal-enfield.avif',
+    Suzuki: '/img/szuki.webp',
+    KTM: '/img/ktm.jpg',
+  },
+  Car: {
+    Maruti: '/img/maruti.avif',
+    Hyundai: '/img/hyundai.avif',
+    Tata: '/img/tata.avif',
+    Mahindra: '/img/mahindra.webp',
+    Toyota: '/img/toyota.avif',
+    Honda: '/img/honda.png',
+    Kia: '/img/kia.jpg',
+  },
+  Tractor: {
+    Mahindra: '/img/mahindratractor.jpg',
+    'John Deere': '/img/jd.png',
+    Sonalika: '/img/images.png',
+  },
+}
+
+const getBrandLogo = (type, name) => (BRAND_LOGOS[type] || BRAND_LOGOS.Tractor)[name]
+
+function BrandLogo({ logo, name }) {
+  if (!logo) {
+    return <span className="text-lg font-extrabold text-[#203B5C]">{name.charAt(0)}</span>
+  }
+  return (
+    <SafeImage
+      src={logo}
+      alt={name}
+      className="h-full w-full object-contain"
+      fallbackSrc={LOGO_IMAGE_FALLBACK}
+    />
+  )
+}
+
+// Previous / Next button of the brand slider
+const brandNavBtn =
+  'grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/25 sm:h-10 sm:w-10'
 
 const VehicleList = () => {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -321,19 +367,33 @@ const VehicleList = () => {
       ? ['Hero', 'Honda', 'Bajaj', 'TVS', 'Yamaha', 'Royal Enfield']
       : ['Mahindra', 'John Deere', 'Sonalika']
 
+  // ---- Brand logo slider: moves one logo at a time, with Previous / Next on both sides ----
   const brandsRef = useRef(null)
   const brandTouchStartX = useRef(null)
   const [brandIndex, setBrandIndex] = useState(0)
-  const [brandCardStep, setBrandCardStep] = useState(0)
+  const [brandStep, setBrandStep] = useState(0)
+  const [brandVisible, setBrandVisible] = useState(1)
   const [isPaused, setIsPaused] = useState(false)
+
+  // The last position where the row still fills the slider (no empty space at the end)
+  const maxBrandIndex = Math.max(0, brands.length - brandVisible)
 
   useEffect(() => {
     setBrandIndex(0)
   }, [vehicleType])
 
-  const moveBrandSlider = (direction) => {
-    setBrandIndex((prev) => (prev + direction + brands.length) % brands.length)
-  }
+  // direction: 1 = next logo, -1 = previous logo. Loops around at both ends.
+  const moveBrandSlider = useCallback(
+    (direction) => {
+      setBrandIndex((prev) => {
+        const next = prev + direction
+        if (next > maxBrandIndex) return 0
+        if (next < 0) return maxBrandIndex
+        return next
+      })
+    },
+    [maxBrandIndex]
+  )
 
   const handleBrandTouchStart = (event) => {
     brandTouchStartX.current = event.touches[0].clientX
@@ -349,30 +409,32 @@ const VehicleList = () => {
     moveBrandSlider(distance < 0 ? 1 : -1)
   }
 
-  const updateBrandCardStep = useCallback(() => {
-    if (!brandsRef.current) return
-    const row = brandsRef.current.querySelector('[data-brand-row]')
-    const card = brandsRef.current.querySelector('[data-brand-card]')
+  // Measure one logo card (width + gap) and how many fit in the slider
+  const updateBrandMetrics = useCallback(() => {
+    const viewport = brandsRef.current
+    if (!viewport) return
+    const row = viewport.querySelector('[data-brand-row]')
+    const card = viewport.querySelector('[data-brand-card]')
     if (!row || !card) return
-    const cardRect = card.getBoundingClientRect()
-    const rowStyle = window.getComputedStyle(row)
-    const gap = parseFloat(rowStyle.gap || rowStyle.columnGap || '0')
-    setBrandCardStep(Math.round(cardRect.width + gap))
+    const gap = parseFloat(window.getComputedStyle(row).columnGap) || 0
+    const step = Math.round(card.getBoundingClientRect().width + gap)
+    if (!step) return
+    setBrandStep(step)
+    setBrandVisible(Math.max(1, Math.floor((viewport.clientWidth + gap) / step)))
   }, [])
 
   useEffect(() => {
-    updateBrandCardStep()
-    window.addEventListener('resize', updateBrandCardStep)
-    return () => window.removeEventListener('resize', updateBrandCardStep)
-  }, [updateBrandCardStep, vehicleType, brands.length])
+    updateBrandMetrics()
+    window.addEventListener('resize', updateBrandMetrics)
+    return () => window.removeEventListener('resize', updateBrandMetrics)
+  }, [updateBrandMetrics, vehicleType, brands.length])
 
+  // Auto-slide one logo every 3.2 seconds (stops while the mouse or a finger is on the slider)
   useEffect(() => {
-    const id = window.setInterval(() => {
-      if (isPaused) return
-      setBrandIndex((prev) => (prev + 1) % brands.length)
-    }, 3200)
+    if (isPaused || brands.length <= brandVisible) return
+    const id = window.setInterval(() => moveBrandSlider(1), 3200)
     return () => window.clearInterval(id)
-  }, [brands.length, isPaused])
+  }, [isPaused, brands.length, brandVisible, moveBrandSlider])
 
   const features = [
     'Sunroof', 'Cruise Control', 'Ventilated Seats', 'Wireless Charger',
@@ -450,105 +512,98 @@ const VehicleList = () => {
           <LocationSelector />
         </div>
 
-        {/* Deep-Navy Hero Header + Integrated Brand Strip (No Breadcrumb) */}
+        {/* Hero header with the brand logo slider */}
         <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0B1739] via-[#102354] to-[#1E3A8A] text-white p-5 md:p-8 mb-6 shadow-xl">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-            <div>
-              <div className="flex items-center gap-2 mb-2">
-                <span className="px-2.5 py-0.5 rounded-full bg-red-500/20 border border-red-400/30 text-[10px] sm:text-xs font-bold tracking-wider uppercase text-red-300">
-                  {selectedStore ? `${selectedStore.brand} at ${selectedStore.city}` : `${vehicleType} Marketplace`}
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] sm:text-xs font-semibold text-blue-100">
-                  {sortedVehicles.length} Available
-                </span>
-              </div>
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-extrabold tracking-tight">
-                {selectedStore
-                  ? `Products at ${selectedStore.area}`
-                  : `${getCategoryTitle()} ${budget ? `Under ${budget}` : 'in India'}`}
-              </h1>
-              <p className="text-xs sm:text-sm md:text-base text-blue-100/85 mt-1.5 max-w-2xl">
-                {selectedStore
-                  ? `Browse ${sortedVehicles.length} ${getCategoryTitle().toLowerCase()} available at this ${vehicleType === 'Tractor' ? 'dealer' : 'showroom'}.`
-                  : `Explore ${sortedVehicles.length} verified ${getCategoryTitle().toLowerCase()} with city-wise pricing, specs, and instant dealer offers.`}
-              </p>
+          <div className="mb-6">
+            <div className="flex items-center gap-2 mb-2">
+              <span className="px-2.5 py-0.5 rounded-full bg-red-500/20 border border-red-400/30 text-[10px] sm:text-xs font-bold tracking-wider uppercase text-red-300">
+                {selectedStore ? `${selectedStore.brand} at ${selectedStore.city}` : `${vehicleType} Marketplace`}
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] sm:text-xs font-semibold text-blue-100">
+                {sortedVehicles.length} Available
+              </span>
             </div>
-
-            <div className="flex items-center gap-2 self-start md:self-auto">
-              <button
-                type="button"
-                aria-label="Previous brands"
-                className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-colors"
-                onClick={() => moveBrandSlider(-1)}
-              >
-                <FaChevronLeft className="text-xs" />
-              </button>
-              <button
-                type="button"
-                aria-label="Next brands"
-                className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-colors"
-                onClick={() => moveBrandSlider(1)}
-              >
-                <FaChevronRight className="text-xs" />
-              </button>
-            </div>
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-extrabold tracking-tight">
+              {selectedStore
+                ? `Products at ${selectedStore.area}`
+                : `${getCategoryTitle()} ${budget ? `Under ${budget}` : 'in India'}`}
+            </h1>
+            <p className="text-xs sm:text-sm md:text-base text-blue-100/85 mt-1.5 max-w-2xl">
+              {selectedStore
+                ? `Browse ${sortedVehicles.length} ${getCategoryTitle().toLowerCase()} available at this ${vehicleType === 'Tractor' ? 'dealer' : 'showroom'}.`
+                : `Explore ${sortedVehicles.length} verified ${getCategoryTitle().toLowerCase()} with city-wise pricing, specs, and instant dealer offers.`}
+            </p>
           </div>
 
-          {/* Glassmorphic Brand Slider */}
-          <div
-            ref={brandsRef}
-            className="relative overflow-hidden py-1"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            onTouchStart={handleBrandTouchStart}
-            onTouchEnd={handleBrandTouchEnd}
-            onTouchCancel={() => {
-              brandTouchStartX.current = null
-              setIsPaused(false)
-            }}
-            style={{ touchAction: 'pan-y' }}
-          >
-            <div
-              data-brand-row
-              className="flex gap-2.5 md:gap-3.5 transition-transform duration-500 ease-out"
-              style={{ transform: `translateX(-${brandIndex * (brandCardStep || 150)}px)` }}
+          {/* Previous button | logo slider | Next button (buttons are vertically centered) */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              aria-label="Previous brands"
+              className={brandNavBtn}
+              onClick={() => moveBrandSlider(-1)}
             >
-              {brands.map((brandName, idx) => {
-                const isActive = selectedBrand === brandName
-                return (
-                  <button
-                    key={brandName}
-                    type="button"
-                    data-brand-card
-                    onClick={() => {
-                      const next = selectedBrand === brandName ? '' : brandName
-                      setSelectedBrand(next)
-                      setBrandIndex(idx)
-                      const params = new URLSearchParams(window.location.search)
-                      if (next) params.set('brand', next)
-                      else params.delete('brand')
-                      params.set('type', vehicleType)
-                      setSearchParams(params, { replace: true })
-                    }}
-                    className={`flex-shrink-0 w-24 sm:w-32 rounded-xl p-2.5 text-center border transition-all duration-200 ${
-                      isActive
-                        ? 'bg-white text-primary-blue border-white shadow-lg scale-[1.03]'
-                        : 'bg-white/10 text-white border-white/15 hover:bg-white/20'
-                    }`}
-                  >
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center mx-auto mb-1.5 p-1.5 shadow-sm">
-                      <SafeImage
-                        src={`/img/${brandName.toLowerCase().replace(/\s+/g, '')}.avif`}
-                        alt={brandName}
-                        className="h-full w-full object-contain"
-                        fallbackSrc={LOGO_IMAGE_FALLBACK}
-                      />
-                    </div>
-                    <span className="block text-[11px] font-bold truncate">{brandName}</span>
-                  </button>
-                )
-              })}
+              <FaChevronLeft className="text-xs" />
+            </button>
+
+            <div
+              ref={brandsRef}
+              className="relative min-w-0 flex-1 overflow-hidden py-1"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+              onTouchStart={handleBrandTouchStart}
+              onTouchEnd={handleBrandTouchEnd}
+              onTouchCancel={() => {
+                brandTouchStartX.current = null
+                setIsPaused(false)
+              }}
+              style={{ touchAction: 'pan-y' }}
+            >
+              <div
+                data-brand-row
+                className="flex gap-2.5 md:gap-3.5 transition-transform duration-500 ease-out"
+                style={{ transform: `translateX(-${brandIndex * (brandStep || 150)}px)` }}
+              >
+                {brands.map((brandName) => {
+                  const isActive = selectedBrand === brandName
+                  return (
+                    <button
+                      key={brandName}
+                      type="button"
+                      data-brand-card
+                      onClick={() => {
+                        const next = selectedBrand === brandName ? '' : brandName
+                        setSelectedBrand(next)
+                        const params = new URLSearchParams(window.location.search)
+                        if (next) params.set('brand', next)
+                        else params.delete('brand')
+                        params.set('type', vehicleType)
+                        setSearchParams(params, { replace: true })
+                      }}
+                      className={`flex-shrink-0 w-[104px] sm:w-36 rounded-xl p-2.5 text-center border transition-all duration-200 ${
+                        isActive
+                          ? 'bg-white text-primary-blue border-white shadow-lg'
+                          : 'bg-white/10 text-white border-white/15 hover:bg-white/20'
+                      }`}
+                    >
+                      <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white flex items-center justify-center mx-auto mb-1.5 p-2 shadow-sm overflow-hidden">
+                        <BrandLogo logo={getBrandLogo(vehicleType, brandName)} name={brandName} />
+                      </div>
+                      <span className="block text-[11px] sm:text-xs font-bold truncate">{brandName}</span>
+                    </button>
+                  )
+                })}
+              </div>
             </div>
+
+            <button
+              type="button"
+              aria-label="Next brands"
+              className={brandNavBtn}
+              onClick={() => moveBrandSlider(1)}
+            >
+              <FaChevronRight className="text-xs" />
+            </button>
           </div>
         </section>
 
@@ -560,7 +615,7 @@ const VehicleList = () => {
 
         {selectedStore && <StoreDetailHeader store={selectedStore} />}
 
-        {/* Sticky Sort + Active Filter Chips */}
+        {/* Sort + active filter chips */}
         <div className="sticky sticky-below-header z-20 md:static bg-white/95 backdrop-blur-md px-4 py-3 md:px-5 md:py-3.5 rounded-2xl shadow-sm border border-gray-200/80 mb-6 space-y-2.5">
           <div className="flex justify-between items-center gap-3 flex-wrap">
             <div className="flex items-center gap-3 flex-wrap">
@@ -634,14 +689,15 @@ const VehicleList = () => {
             className={`${showFilters ? 'block fixed left-0 top-0 bottom-0 z-[45]' : 'hidden'} md:block md:sticky md:top-24 w-full max-w-[20rem] sm:w-[22rem] md:w-72 flex-shrink-0 self-start`}
           >
             <div className="bg-white h-full md:h-auto rounded-none md:rounded-2xl shadow-sm p-5 max-h-screen md:max-h-[calc(100vh-7rem)] overflow-y-auto border border-gray-200/80">
-              <div className="flex justify-between items-center mb-5 pb-3.5 border-b border-gray-100">
+              {/* Filters title on a dark blue bar */}
+              <div className="flex justify-between items-center mb-5 rounded-xl bg-[#203B5C] px-4 py-3 text-white">
                 <div>
-                  <h3 className="text-base font-display font-extrabold text-gray-900">Filters</h3>
+                  <h3 className="text-base font-display font-extrabold text-white">Filters</h3>
                   {activeFilterCount > 0 && (
                     <button
                       type="button"
                       onClick={clearAllFilters}
-                      className="text-xs font-semibold text-primary-red hover:underline mt-0.5"
+                      className="text-xs font-semibold text-red-300 hover:underline mt-0.5"
                     >
                       Clear {activeFilterCount} applied
                     </button>
@@ -650,7 +706,7 @@ const VehicleList = () => {
                 <button
                   type="button"
                   onClick={() => setShowFilters(false)}
-                  className="md:hidden text-gray-500 w-8 h-8 flex items-center justify-center rounded-full bg-gray-100"
+                  className="md:hidden text-white w-8 h-8 flex items-center justify-center rounded-full bg-white/15"
                 >
                   <FaTimes />
                 </button>
@@ -674,7 +730,7 @@ const VehicleList = () => {
                         className={`inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all ${
                           selectedBudget === option
                             ? 'bg-primary-blue text-white border-primary-blue'
-                            : 'bg-gray-50 text-gray-600 border-gray-200 hover:border-primary-blue/40'
+                            : 'bg-white text-gray-600 border-blue-200 hover:border-primary-blue/40'
                         }`}
                       >
                         {option}
@@ -840,10 +896,10 @@ const VehicleList = () => {
                 </div>
               </div>
 
-              {/* Brand */}
+              {/* Brand (with logos) */}
               <div className="mb-5">
                 <h4 className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-2">Brand</h4>
-                <div className="space-y-1 max-h-36 overflow-y-auto pr-1">
+                <div className="space-y-1 max-h-44 overflow-y-auto pr-1">
                   {brands.map((brandName) => (
                     <label key={brandName} className="flex items-center gap-2 cursor-pointer py-0.5">
                       <input
@@ -852,6 +908,9 @@ const VehicleList = () => {
                         onChange={(e) => setSelectedBrand(e.target.checked ? brandName : '')}
                         className="w-3.5 h-3.5 accent-primary-blue rounded"
                       />
+                      <span className="w-6 h-6 rounded-full bg-white border border-gray-200 flex items-center justify-center p-0.5 overflow-hidden shrink-0">
+                        <BrandLogo logo={getBrandLogo(vehicleType, brandName)} name={brandName} />
+                      </span>
                       <span className="text-xs text-gray-600">{brandName}</span>
                     </label>
                   ))}
@@ -895,20 +954,16 @@ const VehicleList = () => {
                   return (
                     <article
                       key={vehicle.id}
-                      className="bg-white rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 overflow-hidden group border border-gray-200/80 hover:border-primary-blue/30 flex flex-col h-full"
+                      className="bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden group border border-gray-200/80 hover:border-primary-blue/30 flex flex-col h-full"
                     >
-                      {/* Image Box with Smooth Hover Zoom */}
-                      <div className="relative bg-slate-950 aspect-[16/10] overflow-hidden">
+                      {/* Picture with rating, fuel type and wishlist */}
+                      <div className="relative bg-gray-100 aspect-[16/10] overflow-hidden">
                         <Link to={detailTo} className="block h-full w-full">
                           <SafeImage
                             src={vehicle.image}
                             alt={vehicle.name}
-                            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                          <span className="absolute bottom-2 left-2.5 px-2.5 py-1 rounded-full bg-white/95 text-[10px] font-extrabold text-primary-blue opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow">
-                            Explore Details &rarr;
-                          </span>
                         </Link>
 
                         <div className="absolute top-2 left-2 flex items-center gap-1 bg-white/95 backdrop-blur-sm rounded-full px-2 py-0.5 shadow-sm">
@@ -954,14 +1009,11 @@ const VehicleList = () => {
                         </Link>
                         <p className="text-[10px] md:text-xs text-gray-400 font-medium mb-1">{vehicle.brand}</p>
 
-                        <p className="text-sm md:text-lg text-primary-red font-extrabold">
+                        <p className="text-sm md:text-lg text-primary-red font-extrabold mb-3">
                           {displayPrice}
                         </p>
-                        <p className="text-[10px] text-emerald-600 font-semibold mb-3">
-                          City On-Road Offers Available
-                        </p>
 
-                        {/* 2x2 Spec Pills */}
+                        {/* 2x2 key specs */}
                         <div className="grid grid-cols-2 gap-1.5 mb-3.5">
                           <div className="flex items-center gap-1.5 bg-gray-50 rounded-lg px-2 py-1.5 min-w-0">
                             <FaTachometerAlt className="text-primary-blue text-[10px] flex-shrink-0" />
@@ -985,7 +1037,7 @@ const VehicleList = () => {
                         <div className="mt-auto flex flex-col sm:flex-row gap-1.5 pt-2.5 border-t border-gray-100">
                           <Link
                             to={detailTo}
-                            className="flex-1 inline-flex justify-center items-center bg-gradient-to-r from-primary-red to-primary-red-end text-white py-2 px-3 rounded-xl font-bold text-[11px] md:text-xs hover:shadow-md transition-all"
+                            className="flex-1 inline-flex justify-center items-center bg-primary-red text-white py-2 px-3 rounded-xl font-bold text-[11px] md:text-xs hover:bg-primary-red-end transition-colors"
                           >
                             View Offers
                           </Link>
@@ -1028,7 +1080,7 @@ const VehicleList = () => {
                     onClick={() => setCurrentPage(page)}
                     className={`w-10 h-10 rounded-xl transition-all font-bold text-xs md:text-sm ${
                       currentPage === page
-                        ? 'bg-primary-blue text-white shadow-sm'
+                        ? 'bg-[#002147] text-white shadow-sm'
                         : 'border border-gray-200 bg-white text-primary-blue hover:border-primary-blue'
                     }`}
                   >
@@ -1044,7 +1096,7 @@ const VehicleList = () => {
                   Next
                 </button>
               </div>
-            )}
+            )}4
           </div>
         </div>
       </main>

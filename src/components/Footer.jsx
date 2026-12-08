@@ -1,4 +1,4 @@
-
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Capacitor } from '@capacitor/core'
 import SafeImage from './ui/SafeImage'
@@ -13,6 +13,25 @@ import {
   FaMapMarkerAlt,
   FaChevronRight,
 } from 'react-icons/fa'
+
+// Your picture for the empty space next to "Find Your Perfect Vehicle".
+// It looks for footer.png in these places, in order, and uses the first one that exists.
+const SECTION_IMAGES = ['/img/footer.png', '/img/vehicles/footer.png', '/footer.png']
+
+function SectionImage() {
+  const [index, setIndex] = useState(0)
+  if (index >= SECTION_IMAGES.length) return null
+
+  return (
+    <img
+      src={SECTION_IMAGES[index]}
+      alt="Cars, bikes, EVs and tractors on Auto Bazar"
+      loading="lazy"
+      className="h-full w-full object-contain object-center"
+      onError={() => setIndex((i) => i + 1)}
+    />
+  )
+}
 
 const Footer = () => {
   if (Capacitor.isNativePlatform()) return null
@@ -53,6 +72,11 @@ const Footer = () => {
               <button className="mt-10 bg-primary-red flex gap-2 items-center hover:bg-red-700 text-white px-8 py-4 rounded-xl font-semibold transition">
                 Explore Vehicles <FaChevronRight size={14} />
               </button>
+            </div>
+
+            {/* Picture in the empty space on the right (below the text on phones and tablets) */}
+            <div className="h-64 sm:h-80 lg:h-[30rem]">
+              <SectionImage />
             </div>
           </div>
         </div>

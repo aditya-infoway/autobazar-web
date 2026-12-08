@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import {
   FaStar,
   FaCheckCircle,
@@ -7,23 +7,41 @@ import {
   FaBolt,
   FaCog,
   FaShieldAlt,
-  FaRupeeSign,
   FaChevronRight,
   FaChevronLeft,
   FaChevronDown,
-  FaPlay,
   FaCarSide,
   FaMotorcycle,
   FaTractor,
-  FaQuestionCircle,
-  FaPhoneAlt,
-  FaCalculator,
-  FaExchangeAlt,
-  FaMapMarkerAlt,
+  FaUsers,
+  FaSlidersH,
 } from "react-icons/fa";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import SafeImage from "../components/ui/SafeImage";
+
+const COLOR_HEX = {
+  Red: "#dc2626",
+  White: "#f8fafc",
+  Blue: "#1e3a8a",
+  Grey: "#64748b",
+  Black: "#0f172a",
+  Silver: "#cbd5e1",
+  "Prussian Blue": "#172554",
+  "Empowered Oxide": "#7c2d12",
+  Green: "#16a34a",
+};
+
+const CITY_MULTIPLIERS = {
+  "New Delhi": 1.0,
+  Mumbai: 1.04,
+  Bangalore: 1.08,
+  Pune: 1.03,
+  Hyderabad: 1.05,
+  Jaipur: 1.01,
+  Lucknow: 1.0,
+  Nagpur: 1.02,
+};
 
 const DATA = {
   Car: [
@@ -31,29 +49,35 @@ const DATA = {
       id: 1,
       name: "Tata Punch",
       brand: "Tata",
+      badge: "5-Star Safety • Top SUV",
       price: "₹6.13 – 10.20 Lakh",
+      baseExShowroomLakhs: 6.13,
       rating: 4.8,
-      // Local car hero image
+      reviewCount: 324,
       image: "/img/tata.avif",
       mileage: "20.09 kmpl",
-      engine: "1.2L Petrol / CNG",
+      engine: "1199 cc Petrol / CNG",
+      chargingOrFuel: "Petrol / CNG",
+      power: "88 PS / 115 Nm",
       transmission: "Manual / AMT",
+      seating: "5 Seater",
       segment: "Micro SUV",
-      pros: ["5-Star Safety", "High Ground Clearance", "Good Build Quality"],
-      cons: ["Rear Seat Space", "Average Performance in Highway Overtakes"],
+      pros: [
+        "5-Star Global NCAP Safety Rating",
+        "High Ground Clearance (187 mm)",
+        "Solid Build Quality & Composed Ride",
+      ],
+      cons: [
+        "Rear Seat Space for 3 Adults",
+        "Average Performance in Highway Overtakes",
+      ],
       colors: ["Red", "White", "Blue", "Grey"],
-      variants: ["Pure", "Adventure", "Accomplished", "Creative"],
       onRoadPrice: {
         baseCity: "New Delhi",
         cities: ["New Delhi", "Mumbai", "Bangalore", "Pune", "Hyderabad"],
-        range: "₹6.13 – 10.20 Lakh",
-        breakup: [
-          { label: "Ex-showroom Price", value: "₹6.13 Lakh" },
-          { label: "RTO", value: "₹55,000" },
-          { label: "Insurance", value: "₹35,000" },
-          { label: "Other Charges", value: "₹10,000" },
-        ],
-        total: "₹7.13 Lakh",
+        rtoLakhs: 0.55,
+        insuranceLakhs: 0.35,
+        othersLakhs: 0.1,
       },
       keySpecs: [
         { label: "Engine", value: "1199 cc" },
@@ -87,7 +111,6 @@ const DATA = {
           title: "Perfect family micro SUV",
           comment:
             "Punch feels extremely safe and planted on highways. The ground clearance is very good for bad roads and speed breakers.",
-          usage: "Daily office + weekend trips",
           date: "Jan 2026",
         },
         {
@@ -97,7 +120,6 @@ const DATA = {
           title: "City friendly and comfortable",
           comment:
             "Easy to drive in traffic, light controls and compact size. Rear seat space could have been slightly better.",
-          usage: "City commute",
           date: "Dec 2025",
         },
       ],
@@ -108,7 +130,7 @@ const DATA = {
           transmission: "Manual",
           mileage: "20.09 kmpl",
           price: "₹6.13 Lakh",
-          safety: "5 Star",
+          exShowroomLakhs: 6.13,
           tags: ["Base Model", "Value For Money"],
         },
         {
@@ -117,7 +139,7 @@ const DATA = {
           transmission: "Manual",
           mileage: "20.09 kmpl",
           price: "₹6.99 Lakh",
-          safety: "5 Star",
+          exShowroomLakhs: 6.99,
           tags: ["Most Popular"],
         },
         {
@@ -126,7 +148,7 @@ const DATA = {
           transmission: "AMT",
           mileage: "19.0 kmpl",
           price: "₹8.25 Lakh",
-          safety: "5 Star",
+          exShowroomLakhs: 8.25,
           tags: ["Automatic"],
         },
         {
@@ -135,7 +157,7 @@ const DATA = {
           transmission: "Manual",
           mileage: "26.99 km/kg",
           price: "₹9.10 Lakh",
-          safety: "5 Star",
+          exShowroomLakhs: 9.1,
           tags: ["Best Mileage", "CNG"],
         },
       ],
@@ -159,25 +181,7 @@ const DATA = {
           tag: "Spacious SUV",
         },
       ],
-      gallery: [
-        "/img/tata.avif",
-        "/img/kia.png",
-        "/img/mg.png",
-      ],
-      news: [
-        {
-          id: 1,
-          title: "Tata Punch 2026 facelift launched with new features",
-          date: "Feb 2026",
-          image: "/img/tata.avif",
-        },
-        {
-          id: 2,
-          title: "5 reasons to buy Tata Punch in 2026",
-          date: "Jan 2026",
-          image: "/img/tata.avif",
-        },
-      ],
+      gallery: ["/img/tata.avif", "/img/kia.png", "/img/mg.png"],
       faqs: [
         {
           q: "What is the on-road price of Tata Punch in New Delhi?",
@@ -193,34 +197,489 @@ const DATA = {
         },
       ],
     },
+    {
+      id: 2,
+      name: "Maruti Suzuki Dzire",
+      brand: "Maruti Suzuki",
+      badge: "Best Seller • High Mileage",
+      price: "₹6.79 – 10.14 Lakh",
+      baseExShowroomLakhs: 6.79,
+      rating: 4.7,
+      reviewCount: 410,
+      image: "/img/maruti.avif",
+      mileage: "25.71 kmpl",
+      engine: "1197 cc Petrol / CNG",
+      chargingOrFuel: "Petrol / CNG",
+      power: "81.5 PS / 111.7 Nm",
+      transmission: "Manual / AMT",
+      seating: "5 Seater",
+      segment: "Compact Sedan",
+      pros: ["Class-Leading Fuel Efficiency", "Low Service & Maintenance Cost"],
+      cons: ["Firm Rear Suspension on Sharp Bumps", "Modest Boot Lip"],
+      colors: ["Blue", "White", "Silver", "Red"],
+      onRoadPrice: {
+        baseCity: "New Delhi",
+        cities: ["New Delhi", "Mumbai", "Bangalore", "Pune"],
+        rtoLakhs: 0.6,
+        insuranceLakhs: 0.36,
+        othersLakhs: 0.1,
+      },
+      keySpecs: [
+        { label: "Engine", value: "1197 cc" },
+        { label: "Mileage", value: "25.71 kmpl" },
+        { label: "Transmission", value: "Manual / AMT" },
+        { label: "Fuel Type", value: "Petrol / CNG" },
+        { label: "Seating Capacity", value: "5 Seater" },
+        { label: "Boot Space", value: "382 L" },
+      ],
+      latestUpdate:
+        "Updated Dzire brings fresh styling, connected features, and strong mileage figures for daily commuters and families.",
+      expertSummary:
+        "A practical compact sedan with refined powertrains, smooth city drivability, and easy resale value.",
+      userReviewSummary: {
+        rating: 4.7,
+        count: 410,
+        recommendPercent: 92,
+        breakdown: [
+          { label: "5 Star", percent: 68 },
+          { label: "4 Star", percent: 22 },
+          { label: "3 Star", percent: 7 },
+          { label: "2 Star", percent: 2 },
+          { label: "1 Star", percent: 1 },
+        ],
+      },
+      reviews: [
+        {
+          id: 1,
+          user: "Amit, Ahmedabad",
+          rating: 5,
+          title: "Great highway & city mileage",
+          comment: "Smooth gearbox and very easy to maintain for family trips.",
+          date: "Feb 2026",
+        },
+      ],
+      versions: [
+        {
+          name: "LXi MT",
+          fuel: "Petrol",
+          transmission: "Manual",
+          mileage: "24.79 kmpl",
+          price: "₹6.79 Lakh",
+          exShowroomLakhs: 6.79,
+          tags: ["Base Model", "Value For Money"],
+        },
+        {
+          name: "ZXi+ AMT",
+          fuel: "Petrol",
+          transmission: "AMT",
+          mileage: "25.71 kmpl",
+          price: "₹10.14 Lakh",
+          exShowroomLakhs: 10.14,
+          tags: ["Most Popular", "Automatic"],
+        },
+      ],
+      similarVehicles: [
+        {
+          name: "Tata Punch",
+          price: "₹6.13 – 10.20 Lakh",
+          image: "/img/tata.avif",
+          tag: "Micro SUV",
+        },
+        {
+          name: "Hyundai Exter",
+          price: "₹6.13 – 10.28 Lakh",
+          image: "/img/hyundai.avif",
+          tag: "City SUV",
+        },
+      ],
+      gallery: ["/img/maruti.avif", "/img/tata.avif"],
+      faqs: [
+        {
+          q: "What is the mileage of Maruti Suzuki Dzire?",
+          a: "Claimed mileage goes up to 25.71 kmpl depending on the variant and transmission.",
+        },
+      ],
+    },
+    {
+      id: 3,
+      name: "Hyundai Exter",
+      brand: "Hyundai",
+      badge: "Feature Rich • Micro SUV",
+      price: "₹6.13 – 10.28 Lakh",
+      baseExShowroomLakhs: 6.13,
+      rating: 4.6,
+      reviewCount: 265,
+      image: "/img/hyundai.avif",
+      mileage: "19.4 kmpl",
+      engine: "1197 cc Petrol / CNG",
+      chargingOrFuel: "Petrol / CNG",
+      power: "83 PS / 113.8 Nm",
+      transmission: "Manual / AMT",
+      seating: "5 Seater",
+      segment: "Micro SUV",
+      pros: ["Polished Cabin & Feature List", "Smooth 4-Cylinder Engine"],
+      cons: ["Polarising Front Styling", "Soft Suspension at High Speed"],
+      colors: ["Red", "Blue", "White", "Grey"],
+      onRoadPrice: {
+        baseCity: "New Delhi",
+        cities: ["New Delhi", "Mumbai", "Bangalore", "Pune"],
+        rtoLakhs: 0.54,
+        insuranceLakhs: 0.34,
+        othersLakhs: 0.1,
+      },
+      keySpecs: [
+        { label: "Engine", value: "1197 cc" },
+        { label: "Mileage", value: "19.4 kmpl" },
+        { label: "Transmission", value: "Manual / AMT" },
+        { label: "Fuel Type", value: "Petrol / CNG" },
+        { label: "Seating Capacity", value: "5 Seater" },
+        { label: "Ground Clearance", value: "185 mm" },
+      ],
+      latestUpdate:
+        "Hyundai Exter continues to offer dual-cylinder CNG options and tech-loaded trims for 2026.",
+      expertSummary:
+        "A comfortable, feature-packed city SUV alternative with smooth engine refinement.",
+      userReviewSummary: {
+        rating: 4.6,
+        count: 265,
+        recommendPercent: 89,
+        breakdown: [
+          { label: "5 Star", percent: 63 },
+          { label: "4 Star", percent: 25 },
+          { label: "3 Star", percent: 8 },
+          { label: "2 Star", percent: 2 },
+          { label: "1 Star", percent: 2 },
+        ],
+      },
+      reviews: [],
+      versions: [
+        {
+          name: "EX MT",
+          fuel: "Petrol",
+          transmission: "Manual",
+          mileage: "19.4 kmpl",
+          price: "₹6.13 Lakh",
+          exShowroomLakhs: 6.13,
+          tags: ["Base Model"],
+        },
+        {
+          name: "SX(O) Connect AMT",
+          fuel: "Petrol",
+          transmission: "AMT",
+          mileage: "19.2 kmpl",
+          price: "₹10.28 Lakh",
+          exShowroomLakhs: 10.28,
+          tags: ["Most Popular", "Automatic"],
+        },
+      ],
+      similarVehicles: [
+        {
+          name: "Tata Punch",
+          price: "₹6.13 – 10.20 Lakh",
+          image: "/img/tata.avif",
+          tag: "5-Star Safety",
+        },
+      ],
+      gallery: ["/img/hyundai.avif", "/img/kia.png"],
+      faqs: [
+        {
+          q: "Does Hyundai Exter come with CNG?",
+          a: "Yes, Hyundai Exter is offered with factory CNG options alongside petrol variants.",
+        },
+      ],
+    },
+    {
+      id: 4,
+      name: "Kia Seltos",
+      brand: "Kia",
+      badge: "Premium Compact SUV",
+      price: "₹10.90 – 20.35 Lakh",
+      baseExShowroomLakhs: 10.9,
+      rating: 4.7,
+      reviewCount: 298,
+      image: "/img/kia.png",
+      mileage: "17.7 kmpl",
+      engine: "1.5L Petrol / Diesel",
+      chargingOrFuel: "Petrol / Diesel",
+      power: "115 PS / 144 Nm",
+      transmission: "MT / IVT / AT",
+      seating: "5 Seater",
+      segment: "Compact SUV",
+      pros: ["Upscale Interior & Tech", "Multiple Engine & Gearbox Choices"],
+      cons: ["Top Variants Get Pricey", "Firm Ride Over Broken Patches"],
+      colors: ["White", "Black", "Blue", "Red"],
+      onRoadPrice: {
+        baseCity: "New Delhi",
+        cities: ["New Delhi", "Mumbai", "Bangalore", "Hyderabad"],
+        rtoLakhs: 1.05,
+        insuranceLakhs: 0.55,
+        othersLakhs: 0.15,
+      },
+      keySpecs: [
+        { label: "Engine", value: "1497 cc" },
+        { label: "Mileage", value: "17.7 kmpl" },
+        { label: "Transmission", value: "MT / IVT / AT" },
+        { label: "Fuel Type", value: "Petrol / Diesel" },
+        { label: "Seating Capacity", value: "5 Seater" },
+        { label: "Boot Space", value: "433 L" },
+      ],
+      latestUpdate:
+        "Kia Seltos remains a strong contender in the compact SUV space with modern cabin tech and safety suites.",
+      expertSummary:
+        "Well-rounded compact SUV for buyers wanting style, features, and highway composure.",
+      userReviewSummary: {
+        rating: 4.7,
+        count: 298,
+        recommendPercent: 90,
+        breakdown: [
+          { label: "5 Star", percent: 67 },
+          { label: "4 Star", percent: 23 },
+          { label: "3 Star", percent: 7 },
+          { label: "2 Star", percent: 2 },
+          { label: "1 Star", percent: 1 },
+        ],
+      },
+      reviews: [],
+      versions: [
+        {
+          name: "HTE 1.5 Petrol",
+          fuel: "Petrol",
+          transmission: "Manual",
+          mileage: "17.0 kmpl",
+          price: "₹10.90 Lakh",
+          exShowroomLakhs: 10.9,
+          tags: ["Base Model"],
+        },
+        {
+          name: "HTX IVT",
+          fuel: "Petrol",
+          transmission: "IVT",
+          mileage: "17.7 kmpl",
+          price: "₹16.59 Lakh",
+          exShowroomLakhs: 16.59,
+          tags: ["Most Popular", "Automatic"],
+        },
+      ],
+      similarVehicles: [
+        {
+          name: "MG Hector",
+          price: "₹13.99 – 22.24 Lakh",
+          image: "/img/mg.png",
+          tag: "Spacious SUV",
+        },
+      ],
+      gallery: ["/img/kia.png", "/img/hyundai.avif"],
+      faqs: [
+        {
+          q: "What engines are available in Kia Seltos?",
+          a: "Kia Seltos offers petrol, turbo-petrol, and diesel options depending on the trim.",
+        },
+      ],
+    },
+    {
+      id: 5,
+      name: "MG Hector",
+      brand: "MG",
+      badge: "Spacious Family SUV",
+      price: "₹13.99 – 22.24 Lakh",
+      baseExShowroomLakhs: 13.99,
+      rating: 4.5,
+      reviewCount: 185,
+      image: "/img/mg.png",
+      mileage: "13.79 kmpl",
+      engine: "1.5L Turbo Petrol",
+      chargingOrFuel: "Petrol",
+      power: "143 PS / 250 Nm",
+      transmission: "MT / CVT",
+      seating: "5 Seater",
+      segment: "Mid-Size SUV",
+      pros: ["Generous Cabin & Legroom", "Large Infotainment Display"],
+      cons: ["Modest Fuel Efficiency", "Touch-Heavy Controls"],
+      colors: ["Red", "White", "Black", "Silver"],
+      onRoadPrice: {
+        baseCity: "New Delhi",
+        cities: ["New Delhi", "Mumbai", "Bangalore", "Pune"],
+        rtoLakhs: 1.35,
+        insuranceLakhs: 0.68,
+        othersLakhs: 0.18,
+      },
+      keySpecs: [
+        { label: "Engine", value: "1451 cc Turbo" },
+        { label: "Mileage", value: "13.79 kmpl" },
+        { label: "Transmission", value: "MT / CVT" },
+        { label: "Fuel Type", value: "Petrol" },
+        { label: "Seating Capacity", value: "5 Seater" },
+        { label: "Boot Space", value: "587 L" },
+      ],
+      latestUpdate:
+        "MG Hector focuses on spacious family comfort and connected features for 2026.",
+      expertSummary:
+        "Ideal for buyers prioritizing cabin space, rear comfort, and feature-rich interiors.",
+      userReviewSummary: {
+        rating: 4.5,
+        count: 185,
+        recommendPercent: 86,
+        breakdown: [
+          { label: "5 Star", percent: 58 },
+          { label: "4 Star", percent: 28 },
+          { label: "3 Star", percent: 9 },
+          { label: "2 Star", percent: 3 },
+          { label: "1 Star", percent: 2 },
+        ],
+      },
+      reviews: [],
+      versions: [
+        {
+          name: "Style 1.5 Turbo MT",
+          fuel: "Petrol",
+          transmission: "Manual",
+          mileage: "13.79 kmpl",
+          price: "₹13.99 Lakh",
+          exShowroomLakhs: 13.99,
+          tags: ["Base Model"],
+        },
+        {
+          name: "Sharp Pro CVT",
+          fuel: "Petrol",
+          transmission: "CVT",
+          mileage: "12.79 kmpl",
+          price: "₹19.85 Lakh",
+          exShowroomLakhs: 19.85,
+          tags: ["Most Popular", "Automatic"],
+        },
+      ],
+      similarVehicles: [
+        {
+          name: "Kia Seltos",
+          price: "₹10.90 – 20.35 Lakh",
+          image: "/img/kia.png",
+          tag: "Compact SUV",
+        },
+      ],
+      gallery: ["/img/mg.png", "/img/tata.avif"],
+      faqs: [
+        {
+          q: "Is MG Hector good for family road trips?",
+          a: "Yes, its wide cabin, flat rear floor, and large boot make it comfortable for family travel.",
+        },
+      ],
+    },
+    {
+      id: 6,
+      name: "Maruti Suzuki Swift",
+      brand: "Maruti Suzuki",
+      badge: "Sporty City Hatchback",
+      price: "₹6.49 – 9.60 Lakh",
+      baseExShowroomLakhs: 6.49,
+      rating: 4.6,
+      reviewCount: 312,
+      image: "/img/maruti.avif",
+      mileage: "24.8 kmpl",
+      engine: "1.2L Z-Series Petrol",
+      chargingOrFuel: "Petrol / CNG",
+      power: "81.5 PS / 111.7 Nm",
+      transmission: "Manual / AMT",
+      seating: "5 Seater",
+      segment: "Hatchback",
+      pros: ["Agile Handling in City Traffic", "Strong Mileage Figures"],
+      cons: ["Compact Rear Legroom for Tall Adults", "Modest Boot Space"],
+      colors: ["Red", "Blue", "White", "Silver"],
+      onRoadPrice: {
+        baseCity: "New Delhi",
+        cities: ["New Delhi", "Mumbai", "Bangalore", "Pune"],
+        rtoLakhs: 0.58,
+        insuranceLakhs: 0.34,
+        othersLakhs: 0.1,
+      },
+      keySpecs: [
+        { label: "Engine", value: "1197 cc" },
+        { label: "Mileage", value: "24.8 kmpl" },
+        { label: "Transmission", value: "Manual / AMT" },
+        { label: "Fuel Type", value: "Petrol / CNG" },
+        { label: "Seating Capacity", value: "5 Seater" },
+        { label: "Boot Space", value: "265 L" },
+      ],
+      latestUpdate:
+        "Swift continues with its nimble city dynamics and fuel-efficient powertrain options.",
+      expertSummary:
+        "A peppy, easy-to-park hatchback suited for daily commuters and young drivers.",
+      userReviewSummary: {
+        rating: 4.6,
+        count: 312,
+        recommendPercent: 90,
+        breakdown: [
+          { label: "5 Star", percent: 65 },
+          { label: "4 Star", percent: 24 },
+          { label: "3 Star", percent: 7 },
+          { label: "2 Star", percent: 2 },
+          { label: "1 Star", percent: 2 },
+        ],
+      },
+      reviews: [],
+      versions: [
+        {
+          name: "LXi MT",
+          fuel: "Petrol",
+          transmission: "Manual",
+          mileage: "24.8 kmpl",
+          price: "₹6.49 Lakh",
+          exShowroomLakhs: 6.49,
+          tags: ["Base Model"],
+        },
+        {
+          name: "ZXi+ AMT",
+          fuel: "Petrol",
+          transmission: "AMT",
+          mileage: "25.75 kmpl",
+          price: "₹9.60 Lakh",
+          exShowroomLakhs: 9.6,
+          tags: ["Most Popular", "Automatic"],
+        },
+      ],
+      similarVehicles: [
+        {
+          name: "Maruti Suzuki Dzire",
+          price: "₹6.79 – 10.14 Lakh",
+          image: "/img/maruti.avif",
+          tag: "Compact Sedan",
+        },
+      ],
+      gallery: ["/img/maruti.avif", "/img/hyundai.avif"],
+      faqs: [
+        {
+          q: "What is the mileage of Maruti Suzuki Swift?",
+          a: "Claimed mileage reaches up to 24.8–25.75 kmpl depending on the variant.",
+        },
+      ],
+    },
   ],
   Bike: [
     {
       id: 1,
       name: "Hero Splendor Plus",
       brand: "Hero",
+      badge: "Best Selling Commuter",
       price: "₹75,000 – 90,000",
+      baseExShowroomLakhs: 0.75,
       rating: 4.7,
-      // Local bike hero image
+      reviewCount: 540,
       image: "/img/hero.avif",
       mileage: "65 kmpl",
-      engine: "97.2cc",
-      transmission: "4-Speed",
-      segment: "Commuter",
-      pros: ["Excellent Mileage", "Low Maintenance"],
-      cons: ["Basic Features", "Design feels dated"],
+      engine: "97.2 cc",
+      chargingOrFuel: "Petrol",
+      power: "8.02 PS / 8.05 Nm",
+      transmission: "4-Speed Manual",
+      seating: "2 Seater",
+      segment: "Commuter Bike",
+      pros: ["Excellent Real-World Mileage", "Ultra Low Maintenance Cost"],
+      cons: ["Basic Instrument Cluster", "Classic Design Feels Dated"],
       colors: ["Red", "Blue", "Black", "Silver"],
       onRoadPrice: {
         baseCity: "New Delhi",
         cities: ["New Delhi", "Mumbai", "Bangalore"],
-        range: "₹75,000 – 90,000",
-        breakup: [
-          { label: "Ex-showroom Price", value: "₹75,000" },
-          { label: "RTO", value: "₹6,000" },
-          { label: "Insurance", value: "₹4,500" },
-          { label: "Other Charges", value: "₹1,500" },
-        ],
-        total: "₹87,000",
+        rtoLakhs: 0.06,
+        insuranceLakhs: 0.045,
+        othersLakhs: 0.015,
       },
       keySpecs: [
         { label: "Engine", value: "97.2 cc" },
@@ -254,7 +713,6 @@ const DATA = {
           title: "Best mileage bike",
           comment:
             "Gets superb mileage and very low maintenance cost. Perfect for long daily commutes.",
-          usage: "Daily commute 40+ km",
           date: "Dec 2025",
         },
       ],
@@ -265,7 +723,7 @@ const DATA = {
           transmission: "4-Speed",
           mileage: "65 kmpl",
           price: "₹75,000",
-          safety: "CBS",
+          exShowroomLakhs: 0.75,
           tags: ["Most Popular"],
         },
         {
@@ -274,7 +732,7 @@ const DATA = {
           transmission: "4-Speed",
           mileage: "68 kmpl",
           price: "₹82,000",
-          safety: "CBS",
+          exShowroomLakhs: 0.82,
           tags: ["Best Mileage"],
         },
       ],
@@ -286,20 +744,415 @@ const DATA = {
           tag: "125cc commuter",
         },
       ],
-      gallery: [
-        "/img/hero.avif",
-        "/img/yamaha.avif",
-        "/img/royal-enfield.avif",
-      ],
-      news: [],
+      gallery: ["/img/hero.avif", "/img/yamaha.avif", "/img/royal-enfield.avif"],
       faqs: [
         {
           q: "What is the real-world mileage of Hero Splendor Plus?",
           a: "Owners typically report between 60-70 kmpl in mixed city and highway riding conditions.",
         },
+      ],
+    },
+    {
+      id: 2,
+      name: "Honda Shine 125",
+      brand: "Honda",
+      badge: "Smooth 125cc Commuter",
+      price: "₹79,000 – 95,000",
+      baseExShowroomLakhs: 0.79,
+      rating: 4.7,
+      reviewCount: 380,
+      image: "/img/honda.avif",
+      mileage: "55 kmpl",
+      engine: "123.94 cc",
+      chargingOrFuel: "Petrol",
+      power: "10.74 PS / 11 Nm",
+      transmission: "5-Speed Manual",
+      seating: "2 Seater",
+      segment: "125cc Commuter",
+      pros: ["Refined 125cc Engine", "Comfortable Upright Ergonomics"],
+      cons: ["Conservative Styling", "Basic Feature Set"],
+      colors: ["Black", "Red", "Blue", "Grey"],
+      onRoadPrice: {
+        baseCity: "New Delhi",
+        cities: ["New Delhi", "Mumbai", "Bangalore"],
+        rtoLakhs: 0.065,
+        insuranceLakhs: 0.05,
+        othersLakhs: 0.015,
+      },
+      keySpecs: [
+        { label: "Engine", value: "123.94 cc" },
+        { label: "Mileage", value: "55 kmpl" },
+        { label: "Transmission", value: "5-Speed" },
+        { label: "Fuel Type", value: "Petrol" },
+        { label: "Kerb Weight", value: "113 kg" },
+        { label: "Fuel Tank", value: "10.5 L" },
+      ],
+      latestUpdate:
+        "Honda Shine 125 continues to be a dependable daily rider with a 5-speed gearbox.",
+      expertSummary:
+        "Great pick if you want a bit more punch and a 5th gear over a 100cc commuter.",
+      userReviewSummary: {
+        rating: 4.7,
+        count: 380,
+        recommendPercent: 90,
+        breakdown: [
+          { label: "5 Star", percent: 64 },
+          { label: "4 Star", percent: 25 },
+          { label: "3 Star", percent: 8 },
+          { label: "2 Star", percent: 2 },
+          { label: "1 Star", percent: 1 },
+        ],
+      },
+      reviews: [],
+      versions: [
         {
-          q: "Is Hero Splendor Plus good for daily office commute?",
-          a: "Yes, it is one of the most reliable and fuel efficient bikes for daily commuting with very low maintenance costs.",
+          name: "Shine 125 Drum",
+          fuel: "Petrol",
+          transmission: "5-Speed",
+          mileage: "55 kmpl",
+          price: "₹79,000",
+          exShowroomLakhs: 0.79,
+          tags: ["Most Popular"],
+        },
+        {
+          name: "Shine 125 Disc",
+          fuel: "Petrol",
+          transmission: "5-Speed",
+          mileage: "55 kmpl",
+          price: "₹84,500",
+          exShowroomLakhs: 0.845,
+          tags: ["Best Mileage"],
+        },
+      ],
+      similarVehicles: [
+        {
+          name: "Hero Splendor Plus",
+          price: "₹75,000 – 90,000",
+          image: "/img/hero.avif",
+          tag: "Commuter King",
+        },
+      ],
+      gallery: ["/img/honda.avif", "/img/hero.avif"],
+      faqs: [
+        {
+          q: "Does Honda Shine 125 have a 5-speed gearbox?",
+          a: "Yes, Honda Shine 125 comes paired with a 5-speed manual transmission.",
+        },
+      ],
+    },
+    {
+      id: 3,
+      name: "Royal Enfield Classic 350",
+      brand: "Royal Enfield",
+      badge: "Iconic Retro Cruiser",
+      price: "₹1.93 – 2.30 Lakh",
+      baseExShowroomLakhs: 1.93,
+      rating: 4.8,
+      reviewCount: 460,
+      image: "/img/royal-enfield.avif",
+      mileage: "35 kmpl",
+      engine: "349 cc Air-Oil Cooled",
+      chargingOrFuel: "Petrol",
+      power: "20.2 PS / 27 Nm",
+      transmission: "5-Speed Manual",
+      seating: "2 Seater",
+      segment: "Retro Roadster",
+      pros: ["Timeless Road Presence", "Relaxed Mid-Range Torque"],
+      cons: ["Heavier Kerb Weight", "Firm Rear Suspension"],
+      colors: ["Red", "Black", "Blue", "Silver"],
+      onRoadPrice: {
+        baseCity: "New Delhi",
+        cities: ["New Delhi", "Mumbai", "Bangalore"],
+        rtoLakhs: 0.16,
+        insuranceLakhs: 0.09,
+        othersLakhs: 0.025,
+      },
+      keySpecs: [
+        { label: "Engine", value: "349 cc" },
+        { label: "Mileage", value: "35 kmpl" },
+        { label: "Transmission", value: "5-Speed" },
+        { label: "Fuel Type", value: "Petrol" },
+        { label: "Kerb Weight", value: "195 kg" },
+        { label: "Fuel Tank", value: "13 L" },
+      ],
+      latestUpdate:
+        "Classic 350 remains a favourite for weekend rides and classic styling lovers.",
+      expertSummary:
+        "Offers character, thump, and relaxed cruising for both city and highway runs.",
+      userReviewSummary: {
+        rating: 4.8,
+        count: 460,
+        recommendPercent: 93,
+        breakdown: [
+          { label: "5 Star", percent: 70 },
+          { label: "4 Star", percent: 21 },
+          { label: "3 Star", percent: 6 },
+          { label: "2 Star", percent: 2 },
+          { label: "1 Star", percent: 1 },
+        ],
+      },
+      reviews: [],
+      versions: [
+        {
+          name: "Halcyon",
+          fuel: "Petrol",
+          transmission: "5-Speed",
+          mileage: "35 kmpl",
+          price: "₹2.20 Lakh",
+          exShowroomLakhs: 2.2,
+          tags: ["Most Popular"],
+        },
+      ],
+      similarVehicles: [
+        {
+          name: "Yamaha MT-15",
+          price: "₹1.68 – 1.74 Lakh",
+          image: "/img/yamaha.avif",
+          tag: "Streetfighter",
+        },
+      ],
+      gallery: ["/img/royal-enfield.avif", "/img/yamaha.avif"],
+      faqs: [
+        {
+          q: "What is the engine capacity of Royal Enfield Classic 350?",
+          a: "It is powered by a 349 cc single-cylinder engine.",
+        },
+      ],
+    },
+    {
+      id: 4,
+      name: "Yamaha MT-15 V2",
+      brand: "Yamaha",
+      badge: "Agile Streetfighter",
+      price: "₹1.68 – 1.74 Lakh",
+      baseExShowroomLakhs: 1.68,
+      rating: 4.7,
+      reviewCount: 230,
+      image: "/img/yamaha.avif",
+      mileage: "48 kmpl",
+      engine: "155 cc Liquid-Cooled",
+      chargingOrFuel: "Petrol",
+      power: "18.4 PS / 14.1 Nm",
+      transmission: "6-Speed Manual",
+      seating: "2 Seater",
+      segment: "Street Bike",
+      pros: ["Sharp Handling & Lightweight", "6-Speed Gearbox with Assist & Slipper"],
+      cons: ["Compact Pillion Seat", "Sporty Riding Posture"],
+      colors: ["Blue", "Black", "Grey"],
+      onRoadPrice: {
+        baseCity: "New Delhi",
+        cities: ["New Delhi", "Mumbai", "Bangalore"],
+        rtoLakhs: 0.14,
+        insuranceLakhs: 0.08,
+        othersLakhs: 0.02,
+      },
+      keySpecs: [
+        { label: "Engine", value: "155 cc" },
+        { label: "Mileage", value: "48 kmpl" },
+        { label: "Transmission", value: "6-Speed" },
+        { label: "Fuel Type", value: "Petrol" },
+        { label: "Kerb Weight", value: "141 kg" },
+        { label: "Fuel Tank", value: "10 L" },
+      ],
+      latestUpdate:
+        "MT-15 V2 continues to attract young riders with responsive top-end and cornering agility.",
+      expertSummary:
+        "Fun, light, and capable street bike for spirited daily rides.",
+      userReviewSummary: {
+        rating: 4.7,
+        count: 230,
+        recommendPercent: 91,
+        breakdown: [
+          { label: "5 Star", percent: 67 },
+          { label: "4 Star", percent: 23 },
+          { label: "3 Star", percent: 7 },
+          { label: "2 Star", percent: 2 },
+          { label: "1 Star", percent: 1 },
+        ],
+      },
+      reviews: [],
+      versions: [
+        {
+          name: "MT-15 Deluxe",
+          fuel: "Petrol",
+          transmission: "6-Speed",
+          mileage: "48 kmpl",
+          price: "₹1.74 Lakh",
+          exShowroomLakhs: 1.74,
+          tags: ["Most Popular"],
+        },
+      ],
+      similarVehicles: [
+        {
+          name: "Hero Xtreme 200R",
+          price: "₹1.35 – 1.45 Lakh",
+          image: "/img/hero.avif",
+          tag: "Sports Commuter",
+        },
+      ],
+      gallery: ["/img/yamaha.avif", "/img/hero.avif"],
+      faqs: [
+        {
+          q: "Does Yamaha MT-15 have a 6-speed gearbox?",
+          a: "Yes, it comes with a 6-speed transmission.",
+        },
+      ],
+    },
+    {
+      id: 5,
+      name: "Hero Xtreme 200R",
+      brand: "Hero",
+      badge: "Value Sports Commuter",
+      price: "₹1.35 – 1.45 Lakh",
+      baseExShowroomLakhs: 1.35,
+      rating: 4.5,
+      reviewCount: 155,
+      image: "/img/hero.avif",
+      mileage: "40 kmpl",
+      engine: "199.6 cc",
+      chargingOrFuel: "Petrol",
+      power: "18.1 PS / 17.15 Nm",
+      transmission: "5-Speed Manual",
+      seating: "2 Seater",
+      segment: "Sports Commuter",
+      pros: ["Accessible Price Point", "Upright & Comfortable Stance"],
+      cons: ["Misses 6th Gear", "Modest Top-End Rush"],
+      colors: ["Red", "Black", "Silver"],
+      onRoadPrice: {
+        baseCity: "New Delhi",
+        cities: ["New Delhi", "Mumbai", "Bangalore"],
+        rtoLakhs: 0.11,
+        insuranceLakhs: 0.07,
+        othersLakhs: 0.02,
+      },
+      keySpecs: [
+        { label: "Engine", value: "199.6 cc" },
+        { label: "Mileage", value: "40 kmpl" },
+        { label: "Transmission", value: "5-Speed" },
+        { label: "Fuel Type", value: "Petrol" },
+        { label: "Kerb Weight", value: "149 kg" },
+        { label: "Fuel Tank", value: "12.5 L" },
+      ],
+      latestUpdate:
+        "Practical option for riders stepping up from 125cc–150cc bikes.",
+      expertSummary:
+        "Balanced everyday posture with low-end pull for city riding.",
+      userReviewSummary: {
+        rating: 4.5,
+        count: 155,
+        recommendPercent: 87,
+        breakdown: [
+          { label: "5 Star", percent: 59 },
+          { label: "4 Star", percent: 27 },
+          { label: "3 Star", percent: 10 },
+          { label: "2 Star", percent: 2 },
+          { label: "1 Star", percent: 2 },
+        ],
+      },
+      reviews: [],
+      versions: [
+        {
+          name: "Single Disc ABS",
+          fuel: "Petrol",
+          transmission: "5-Speed",
+          mileage: "40 kmpl",
+          price: "₹1.35 Lakh",
+          exShowroomLakhs: 1.35,
+          tags: ["Most Popular"],
+        },
+      ],
+      similarVehicles: [
+        {
+          name: "Honda Shine 125",
+          price: "₹79,000 – 95,000",
+          image: "/img/honda.avif",
+          tag: "125cc Commuter",
+        },
+      ],
+      gallery: ["/img/hero.avif"],
+      faqs: [
+        {
+          q: "Is Hero Xtreme 200R good for daily office travel?",
+          a: "Yes, its upright seating and low-end torque suit daily rides.",
+        },
+      ],
+    },
+    {
+      id: 6,
+      name: "Honda SP 125",
+      brand: "Honda",
+      badge: "Modern 125cc Pick",
+      price: "₹87,000 – 92,000",
+      baseExShowroomLakhs: 0.87,
+      rating: 4.7,
+      reviewCount: 290,
+      image: "/img/honda.avif",
+      mileage: "60 kmpl",
+      engine: "123.94 cc",
+      chargingOrFuel: "Petrol",
+      power: "10.87 PS / 10.9 Nm",
+      transmission: "5-Speed Manual",
+      seating: "2 Seater",
+      segment: "125cc Commuter",
+      pros: ["High Mileage for a 125cc", "Sharp Styling & Digital Meter"],
+      cons: ["Thin Tyres for Wet Corners", "Basic Rear Brake Setup"],
+      colors: ["Blue", "Black", "Red", "Grey"],
+      onRoadPrice: {
+        baseCity: "New Delhi",
+        cities: ["New Delhi", "Mumbai", "Bangalore"],
+        rtoLakhs: 0.075,
+        insuranceLakhs: 0.055,
+        othersLakhs: 0.015,
+      },
+      keySpecs: [
+        { label: "Engine", value: "123.94 cc" },
+        { label: "Mileage", value: "60 kmpl" },
+        { label: "Transmission", value: "5-Speed" },
+        { label: "Fuel Type", value: "Petrol" },
+        { label: "Kerb Weight", value: "116 kg" },
+        { label: "Fuel Tank", value: "11.2 L" },
+      ],
+      latestUpdate:
+        "Popular sportier 125cc commuter with strong fuel economy.",
+      expertSummary:
+        "Great middle ground between economy and modern commuter styling.",
+      userReviewSummary: {
+        rating: 4.7,
+        count: 290,
+        recommendPercent: 91,
+        breakdown: [
+          { label: "5 Star", percent: 66 },
+          { label: "4 Star", percent: 24 },
+          { label: "3 Star", percent: 7 },
+          { label: "2 Star", percent: 2 },
+          { label: "1 Star", percent: 1 },
+        ],
+      },
+      reviews: [],
+      versions: [
+        {
+          name: "Disc Variant",
+          fuel: "Petrol",
+          transmission: "5-Speed",
+          mileage: "60 kmpl",
+          price: "₹92,000",
+          exShowroomLakhs: 0.92,
+          tags: ["Most Popular", "Best Mileage"],
+        },
+      ],
+      similarVehicles: [
+        {
+          name: "Hero Splendor Plus",
+          price: "₹75,000 – 90,000",
+          image: "/img/hero.avif",
+          tag: "Commuter",
+        },
+      ],
+      gallery: ["/img/honda.avif"],
+      faqs: [
+        {
+          q: "What is the mileage of Honda SP 125?",
+          a: "Riders commonly report around 55–65 kmpl in regular use.",
         },
       ],
     },
@@ -309,27 +1162,28 @@ const DATA = {
       id: 1,
       name: "Mahindra 575 DI",
       brand: "Mahindra",
+      badge: "Heavy Duty • 45 HP",
       price: "₹8.50 – 9.50 Lakh",
+      baseExShowroomLakhs: 8.5,
       rating: 4.6,
-      // Local tractor hero image
+      reviewCount: 190,
       image: "/img/Mahindra-Logo.png",
       mileage: "Fuel Efficient",
-      engine: "45 HP",
-      transmission: "Manual",
+      engine: "45 HP / 4-Cylinder",
+      chargingOrFuel: "Diesel",
+      power: "45 HP / 38 PTO HP",
+      transmission: "8F + 2R Manual",
+      seating: "Utility Tractor",
       segment: "Utility Tractor",
-      pros: ["Powerful Engine", "Strong Build"],
-      cons: ["No Modern Features", "Basic Cabin Comfort"],
+      pros: ["Powerful 4-Cylinder Engine", "Strong Build & 1600 kg Lift"],
+      cons: ["Basic Cabin Comfort", "No Modern Digital Features"],
+      colors: ["Red"],
       onRoadPrice: {
         baseCity: "Jaipur",
         cities: ["Jaipur", "Lucknow", "Nagpur"],
-        range: "₹8.50 – 9.50 Lakh",
-        breakup: [
-          { label: "Ex-showroom Price", value: "₹8.50 Lakh" },
-          { label: "RTO", value: "₹40,000" },
-          { label: "Insurance", value: "₹25,000" },
-          { label: "Other Charges", value: "₹10,000" },
-        ],
-        total: "₹9.25 Lakh",
+        rtoLakhs: 0.4,
+        insuranceLakhs: 0.25,
+        othersLakhs: 0.1,
       },
       keySpecs: [
         { label: "Engine Power", value: "45 HP" },
@@ -358,57 +1212,386 @@ const DATA = {
       reviews: [],
       versions: [
         {
-          name: "575 DI Mahindra",
+          name: "575 DI XP Plus",
           fuel: "Diesel",
           transmission: "Manual",
           mileage: "Fuel Efficient",
-          price: "₹8.50 – 9.50 Lakh",
-          safety: "Robust Build",
+          price: "₹8.50 Lakh",
+          exShowroomLakhs: 8.5,
           tags: ["Popular Tractor"],
         },
       ],
       similarVehicles: [],
       gallery: ["/img/Mahindra-Logo.png"],
-      news: [],
       faqs: [
         {
           q: "Is Mahindra 575 DI suitable for farming as well as haulage?",
-          a: "Yes, it is designed as a multi-purpose tractor and works well for both farm operations and trolley/haulage duties.",
-        },
-        {
-          q: "What is the lifting capacity of Mahindra 575 DI?",
-          a: "It offers a lifting capacity of around 1600 kg, suitable for most farming implements.",
+          a: "Yes, it works well for both farm operations and haulage.",
         },
       ],
+    },
+    {
+      id: 2,
+      name: "John Deere 5310",
+      brand: "John Deere",
+      badge: "55 HP • High Torque",
+      price: "₹11.50 – 12.50 Lakh",
+      baseExShowroomLakhs: 11.5,
+      rating: 4.7,
+      reviewCount: 140,
+      image: "/img/Mahindra-Logo.png",
+      mileage: "Fuel Efficient",
+      engine: "55 HP / 3-Cylinder Turbo",
+      chargingOrFuel: "Diesel",
+      power: "55 HP / 46.7 PTO HP",
+      transmission: "9F + 3R Collar Shift",
+      seating: "Utility Tractor",
+      segment: "Heavy Utility Tractor",
+      pros: ["High Torque Backup", "Smooth Gearbox Operation"],
+      cons: ["Higher Initial Price", "Spares Costlier in Remote Areas"],
+      colors: ["Green"],
+      onRoadPrice: {
+        baseCity: "Jaipur",
+        cities: ["Jaipur", "Lucknow", "Nagpur"],
+        rtoLakhs: 0.55,
+        insuranceLakhs: 0.32,
+        othersLakhs: 0.12,
+      },
+      keySpecs: [
+        { label: "Engine Power", value: "55 HP" },
+        { label: "Drive", value: "2WD / 4WD" },
+        { label: "Lifting Capacity", value: "2000 kg" },
+        { label: "Brakes", value: "Oil Immersed Disc" },
+        { label: "Clutch", value: "Dual Clutch" },
+        { label: "PTO HP", value: "46.7 HP" },
+      ],
+      latestUpdate:
+        "Preferred for heavy implements like rotavator, MB plough, and baler.",
+      expertSummary:
+        "Strong PTO output and lifting capacity for demanding farm tasks.",
+      userReviewSummary: {
+        rating: 4.7,
+        count: 140,
+        recommendPercent: 90,
+        breakdown: [
+          { label: "5 Star", percent: 65 },
+          { label: "4 Star", percent: 25 },
+          { label: "3 Star", percent: 7 },
+          { label: "2 Star", percent: 2 },
+          { label: "1 Star", percent: 1 },
+        ],
+      },
+      reviews: [],
+      versions: [
+        {
+          name: "5310 GearPro",
+          fuel: "Diesel",
+          transmission: "Manual",
+          mileage: "Fuel Efficient",
+          price: "₹11.50 Lakh",
+          exShowroomLakhs: 11.5,
+          tags: ["Popular Tractor"],
+        },
+      ],
+      similarVehicles: [],
+      gallery: ["/img/Mahindra-Logo.png"],
+      faqs: [
+        {
+          q: "What is the lifting capacity of John Deere 5310?",
+          a: "It offers up to 2000 kg lifting capacity.",
+        },
+      ],
+    },
+    {
+      id: 3,
+      name: "Swaraj 744 FE",
+      brand: "Swaraj",
+      badge: "48 HP • All-Rounder",
+      price: "₹8.25 – 9.10 Lakh",
+      baseExShowroomLakhs: 8.25,
+      rating: 4.6,
+      reviewCount: 175,
+      image: "/img/Mahindra-Logo.png",
+      mileage: "Fuel Efficient",
+      engine: "48 HP / 3-Cylinder",
+      chargingOrFuel: "Diesel",
+      power: "48 HP / 41.8 PTO HP",
+      transmission: "8F + 2R Sliding Mesh",
+      seating: "Utility Tractor",
+      segment: "Utility Tractor",
+      pros: ["Easy Serviceability", "Strong Haulage Pull"],
+      cons: ["Basic Steering Effort on Non-PS", "Simple Dash"],
+      colors: ["Red"],
+      onRoadPrice: {
+        baseCity: "Jaipur",
+        cities: ["Jaipur", "Lucknow", "Nagpur"],
+        rtoLakhs: 0.38,
+        insuranceLakhs: 0.24,
+        othersLakhs: 0.1,
+      },
+      keySpecs: [
+        { label: "Engine Power", value: "48 HP" },
+        { label: "Drive", value: "2WD" },
+        { label: "Lifting Capacity", value: "1700 kg" },
+        { label: "Brakes", value: "Oil Immersed" },
+        { label: "Clutch", value: "Single / Dual" },
+        { label: "PTO HP", value: "41.8 HP" },
+      ],
+      latestUpdate:
+        "Widely trusted across North and Central India for everyday farm and trolley work.",
+      expertSummary:
+        "Dependable, easy-to-maintain tractor with steady field performance.",
+      userReviewSummary: {
+        rating: 4.6,
+        count: 175,
+        recommendPercent: 88,
+        breakdown: [
+          { label: "5 Star", percent: 61 },
+          { label: "4 Star", percent: 26 },
+          { label: "3 Star", percent: 9 },
+          { label: "2 Star", percent: 2 },
+          { label: "1 Star", percent: 2 },
+        ],
+      },
+      reviews: [],
+      versions: [
+        {
+          name: "744 FE",
+          fuel: "Diesel",
+          transmission: "Manual",
+          mileage: "Fuel Efficient",
+          price: "₹8.25 Lakh",
+          exShowroomLakhs: 8.25,
+          tags: ["Popular Tractor"],
+        },
+      ],
+      similarVehicles: [],
+      gallery: ["/img/Mahindra-Logo.png"],
+      faqs: [],
+    },
+    {
+      id: 4,
+      name: "Eicher 480",
+      brand: "Eicher",
+      badge: "45 HP • Mileage Focused",
+      price: "₹8.50 – 10.50 Lakh",
+      baseExShowroomLakhs: 8.5,
+      rating: 4.5,
+      reviewCount: 120,
+      image: "/img/Mahindra-Logo.png",
+      mileage: "Fuel Efficient",
+      engine: "45 HP / 3-Cylinder",
+      chargingOrFuel: "Diesel",
+      power: "45 HP / 38.2 PTO HP",
+      transmission: "8F + 2R Manual",
+      seating: "Utility Tractor",
+      segment: "Utility Tractor",
+      pros: ["Good Fuel Economy", "Easy Clutch & Controls"],
+      cons: ["Moderate Lift Capacity", "Basic Cabin"],
+      colors: ["Red"],
+      onRoadPrice: {
+        baseCity: "Jaipur",
+        cities: ["Jaipur", "Lucknow", "Nagpur"],
+        rtoLakhs: 0.4,
+        insuranceLakhs: 0.25,
+        othersLakhs: 0.1,
+      },
+      keySpecs: [
+        { label: "Engine Power", value: "45 HP" },
+        { label: "Drive", value: "2WD" },
+        { label: "Lifting Capacity", value: "1470 kg" },
+        { label: "Brakes", value: "Oil Immersed" },
+        { label: "Clutch", value: "Dual Clutch" },
+        { label: "PTO HP", value: "38.2 HP" },
+      ],
+      latestUpdate: "Suited for medium-sized farms and cultivator work.",
+      expertSummary: "Sensible fuel consumption with straightforward mechanics.",
+      userReviewSummary: {
+        rating: 4.5,
+        count: 120,
+        recommendPercent: 86,
+        breakdown: [
+          { label: "5 Star", percent: 58 },
+          { label: "4 Star", percent: 28 },
+          { label: "3 Star", percent: 10 },
+          { label: "2 Star", percent: 2 },
+          { label: "1 Star", percent: 2 },
+        ],
+      },
+      reviews: [],
+      versions: [
+        {
+          name: "480 Prima G3",
+          fuel: "Diesel",
+          transmission: "Manual",
+          mileage: "Fuel Efficient",
+          price: "₹8.50 Lakh",
+          exShowroomLakhs: 8.5,
+          tags: ["Popular Tractor"],
+        },
+      ],
+      similarVehicles: [],
+      gallery: ["/img/Mahindra-Logo.png"],
+      faqs: [],
+    },
+    {
+      id: 5,
+      name: "Sonalika Tiger DI 50",
+      brand: "Sonalika",
+      badge: "52 HP • Modern Utility",
+      price: "₹8.90 – 9.85 Lakh",
+      baseExShowroomLakhs: 8.9,
+      rating: 4.6,
+      reviewCount: 110,
+      image: "/img/Mahindra-Logo.png",
+      mileage: "Fuel Efficient",
+      engine: "52 HP / 3-Cylinder",
+      chargingOrFuel: "Diesel",
+      power: "52 HP / 44 PTO HP",
+      transmission: "12F + 12R Shuttle",
+      seating: "Utility Tractor",
+      segment: "Utility Tractor",
+      pros: ["Versatile Gear Options", "Strong Hydraulic Lift"],
+      cons: ["Turning Radius Could Be Tighter", "Firm Seat Cushion"],
+      colors: ["Blue"],
+      onRoadPrice: {
+        baseCity: "Jaipur",
+        cities: ["Jaipur", "Lucknow", "Nagpur"],
+        rtoLakhs: 0.42,
+        insuranceLakhs: 0.26,
+        othersLakhs: 0.1,
+      },
+      keySpecs: [
+        { label: "Engine Power", value: "52 HP" },
+        { label: "Drive", value: "2WD / 4WD" },
+        { label: "Lifting Capacity", value: "2000 kg" },
+        { label: "Brakes", value: "Oil Immersed" },
+        { label: "Clutch", value: "Double Clutch" },
+        { label: "PTO HP", value: "44 HP" },
+      ],
+      latestUpdate: "Built for multi-crop farming and loader/trolley tasks.",
+      expertSummary: "Good hydraulic lift and gearing versatility in the 50 HP class.",
+      userReviewSummary: {
+        rating: 4.6,
+        count: 110,
+        recommendPercent: 88,
+        breakdown: [
+          { label: "5 Star", percent: 60 },
+          { label: "4 Star", percent: 26 },
+          { label: "3 Star", percent: 10 },
+          { label: "2 Star", percent: 2 },
+          { label: "1 Star", percent: 2 },
+        ],
+      },
+      reviews: [],
+      versions: [
+        {
+          name: "Tiger DI 50",
+          fuel: "Diesel",
+          transmission: "Manual",
+          mileage: "Fuel Efficient",
+          price: "₹8.90 Lakh",
+          exShowroomLakhs: 8.9,
+          tags: ["Popular Tractor"],
+        },
+      ],
+      similarVehicles: [],
+      gallery: ["/img/Mahindra-Logo.png"],
+      faqs: [],
+    },
+    {
+      id: 6,
+      name: "Massey Ferguson 241 DI",
+      brand: "Massey Ferguson",
+      badge: "42 HP • Compact & Reliable",
+      price: "₹7.40 – 8.20 Lakh",
+      baseExShowroomLakhs: 7.4,
+      rating: 4.6,
+      reviewCount: 150,
+      image: "/img/Mahindra-Logo.png",
+      mileage: "Fuel Efficient",
+      engine: "42 HP / 3-Cylinder",
+      chargingOrFuel: "Diesel",
+      power: "42 HP / 35.7 PTO HP",
+      transmission: "8F + 2R Sliding Mesh",
+      seating: "Utility Tractor",
+      segment: "Compact Utility",
+      pros: ["Compact Maneuverability", "Proven Hydraulics"],
+      cons: ["Moderate Power for Heavy Implements", "Basic Styling"],
+      colors: ["Red"],
+      onRoadPrice: {
+        baseCity: "Jaipur",
+        cities: ["Jaipur", "Lucknow", "Nagpur"],
+        rtoLakhs: 0.35,
+        insuranceLakhs: 0.22,
+        othersLakhs: 0.1,
+      },
+      keySpecs: [
+        { label: "Engine Power", value: "42 HP" },
+        { label: "Drive", value: "2WD" },
+        { label: "Lifting Capacity", value: "1700 kg" },
+        { label: "Brakes", value: "Oil Immersed" },
+        { label: "Clutch", value: "Dual Clutch" },
+        { label: "PTO HP", value: "35.7 HP" },
+      ],
+      latestUpdate: "Popular choice for small-to-medium landholdings.",
+      expertSummary: "Easy to handle in narrow plots with steady fuel economy.",
+      userReviewSummary: {
+        rating: 4.6,
+        count: 150,
+        recommendPercent: 89,
+        breakdown: [
+          { label: "5 Star", percent: 62 },
+          { label: "4 Star", percent: 25 },
+          { label: "3 Star", percent: 9 },
+          { label: "2 Star", percent: 2 },
+          { label: "1 Star", percent: 2 },
+        ],
+      },
+      reviews: [],
+      versions: [
+        {
+          name: "241 DI Maha Shakti",
+          fuel: "Diesel",
+          transmission: "Manual",
+          mileage: "Fuel Efficient",
+          price: "₹7.40 Lakh",
+          exShowroomLakhs: 7.4,
+          tags: ["Popular Tractor"],
+        },
+      ],
+      similarVehicles: [],
+      gallery: ["/img/Mahindra-Logo.png"],
+      faqs: [],
     },
   ],
   EV: [
     {
       id: 1,
-      name: "Tata Nexon EV",
+      name: "Tata Nexon.ev",
       brand: "Tata",
+      badge: "Top Rated EV • 5-Star Safety",
       price: "₹14.49 – 19.99 Lakh",
+      baseExShowroomLakhs: 14.49,
       rating: 4.6,
-      // Local EV hero image
+      reviewCount: 212,
       image: "/img/tata.avif",
       mileage: "312 km/charge",
-      engine: "Electric",
+      engine: "40.5 kWh Battery",
+      chargingOrFuel: "56 min (DC Fast)",
+      power: "129 PS / 245 Nm",
       transmission: "Automatic",
+      seating: "5 Seater",
       segment: "Electric SUV",
-      pros: ["Long Range", "5-Star Safety"],
-      cons: ["Charging Time", "Limited Charging Infra in Small Towns"],
+      pros: ["Long Real-World Range", "5-Star Safety Rating"],
+      cons: ["DC Fast Charging Time", "Limited Charging Infra in Small Towns"],
       colors: ["Prussian Blue", "Empowered Oxide", "White"],
       onRoadPrice: {
         baseCity: "Mumbai",
         cities: ["Mumbai", "Pune", "Hyderabad", "Bangalore"],
-        range: "₹14.49 – 19.99 Lakh",
-        breakup: [
-          { label: "Ex-showroom Price", value: "₹14.49 Lakh" },
-          { label: "State EV Subsidy", value: "-₹1.50 Lakh" },
-          { label: "RTO", value: "₹1.10 Lakh" },
-          { label: "Insurance", value: "₹60,000" },
-        ],
-        total: "₹14.80 Lakh (approx.)",
+        rtoLakhs: 0.0,
+        insuranceLakhs: 0.72,
+        othersLakhs: 0.22,
       },
       keySpecs: [
         { label: "Battery", value: "40.5 kWh" },
@@ -424,7 +1607,7 @@ const DATA = {
         "Among the most practical and affordable electric SUVs with strong performance and robust safety.",
       userReviewSummary: {
         rating: 4.6,
-        count: 210,
+        count: 212,
         recommendPercent: 90,
         breakdown: [
           { label: "5 Star", percent: 62 },
@@ -437,32 +1620,375 @@ const DATA = {
       reviews: [],
       versions: [
         {
-          name: "Nexon EV Medium Range",
+          name: "Creative + MR",
           fuel: "Electric",
           transmission: "Automatic",
           mileage: "312 km/charge",
           price: "₹14.49 Lakh",
-          safety: "5 Star",
+          exShowroomLakhs: 14.49,
           tags: ["Most Popular"],
         },
+        {
+          name: "Empowered + LR",
+          fuel: "Electric",
+          transmission: "Automatic",
+          mileage: "465 km/charge",
+          price: "₹16.99 Lakh",
+          exShowroomLakhs: 16.99,
+          tags: ["Long Range"],
+        },
       ],
-      similarVehicles: [],
+      similarVehicles: [
+        {
+          name: "MG Windsor EV",
+          price: "₹13.50 – 15.50 Lakh",
+          image: "/img/mg.png",
+          tag: "Lounge EV",
+        },
+      ],
       gallery: [
+        "/img/tata.avif",
         "/img/ola-electric.avif",
         "/img/ather-energy.avif",
-        "/img/oben.avif",
       ],
-      news: [],
       faqs: [
         {
           q: "What is the driving range of Tata Nexon EV on a full charge?",
           a: "The claimed range is 312 km (ARAI). In real-world mixed usage, owners typically see 230-260 km per charge.",
         },
+      ],
+    },
+    {
+      id: 2,
+      name: "MG Windsor EV",
+      brand: "MG",
+      badge: "Spacious Aero EV",
+      price: "₹13.50 – 15.50 Lakh",
+      baseExShowroomLakhs: 13.5,
+      rating: 4.7,
+      reviewCount: 178,
+      image: "/img/mg.png",
+      mileage: "331 km/charge",
+      engine: "38 kWh Battery",
+      chargingOrFuel: "55 min (DC Fast)",
+      power: "136 PS / 200 Nm",
+      transmission: "Automatic",
+      seating: "5 Seater",
+      segment: "Electric CUV",
+      pros: ["Reclining Rear Seats", "Quiet & Smooth Cabin"],
+      cons: ["Touchscreen Reliance", "Subtle Exterior Styling"],
+      colors: ["White", "Black", "Grey"],
+      onRoadPrice: {
+        baseCity: "Mumbai",
+        cities: ["Mumbai", "Pune", "Hyderabad", "Bangalore"],
+        rtoLakhs: 0.0,
+        insuranceLakhs: 0.65,
+        othersLakhs: 0.2,
+      },
+      keySpecs: [
+        { label: "Battery", value: "38 kWh" },
+        { label: "Range", value: "331 km (ARAI)" },
+        { label: "Charging", value: "10-80% in 55 min" },
+        { label: "Power", value: "136 PS" },
+        { label: "Torque", value: "200 Nm" },
+        { label: "Drive Type", value: "FWD" },
+      ],
+      latestUpdate: "Popular family EV with generous rear space.",
+      expertSummary: "Comfort-first electric car for urban and weekend use.",
+      userReviewSummary: {
+        rating: 4.7,
+        count: 178,
+        recommendPercent: 91,
+        breakdown: [
+          { label: "5 Star", percent: 66 },
+          { label: "4 Star", percent: 24 },
+          { label: "3 Star", percent: 7 },
+          { label: "2 Star", percent: 2 },
+          { label: "1 Star", percent: 1 },
+        ],
+      },
+      reviews: [],
+      versions: [
         {
-          q: "How long does it take to fast charge Nexon EV?",
-          a: "Using a DC fast charger, the battery can be charged from 10% to 80% in about 56 minutes.",
+          name: "Excite",
+          fuel: "Electric",
+          transmission: "Automatic",
+          mileage: "331 km/charge",
+          price: "₹13.50 Lakh",
+          exShowroomLakhs: 13.5,
+          tags: ["Most Popular"],
         },
       ],
+      similarVehicles: [
+        {
+          name: "Tata Nexon.ev",
+          price: "₹14.49 – 19.99 Lakh",
+          image: "/img/tata.avif",
+          tag: "Electric SUV",
+        },
+      ],
+      gallery: ["/img/mg.png", "/img/tata.avif"],
+      faqs: [],
+    },
+    {
+      id: 3,
+      name: "Maruti e Vitara",
+      brand: "Maruti Suzuki",
+      badge: "New Electric SUV",
+      price: "₹15.99 – 20.01 Lakh",
+      baseExShowroomLakhs: 15.99,
+      rating: 4.7,
+      reviewCount: 132,
+      image: "/img/maruti.avif",
+      mileage: "500 km/charge",
+      engine: "49 / 61 kWh Battery",
+      chargingOrFuel: "DC Fast Charge",
+      power: "144 PS / 189 Nm",
+      transmission: "Automatic",
+      seating: "5 Seater",
+      segment: "Electric SUV",
+      pros: ["Strong Claimed Range", "Modern SUV Stance"],
+      cons: ["Higher Top-Trim Pricing", "Charging Network Expanding"],
+      colors: ["Blue", "White", "Grey"],
+      onRoadPrice: {
+        baseCity: "Mumbai",
+        cities: ["Mumbai", "Pune", "Hyderabad", "Bangalore"],
+        rtoLakhs: 0.0,
+        insuranceLakhs: 0.78,
+        othersLakhs: 0.22,
+      },
+      keySpecs: [
+        { label: "Battery", value: "49 / 61 kWh" },
+        { label: "Range", value: "Up to 500 km" },
+        { label: "Charging", value: "DC Fast Supported" },
+        { label: "Power", value: "144 PS" },
+        { label: "Torque", value: "189 Nm" },
+        { label: "Drive Type", value: "FWD" },
+      ],
+      latestUpdate: "Key EV launch with competitive range and connected tech.",
+      expertSummary: "Strong addition to the mid-size electric SUV lineup.",
+      userReviewSummary: {
+        rating: 4.7,
+        count: 132,
+        recommendPercent: 90,
+        breakdown: [
+          { label: "5 Star", percent: 65 },
+          { label: "4 Star", percent: 25 },
+          { label: "3 Star", percent: 7 },
+          { label: "2 Star", percent: 2 },
+          { label: "1 Star", percent: 1 },
+        ],
+      },
+      reviews: [],
+      versions: [
+        {
+          name: "Delta 49 kWh",
+          fuel: "Electric",
+          transmission: "Automatic",
+          mileage: "350+ km/charge",
+          price: "₹15.99 Lakh",
+          exShowroomLakhs: 15.99,
+          tags: ["Most Popular"],
+        },
+      ],
+      similarVehicles: [],
+      gallery: ["/img/maruti.avif"],
+      faqs: [],
+    },
+    {
+      id: 4,
+      name: "Ather 450X",
+      brand: "Ather",
+      badge: "Smart Performance Scooter",
+      price: "₹1.26 – 1.55 Lakh",
+      baseExShowroomLakhs: 1.26,
+      rating: 4.7,
+      reviewCount: 340,
+      image: "/img/ather-energy.avif",
+      mileage: "150 km/charge",
+      engine: "3.7 kWh Battery",
+      chargingOrFuel: "Fast Charge",
+      power: "6.4 kW / 26 Nm",
+      transmission: "Automatic",
+      seating: "2 Seater",
+      segment: "Electric Scooter",
+      pros: ["Crisp Handling & Smart Display", "Quick City Acceleration"],
+      cons: ["Firm Ride Over Rough Patches", "Higher Cost Than Petrol Scooters"],
+      colors: ["Grey", "White", "Black"],
+      onRoadPrice: {
+        baseCity: "Mumbai",
+        cities: ["Mumbai", "Pune", "Hyderabad", "Bangalore"],
+        rtoLakhs: 0.0,
+        insuranceLakhs: 0.08,
+        othersLakhs: 0.02,
+      },
+      keySpecs: [
+        { label: "Battery", value: "3.7 kWh" },
+        { label: "Range", value: "150 km (IDC)" },
+        { label: "Charging", value: "Home & Fast Grid" },
+        { label: "Power", value: "6.4 kW" },
+        { label: "Top Speed", value: "90 km/h" },
+        { label: "Drive Type", value: "Belt Drive" },
+      ],
+      latestUpdate: "Popular smart e-scooter for daily urban commuting.",
+      expertSummary: "Engaging to ride in traffic with connected features.",
+      userReviewSummary: {
+        rating: 4.7,
+        count: 340,
+        recommendPercent: 91,
+        breakdown: [
+          { label: "5 Star", percent: 67 },
+          { label: "4 Star", percent: 23 },
+          { label: "3 Star", percent: 7 },
+          { label: "2 Star", percent: 2 },
+          { label: "1 Star", percent: 1 },
+        ],
+      },
+      reviews: [],
+      versions: [
+        {
+          name: "450X 3.7 kWh",
+          fuel: "Electric",
+          transmission: "Automatic",
+          mileage: "150 km/charge",
+          price: "₹1.46 Lakh",
+          exShowroomLakhs: 1.46,
+          tags: ["Most Popular", "Long Range"],
+        },
+      ],
+      similarVehicles: [],
+      gallery: ["/img/ather-energy.avif", "/img/ola-electric.avif"],
+      faqs: [],
+    },
+    {
+      id: 5,
+      name: "Ola S1 Pro",
+      brand: "Ola Electric",
+      badge: "High-Range E-Scooter",
+      price: "₹1.15 – 1.35 Lakh",
+      baseExShowroomLakhs: 1.15,
+      rating: 4.4,
+      reviewCount: 280,
+      image: "/img/ola-electric.avif",
+      mileage: "195 km/charge",
+      engine: "4 kWh Battery",
+      chargingOrFuel: "Home Charger",
+      power: "11 kW Peak",
+      transmission: "Automatic",
+      seating: "2 Seater",
+      segment: "Electric Scooter",
+      pros: ["Strong Claimed Range", "Generous Underseat Storage"],
+      cons: ["Service Experience Varies by City", "Touchscreen Ergonomics"],
+      colors: ["Blue", "Black", "White"],
+      onRoadPrice: {
+        baseCity: "Mumbai",
+        cities: ["Mumbai", "Pune", "Hyderabad", "Bangalore"],
+        rtoLakhs: 0.0,
+        insuranceLakhs: 0.075,
+        othersLakhs: 0.02,
+      },
+      keySpecs: [
+        { label: "Battery", value: "4 kWh" },
+        { label: "Range", value: "195 km (IDC)" },
+        { label: "Charging", value: "Portable Charger" },
+        { label: "Power", value: "11 kW" },
+        { label: "Top Speed", value: "120 km/h" },
+        { label: "Drive Type", value: "Mid-Drive" },
+      ],
+      latestUpdate: "Competitive range and feature set for budget-conscious EV riders.",
+      expertSummary: "High-range commuter scooter with strong straight-line pace.",
+      userReviewSummary: {
+        rating: 4.4,
+        count: 280,
+        recommendPercent: 84,
+        breakdown: [
+          { label: "5 Star", percent: 55 },
+          { label: "4 Star", percent: 27 },
+          { label: "3 Star", percent: 11 },
+          { label: "2 Star", percent: 4 },
+          { label: "1 Star", percent: 3 },
+        ],
+      },
+      reviews: [],
+      versions: [
+        {
+          name: "S1 Pro 4 kWh",
+          fuel: "Electric",
+          transmission: "Automatic",
+          mileage: "195 km/charge",
+          price: "₹1.35 Lakh",
+          exShowroomLakhs: 1.35,
+          tags: ["Long Range"],
+        },
+      ],
+      similarVehicles: [],
+      gallery: ["/img/ola-electric.avif", "/img/ather-energy.avif"],
+      faqs: [],
+    },
+    {
+      id: 6,
+      name: "Hyundai Creta Electric",
+      brand: "Hyundai",
+      badge: "Family Electric SUV",
+      price: "₹17.99 – 23.50 Lakh",
+      baseExShowroomLakhs: 17.99,
+      rating: 4.7,
+      reviewCount: 164,
+      image: "/img/hyundai.avif",
+      mileage: "473 km/charge",
+      engine: "51.4 kWh Battery",
+      chargingOrFuel: "58 min (DC Fast)",
+      power: "171 PS / 253 Nm",
+      transmission: "Automatic",
+      seating: "5 Seater",
+      segment: "Electric SUV",
+      pros: ["Familiar & Comfortable Cabin", "Strong Power & Range"],
+      cons: ["Premium Pricing in Top Trims", "Subtle EV Distinction"],
+      colors: ["White", "Blue", "Black"],
+      onRoadPrice: {
+        baseCity: "Mumbai",
+        cities: ["Mumbai", "Pune", "Hyderabad", "Bangalore"],
+        rtoLakhs: 0.0,
+        insuranceLakhs: 0.85,
+        othersLakhs: 0.25,
+      },
+      keySpecs: [
+        { label: "Battery", value: "51.4 kWh" },
+        { label: "Range", value: "473 km (ARAI)" },
+        { label: "Charging", value: "10-80% in 58 min" },
+        { label: "Power", value: "171 PS" },
+        { label: "Torque", value: "253 Nm" },
+        { label: "Drive Type", value: "FWD" },
+      ],
+      latestUpdate: "Brings familiar SUV comfort with electric powertrains.",
+      expertSummary: "Practical family electric SUV with strong performance.",
+      userReviewSummary: {
+        rating: 4.7,
+        count: 164,
+        recommendPercent: 91,
+        breakdown: [
+          { label: "5 Star", percent: 67 },
+          { label: "4 Star", percent: 23 },
+          { label: "3 Star", percent: 7 },
+          { label: "2 Star", percent: 2 },
+          { label: "1 Star", percent: 1 },
+        ],
+      },
+      reviews: [],
+      versions: [
+        {
+          name: "Executive 42 kWh",
+          fuel: "Electric",
+          transmission: "Automatic",
+          mileage: "390 km/charge",
+          price: "₹17.99 Lakh",
+          exShowroomLakhs: 17.99,
+          tags: ["Most Popular"],
+        },
+      ],
+      similarVehicles: [],
+      gallery: ["/img/hyundai.avif", "/img/tata.avif"],
+      faqs: [],
     },
   ],
 };
@@ -476,59 +2002,109 @@ const CATEGORY_LABELS = {
   EV: "EVs",
 };
 
+const DETAIL_TABS = [
+  { id: "specs", label: "Key Specifications" },
+  { id: "variants", label: "Variants & Pricing" },
+  { id: "reviews", label: "User Reviews" },
+  { id: "verdict", label: "Expert Verdict" },
+];
+
 export default function PopularVehicles() {
   const [active, setActive] = useState("Car");
-  const vehicle = DATA[active][0];
+  const [selectedModelIdx, setSelectedModelIdx] = useState(0);
+
+  const categoryModels = DATA[active] || [];
+  const vehicle = categoryModels[selectedModelIdx] || categoryModels[0];
   const activeLabel = CATEGORY_LABELS[active] || active;
 
+  const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const [selectedColor, setSelectedColor] = useState(vehicle.colors?.[0] || "");
   const [selectedCity, setSelectedCity] = useState(
     vehicle.onRoadPrice?.baseCity || ""
   );
+  const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
+  const [activeDetailTab, setActiveDetailTab] = useState("specs");
   const [variantFilter, setVariantFilter] = useState("All");
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
   const [relatedIndex, setRelatedIndex] = useState(0);
 
+  const [loanAmountLakhs, setLoanAmountLakhs] = useState(
+    Math.max(0.5, Number((vehicle.baseExShowroomLakhs * 0.8).toFixed(2)))
+  );
+  const [tenureYears, setTenureYears] = useState(5);
+  const [interestRate, setInterestRate] = useState(8.75);
+
+  const galleryImages =
+    vehicle.gallery && vehicle.gallery.length > 0
+      ? vehicle.gallery
+      : [vehicle.image];
+
   const relatedVehicles = vehicle.similarVehicles || [];
   const hasRelated = relatedVehicles.length > 0;
-  const visibleRelatedCount = hasRelated
-    ? Math.min(3, relatedVehicles.length)
-    : 0;
 
   useEffect(() => {
+    setSelectedModelIdx(0);
+  }, [active]);
+
+  useEffect(() => {
+    setActiveImageIdx(0);
+    setSelectedColor(vehicle.colors?.[0] || "");
     setSelectedCity(vehicle.onRoadPrice?.baseCity || "");
+    setSelectedVariantIdx(0);
     setVariantFilter("All");
     setOpenFaqIndex(0);
     setRelatedIndex(0);
-  }, [active, vehicle.onRoadPrice]);
-
-  useEffect(() => {
-    if (!hasRelated) return;
-
-    const timer = setInterval(() => {
-      setRelatedIndex((prev) => (prev + 1) % relatedVehicles.length);
-    }, 4000);
-
-    return () => clearInterval(timer);
-  }, [hasRelated, relatedVehicles.length]);
-
-  const handleNextRelated = () => {
-    if (!hasRelated) return;
-    setRelatedIndex((prev) => (prev + 1) % relatedVehicles.length);
-  };
-
-  const handlePrevRelated = () => {
-    if (!hasRelated) return;
-    setRelatedIndex((prev) =>
-      (prev - 1 + relatedVehicles.length) % relatedVehicles.length
+    setLoanAmountLakhs(
+      Math.max(0.5, Number((vehicle.baseExShowroomLakhs * 0.8).toFixed(2)))
     );
-  };
+  }, [active, selectedModelIdx, vehicle]);
+
+  const onRoadBreakup = useMemo(() => {
+    const activeVersion =
+      vehicle.versions?.[selectedVariantIdx] || vehicle.versions?.[0];
+    const exShowroom =
+      activeVersion?.exShowroomLakhs ?? vehicle.baseExShowroomLakhs;
+    const mult = CITY_MULTIPLIERS[selectedCity] || 1.0;
+
+    const rto = Number(((vehicle.onRoadPrice?.rtoLakhs || 0) * mult).toFixed(2));
+    const insurance = Number(
+      ((vehicle.onRoadPrice?.insuranceLakhs || 0) * mult).toFixed(2)
+    );
+    const others = Number((vehicle.onRoadPrice?.othersLakhs || 0).toFixed(2));
+    const total = Number((exShowroom + rto + insurance + others).toFixed(2));
+
+    const formatVal = (valInLakhs) => {
+      if (valInLakhs === 0) return "₹0";
+      if (valInLakhs < 1) {
+        return `₹${Math.round(valInLakhs * 100)}k`;
+      }
+      return `₹${valInLakhs.toFixed(2)} L`;
+    };
+
+    return {
+      exShowroom: formatVal(exShowroom),
+      rto: formatVal(rto),
+      insurance: formatVal(insurance),
+      others: formatVal(others),
+      total: `₹${total.toFixed(2)} Lakh`,
+    };
+  }, [vehicle, selectedCity, selectedVariantIdx]);
+
+  const monthlyEmi = useMemo(() => {
+    const principal = loanAmountLakhs * 100000;
+    const monthlyRate = interestRate / 12 / 100;
+    const months = tenureYears * 12;
+    if (monthlyRate === 0) return Math.round(principal / months);
+    const emi =
+      (principal * monthlyRate * Math.pow(1 + monthlyRate, months)) /
+      (Math.pow(1 + monthlyRate, months) - 1);
+    return Math.round(emi);
+  }, [loanAmountLakhs, tenureYears, interestRate]);
 
   const versionFilters = [
     "All",
     ...Array.from(
-      new Set(
-        (vehicle.versions || []).flatMap((v) => v.tags || [])
-      )
+      new Set((vehicle.versions || []).flatMap((v) => v.tags || []))
     ),
   ];
 
@@ -536,747 +2112,840 @@ export default function PopularVehicles() {
     variantFilter === "All"
       ? vehicle.versions || []
       : (vehicle.versions || []).filter((v) =>
-        (v.tags || []).includes(variantFilter)
-      );
+          (v.tags || []).includes(variantFilter)
+        );
 
-  const hasFaqs = vehicle.faqs && vehicle.faqs.length > 0;
+  const maxLoanSlider = Math.max(
+    1,
+    Math.ceil(vehicle.baseExShowroomLakhs * 1.1)
+  );
 
   return (
-    <div className="bg-gradient-to-br from-gray-50 via-blue-50 to-gray-100 min-h-screen">
+    <div className="bg-gradient-to-b from-slate-100 via-[#f8fafc] to-slate-100 min-h-screen text-[#0f172a]">
       <Header />
 
-      <main className="max-w-7xl mx-auto px-4 py-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         {/* PAGE HEADING */}
         <div className="mb-6">
-          <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
+          <h1 className="text-2xl md:text-3xl font-bold text-[#0f172a] tracking-tight">
             Popular {activeLabel} in India
           </h1>
-          <p className="mt-1 text-sm md:text-base text-gray-500">
-            Explore detailed price, specs, images, reviews and more for top{" "}
-            {activeLabel.toLowerCase()}.
+          <p className="mt-1 text-sm text-slate-500">
+            Explore India&apos;s most popular {activeLabel.toLowerCase()},
+            compare prices, specs, and on-road calculations.
           </p>
         </div>
 
-        {/* CATEGORY TABS */}
-        <div className="flex gap-3 mb-6 overflow-x-auto pb-1">
+        {/* CATEGORY FILTER PILLS (NAVY BLUE) */}
+        <div className="flex items-center gap-2.5 mb-4 overflow-x-auto pb-1">
           {CATEGORIES.map((cat) => {
             const Icon =
               cat === "Car"
                 ? FaCarSide
                 : cat === "Bike"
-                  ? FaMotorcycle
-                  : cat === "Tractor"
-                    ? FaTractor
-                    : FaBolt;
+                ? FaMotorcycle
+                : cat === "Tractor"
+                ? FaTractor
+                : FaBolt;
+            const isSelected = active === cat;
             return (
               <button
+                type="button"
                 key={cat}
                 onClick={() => setActive(cat)}
-                className={`flex items-center gap-2 px-4 md:px-5 py-2 rounded-full font-semibold border transition-all text-sm md:text-base ${active === cat
-                  ? "bg-blue-600 text-white border-blue-600 shadow-md"
-                  : "bg-white text-gray-700 border-gray-200 hover:border-blue-400 hover:bg-blue-50"
-                  }`}
+                className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold border transition-all whitespace-nowrap ${
+                  isSelected
+                    ? "bg-[#0f172a] text-white border-[#0f172a] shadow-sm"
+                    : "bg-[#172554]/5 text-[#0f172a] border-[#172554]/20 hover:bg-[#172554] hover:text-white hover:border-[#172554]"
+                }`}
               >
-                <Icon className="text-base md:text-lg" />
-                <span>{cat}</span>
+                <Icon className="text-sm" />
+                <span>
+                  {cat === "EV" ? "Electric (EVs)" : CATEGORY_LABELS[cat]}
+                </span>
               </button>
             );
           })}
         </div>
 
-        {/* HERO SECTION */}
-        <section className="bg-white rounded-2xl shadow-md p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="flex items-center justify-center">
-            <div className="w-full h-[260px] md:h-[320px] rounded-xl bg-gradient-to-br from-gray-100 via-white to-gray-100 flex items-center justify-center overflow-hidden shadow-inner">
-              <SafeImage
-                src={vehicle.image}
-                alt={vehicle.name}
-                className="max-h-full w-auto object-contain"
-              />
+        {/* 6 MODELS SWITCHER STRIP FOR ACTIVE CATEGORY (NAVY BLUE) */}
+        <div className="flex items-center gap-2 mb-7 overflow-x-auto pb-1">
+          {categoryModels.map((item, idx) => {
+            const activeModel = idx === selectedModelIdx;
+            return (
+              <button
+                type="button"
+                key={item.id}
+                onClick={() => setSelectedModelIdx(idx)}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition whitespace-nowrap ${
+                  activeModel
+                    ? "bg-[#0f172a] text-white border-[#0f172a]"
+                    : "bg-[#172554]/5 text-[#172554] border-[#172554]/20 hover:bg-[#172554] hover:text-white hover:border-[#172554]"
+                }`}
+              >
+                {item.name}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* HERO VEHICLE SHOWCASE CARD */}
+        <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-6 relative rounded-xl bg-gradient-to-b from-slate-100 via-slate-50 to-slate-200/70 border border-slate-200/70 h-[270px] md:h-[330px] flex flex-col items-center justify-center p-4 overflow-hidden">
+            <div className="absolute top-3.5 left-3.5 bg-[#0f172a] text-white px-3 py-1 rounded-lg shadow-xs">
+              <span className="text-xs font-bold tracking-wider uppercase">
+                {vehicle.brand}
+              </span>
             </div>
+
+            {vehicle.badge && (
+              <div className="absolute top-3.5 right-3.5 bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1.5">
+                <FaStar className="text-emerald-500 text-[11px]" />
+                <span>{vehicle.badge}</span>
+              </div>
+            )}
+
+            <SafeImage
+              src={galleryImages[activeImageIdx] || vehicle.image}
+              alt={vehicle.name}
+              className="max-h-[200px] md:max-h-[235px] w-auto object-contain transition-transform duration-300 hover:scale-105"
+            />
+
+            {galleryImages.length > 1 && (
+              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur px-2.5 py-1.5 rounded-lg border border-slate-200 shadow-xs flex items-center gap-2">
+                {galleryImages.map((imgSrc, idx) => (
+                  <button
+                    type="button"
+                    key={idx}
+                    onClick={() => setActiveImageIdx(idx)}
+                    className={`w-6 h-4 rounded overflow-hidden border transition ${
+                      activeImageIdx === idx
+                        ? "border-[#0f172a] ring-2 ring-[#172554]/30"
+                        : "border-slate-300 opacity-60 hover:opacity-100"
+                    }`}
+                    title={`View ${idx + 1}`}
+                  >
+                    <SafeImage
+                      src={imgSrc}
+                      alt=""
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
-          <div>
-            <div className="flex justify-between items-center gap-4">
-              <div>
-                <h1 className="text-3xl font-bold text-gray-900">
+          <div className="lg:col-span-6 flex flex-col justify-between">
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-2xl md:text-3xl font-bold text-[#0f172a]">
                   {vehicle.name}
-                </h1>
-                <p className="text-gray-500 mt-1">{vehicle.brand}</p>
+                </h2>
+                <div className="flex items-center gap-1.5 text-sm">
+                  <div className="flex text-amber-400">
+                    {[...Array(5)].map((_, i) => (
+                      <FaStar key={i} className="text-xs" />
+                    ))}
+                  </div>
+                  <span className="font-bold text-slate-800">
+                    {vehicle.rating.toFixed(1)}
+                  </span>
+                  <span className="text-[#172554] text-xs font-semibold">
+                    ({vehicle.reviewCount} Reviews)
+                  </span>
+                </div>
               </div>
-              <div className="flex items-center bg-green-100 px-3 py-1 rounded-full">
-                <FaStar className="text-green-600 mr-1" />
-                <span className="font-semibold">
-                  {vehicle.rating.toFixed ? vehicle.rating.toFixed(1) : vehicle.rating}
-                </span>
+
+              <div className="mt-3">
+                <p className="text-2xl font-bold text-red-600">
+                  {vehicle.price}
+                </p>
+                <p className="text-xs text-slate-400">Ex-Showroom Price</p>
               </div>
-            </div>
 
-            <p className="text-2xl text-red-600 font-bold mt-4">
-              {vehicle.price}
-            </p>
-            <p className="text-xs text-gray-500 mt-1">
-              *Ex-showroom price, will vary with city &amp; offers.
-            </p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-4">
+                <MiniSpecTile
+                  icon={active === "EV" ? FaBolt : FaGasPump}
+                  iconColor="text-emerald-600"
+                  label={active === "EV" ? "Range" : "Mileage"}
+                  value={vehicle.mileage}
+                />
+                <MiniSpecTile
+                  icon={FaCog}
+                  iconColor="text-[#172554]"
+                  label={active === "EV" ? "Battery" : "Engine"}
+                  value={vehicle.engine}
+                />
+                <MiniSpecTile
+                  icon={FaBolt}
+                  iconColor="text-amber-500"
+                  label={active === "EV" ? "Charging" : "Fuel Type"}
+                  value={vehicle.chargingOrFuel}
+                />
+                <MiniSpecTile
+                  icon={FaSlidersH}
+                  iconColor="text-rose-600"
+                  label="Power"
+                  value={vehicle.power}
+                />
+                <MiniSpecTile
+                  icon={FaCog}
+                  iconColor="text-[#0f172a]"
+                  label="Transmission"
+                  value={vehicle.transmission}
+                />
+                <MiniSpecTile
+                  icon={FaUsers}
+                  iconColor="text-[#172554]"
+                  label="Category"
+                  value={vehicle.seating}
+                />
+              </div>
 
-            <div className="grid grid-cols-2 gap-4 mt-6">
-              <Spec
-                label={
-                  active === "EV" ? "Range (Full Charge)" : "Mileage / Range"
-                }
-                value={vehicle.mileage}
-                icon={active === "EV" ? FaBolt : FaGasPump}
-              />
-              <Spec label="Engine" value={vehicle.engine} icon={FaCog} />
-              <Spec
-                label="Transmission"
-                value={vehicle.transmission}
-                icon={FaCog}
-              />
-              <Spec label="Segment" value={vehicle.segment} icon={FaShieldAlt} />
-            </div>
-
-            <div className="flex flex-wrap gap-4 mt-6">
-              <button className="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg font-semibold transition">
-                View Offers
-              </button>
-              <button className="border border-blue-600 hover:bg-blue-600 hover:text-white text-blue-600 px-6 py-2 rounded-lg font-semibold transition">
-                Calculate EMI
-              </button>
-            </div>
-          </div>
-        </section>
-
-        {/* ON-ROAD PRICE & EMI */}
-        <section className="mt-8 grid lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 bg-white rounded-2xl shadow p-6">
-            <div className="flex items-center justify-between mb-4 gap-4">
-              <h2 className="text-xl font-semibold text-gray-900 flex items-center gap-2">
-                <FaRupeeSign className="text-green-600" />
-                On-road price in{" "}
-                <span className="text-blue-600">
-                  {selectedCity || vehicle.onRoadPrice?.baseCity}
-                </span>
-              </h2>
-
-              {vehicle.onRoadPrice?.cities && (
-                <select
-                  className="border border-gray-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
-                  value={selectedCity || vehicle.onRoadPrice.baseCity}
-                  onChange={(e) => setSelectedCity(e.target.value)}
-                >
-                  {vehicle.onRoadPrice.cities.map((city) => (
-                    <option key={city} value={city}>
-                      {city}
-                    </option>
-                  ))}
-                </select>
+              {vehicle.colors && vehicle.colors.length > 0 && (
+                <div className="mt-4 flex items-center gap-3">
+                  <span className="text-xs font-medium text-slate-500">
+                    Colors:
+                  </span>
+                  <div className="flex items-center gap-2">
+                    {vehicle.colors.map((color) => (
+                      <button
+                        type="button"
+                        key={color}
+                        onClick={() => setSelectedColor(color)}
+                        title={color}
+                        className={`w-5 h-5 rounded-full border transition ${
+                          selectedColor === color
+                            ? "ring-2 ring-offset-1 ring-[#0f172a] border-white scale-110"
+                            : "border-slate-300"
+                        }`}
+                        style={{
+                          backgroundColor: COLOR_HEX[color] || "#94a3b8",
+                        }}
+                      />
+                    ))}
+                  </div>
+                  <span className="text-xs text-slate-600 font-medium">
+                    {selectedColor}
+                  </span>
+                </div>
               )}
             </div>
 
-            {vehicle.onRoadPrice && (
-              <div className="border border-gray-100 rounded-xl overflow-hidden">
-                <div className="grid grid-cols-2 md:grid-cols-4 bg-gray-50 text-xs md:text-sm text-gray-500 font-medium">
-                  <div className="px-3 py-2">Ex-showroom</div>
-                  <div className="px-3 py-2">RTO</div>
-                  <div className="px-3 py-2">Insurance</div>
-                  <div className="px-3 py-2">Others</div>
-                </div>
-                <div className="grid grid-cols-2 md:grid-cols-4 text-xs md:text-sm">
-                  {vehicle.onRoadPrice.breakup.map((row) => (
-                    <div
-                      key={row.label}
-                      className="px-3 py-3 border-t border-gray-100 flex flex-col gap-1"
-                    >
-                      <span className="text-[11px] text-gray-500 md:hidden">
-                        {row.label}
-                      </span>
-                      <span className="font-semibold text-gray-900">
-                        {row.value}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-                <div className="flex justify-between items-center px-3 py-3 bg-gray-50 border-t border-gray-100">
-                  <span className="text-sm font-medium text-gray-700">
-                    Approx on-road price
-                  </span>
-                  <span className="text-lg font-bold text-green-700">
-                    {vehicle.onRoadPrice.total}
-                  </span>
-                </div>
-              </div>
-            )}
-
-            <p className="mt-2 text-xs text-gray-500">
-              * On-road price includes RTO, insurance and basic accessories.
-              Prices may vary based on offers and city taxes.
-            </p>
+            <div className="flex flex-wrap gap-3 mt-5 pt-4 border-t border-slate-100">
+              <button
+                type="button"
+                className="bg-red-600 hover:bg-red-700 text-white px-6 py-2.5 rounded-lg text-sm font-semibold shadow-xs transition"
+              >
+                View Offers
+              </button>
+              <a
+                href="#calculators"
+                className="bg-[#0f172a] hover:bg-[#172554] text-white px-6 py-2.5 rounded-lg text-sm font-semibold transition"
+              >
+                Calculate On-Road Price
+              </a>
+            </div>
           </div>
+        </section>
 
-          {/* EMI SUMMARY */}
-          <div className="bg-white rounded-2xl shadow p-6 flex flex-col justify-between">
+        {/* ON-ROAD PRICE CALCULATOR & INTERACTIVE EMI SLIDERS */}
+        <section
+          id="calculators"
+          className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6"
+        >
+          <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col justify-between">
             <div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                EMI Calculator
-              </h3>
-              <p className="text-sm text-gray-500 mb-4">
-                Check estimated EMIs for different tenures and down payment.
-              </p>
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Loan Amount</span>
-                  <span className="font-semibold text-gray-900">
-                    {vehicle.price?.split("–")[0] || "₹6.00 Lakh"}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Tenure</span>
-                  <span className="font-semibold text-gray-900">5 Years</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Interest Rate</span>
-                  <span className="font-semibold text-gray-900">
-                    9.5% p.a.
-                  </span>
-                </div>
-                <div className="border-t pt-2 mt-2 flex justify-between items-center">
-                  <span className="text-sm font-medium text-gray-700">
-                    Estimated EMI
-                  </span>
-                  <span className="text-xl font-bold text-red-600">
-                    ₹14,500*
-                  </span>
-                </div>
+              <div className="bg-[#0f172a] text-white px-6 py-3.5">
+                <h3 className="text-base font-bold">On-Road Price Calculator</h3>
               </div>
-            </div>
-            <button className="mt-4 w-full bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-lg text-sm font-semibold transition">
-              Customize EMI
-            </button>
-          </div>
-        </section>
 
-        {/* KEY SPECS */}
-        {vehicle.keySpecs && (
-          <section className="mt-8 bg-white rounded-2xl shadow p-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">
-              Key Specifications of {vehicle.name}
-            </h2>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
-              {vehicle.keySpecs.map((spec) => (
-                <div
-                  key={spec.label}
-                  className="border border-gray-100 rounded-lg px-4 py-3 hover:border-blue-500 hover:shadow-sm transition"
-                >
-                  <p className="text-xs text-gray-500">{spec.label}</p>
-                  <p className="font-semibold text-gray-900">{spec.value}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* LATEST UPDATE & EXPERT SUMMARY */}
-        {(vehicle.latestUpdate || vehicle.expertSummary) && (
-          <section className="mt-8 grid md:grid-cols-2 gap-6">
-            {vehicle.latestUpdate && (
-              <div className="bg-white rounded-2xl shadow p-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-3">
-                  Latest Update
-                </h3>
-                <p className="text-sm text-gray-700 leading-relaxed">
-                  {vehicle.latestUpdate}
-                </p>
-              </div>
-            )}
-
-            {vehicle.expertSummary && (
-              <div className="bg-white rounded-2xl shadow p-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-3">
-                  Expert Review Summary
-                </h3>
-                <p className="text-sm text-gray-700 leading-relaxed">
-                  {vehicle.expertSummary}
-                </p>
-              </div>
-            )}
-          </section>
-        )}
-
-        {/* PROS & CONS */}
-        <section className="grid md:grid-cols-2 gap-6 mt-8">
-          <div className="bg-white p-6 rounded-xl shadow">
-            <h3 className="font-semibold text-green-600 mb-3 flex items-center">
-              <FaCheckCircle className="mr-2" /> Pros
-            </h3>
-            <ul className="space-y-2">
-              {vehicle.pros.map((p, i) => (
-                <li key={i} className="flex items-center text-gray-700">
-                  <FaCheckCircle className="text-green-500 mr-2" /> {p}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="bg-white p-6 rounded-xl shadow">
-            <h3 className="font-semibold text-red-600 mb-3 flex items-center">
-              <FaTimesCircle className="mr-2" /> Cons
-            </h3>
-            <ul className="space-y-2">
-              {vehicle.cons.map((c, i) => (
-                <li key={i} className="flex items-center text-gray-700">
-                  <FaTimesCircle className="text-red-500 mr-2" /> {c}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* COLORS & VARIANTS (simple) */}
-        <section className="grid md:grid-cols-2 gap-6 mt-8">
-          <div className="bg-white p-6 rounded-xl shadow">
-            <h3 className="font-semibold text-gray-900 mb-4">
-              Available Colors
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {vehicle.colors?.map((color, i) => (
-                <div
-                  key={i}
-                  className="w-12 h-12 rounded-full border-2 border-gray-200 cursor-pointer hover:border-blue-400 transition"
-                  style={{ backgroundColor: color.toLowerCase() }}
-                  title={color}
-                />
-              ))}
-            </div>
-          </div>
-
-          <div className="bg-white p-6 rounded-xl shadow">
-            <h3 className="font-semibold text-gray-900 mb-4">Variants</h3>
-            <div className="space-y-2">
-              {vehicle.variants?.map((variant, i) => (
-                <div
-                  key={i}
-                  className="flex items-center justify-between p-2 bg-gray-50 rounded-lg"
-                >
-                  <span>{variant}</span>
-                  <span className="text-sm text-green-600 font-semibold">
-                    View
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* KEY HIGHLIGHTS - gradient banner */}
-        <section className="mt-8">
-          <div className="bg-gradient-to-r from-primary-blue to-primary-blue-end text-white p-6 rounded-xl shadow-lg">
-            <h3 className="text-xl font-bold mb-4">Key Highlights</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-              <div className="text-center">
-                <div className="text-2xl font-bold">
-                  {vehicle.rating.toFixed ? vehicle.rating.toFixed(1) : vehicle.rating}
-                </div>
-                <div>User Rating</div>
-              </div>
-              <div className="text-center">
-                <FaShieldAlt className="mx-auto text-2xl mb-1" />
-                <div>5-Star Safety (selected variants)</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-bold">
-                  {vehicle.mileage.split(" ")[0]}
-                </div>
-                <div>
-                  {active === "EV" ? "Range / charge" : "Mileage (ARAI)"}
-                </div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-bold">
-                  {vehicle.price.split("–")[0].trim()}
-                </div>
-                <div>Starting Price</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* DETAILED VERSIONS WITH FILTERS */}
-        {vehicle.versions && vehicle.versions.length > 0 && (
-          <section className="mt-8 bg-white rounded-2xl shadow p-6">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
-              <h3 className="text-xl font-semibold text-gray-900">
-                Versions of {vehicle.name}
-              </h3>
-              <div className="flex flex-wrap gap-2 text-xs">
-                {versionFilters.map((f) => (
-                  <button
-                    key={f}
-                    onClick={() => setVariantFilter(f)}
-                    className={`px-3 py-1 rounded-full border transition ${variantFilter === f
-                      ? "bg-blue-600 text-white border-blue-600"
-                      : "bg-gray-50 text-gray-700 border-gray-200 hover:bg-white"
-                      }`}
-                  >
-                    {f}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="overflow-x-auto">
-              <table className="min-w-full text-sm">
-                <thead>
-                  <tr className="bg-gray-50 text-gray-500">
-                    <th className="text-left px-4 py-2 font-medium">Variant</th>
-                    <th className="text-left px-4 py-2 font-medium">Fuel</th>
-                    <th className="text-left px-4 py-2 font-medium">
-                      Transmission
-                    </th>
-                    <th className="text-left px-4 py-2 font-medium">
-                      Mileage / Range
-                    </th>
-                    <th className="text-left px-4 py-2 font-medium">Price</th>
-                    <th className="text-left px-4 py-2 font-medium">Tags</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filteredVersions.map((v) => (
-                    <tr
-                      key={v.name}
-                      className="border-t border-gray-100 hover:bg-gray-50"
-                    >
-                      <td className="px-4 py-2 font-semibold text-gray-900">
-                        {v.name}
-                      </td>
-                      <td className="px-4 py-2">{v.fuel}</td>
-                      <td className="px-4 py-2">{v.transmission}</td>
-                      <td className="px-4 py-2">{v.mileage}</td>
-                      <td className="px-4 py-2 font-semibold text-gray-900">
-                        {v.price}
-                      </td>
-                      <td className="px-4 py-2 space-x-1">
-                        {(v.tags || []).map((tag) => (
-                          <span
-                            key={tag}
-                            className="inline-block px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[11px] font-medium"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        )}
-
-        {/* SIMILAR VEHICLES - AUTO SLIDER */}
-        {hasRelated && (
-          <section className="mt-8 bg-white rounded-2xl shadow p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xl font-semibold text-gray-900">
-                {activeLabel} similar to {vehicle.name}
-              </h3>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={handlePrevRelated}
-                  className="p-1.5 rounded-full border border-gray-200 hover:bg-gray-100 text-gray-600"
-                >
-                  <FaChevronLeft className="text-xs" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNextRelated}
-                  className="p-1.5 rounded-full border border-gray-200 hover:bg-gray-100 text-gray-600"
-                >
-                  <FaChevronRight className="text-xs" />
-                </button>
-              </div>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {Array.from({ length: visibleRelatedCount }).map((_, idx) => {
-                const item =
-                  relatedVehicles[
-                  (relatedIndex + idx) % relatedVehicles.length
-                  ];
-                return (
-                  <div
-                    key={`${item.name}-${idx}`}
-                    className="border border-gray-100 rounded-xl overflow-hidden hover:shadow-md transition bg-white"
-                  >
-                    <SafeImage
-                      src={item.image}
-                      alt={item.name}
-                      className="h-32 w-full object-cover"
-                    />
-                    <div className="p-3 space-y-1">
-                      <p className="font-semibold text-gray-900 text-sm">
-                        {item.name}
-                      </p>
-                      <p className="text-xs text-gray-500">{item.price}</p>
-                      {item.tag && (
-                        <span className="inline-block mt-1 px-2 py-0.5 rounded-full bg-primary-light text-primary-blue text-[11px] font-medium">
-                          {item.tag}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        )}
-
-        {/* OWNER REVIEWS */}
-        {vehicle.userReviewSummary && (
-          <section className="mt-8 bg-white rounded-2xl shadow p-6">
-            <div className="flex flex-col md:flex-row gap-6">
-              <div className="md:w-1/3 border-r border-gray-100 pr-0 md:pr-6">
-                <h3 className="text-xl font-semibold text-gray-900 mb-3">
-                  {vehicle.name} User Reviews
-                </h3>
-                <div className="flex items-center gap-3 mb-2">
-                  <div className="text-3xl font-bold text-gray-900">
-                    {vehicle.userReviewSummary.rating.toFixed(1)}
-                  </div>
+              <div className="p-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                   <div>
-                    <div className="flex items-center text-yellow-500 text-sm">
-                      {Array.from({ length: 5 }).map((_, i) => (
-                        <FaStar
-                          key={i}
-                          className={
-                            i < Math.round(vehicle.userReviewSummary.rating)
-                              ? ""
-                              : "opacity-30"
-                          }
-                        />
+                    <label className="block text-xs font-medium text-slate-500 mb-1.5">
+                      Select State / City:
+                    </label>
+                    <select
+                      value={selectedCity}
+                      onChange={(e) => setSelectedCity(e.target.value)}
+                      className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-medium text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-[#172554]"
+                    >
+                      {(vehicle.onRoadPrice?.cities || ["New Delhi"]).map(
+                        (city) => (
+                          <option key={city} value={city}>
+                            {city}
+                          </option>
+                        )
+                      )}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-slate-500 mb-1.5">
+                      Variant:
+                    </label>
+                    <select
+                      value={selectedVariantIdx}
+                      onChange={(e) =>
+                        setSelectedVariantIdx(Number(e.target.value))
+                      }
+                      className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-medium text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-[#172554]"
+                    >
+                      {(vehicle.versions || []).map((ver, idx) => (
+                        <option key={ver.name} value={idx}>
+                          {ver.name}
+                        </option>
                       ))}
-                    </div>
-                    <p className="text-xs text-gray-500">
-                      {vehicle.userReviewSummary.count} Ratings &amp; Reviews
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-3 px-3 bg-slate-50 rounded-xl border border-slate-100 text-xs">
+                  <div className="flex justify-between sm:block">
+                    <span className="text-slate-500">Ex-Showroom</span>
+                    <p className="font-bold text-slate-900 sm:mt-0.5">
+                      {onRoadBreakup.exShowroom}
+                    </p>
+                  </div>
+                  <div className="flex justify-between sm:block">
+                    <span className="text-slate-500">RTO</span>
+                    <p className="font-bold text-slate-900 sm:mt-0.5">
+                      {onRoadBreakup.rto}
+                    </p>
+                  </div>
+                  <div className="flex justify-between sm:block">
+                    <span className="text-slate-500">Insurance</span>
+                    <p className="font-bold text-slate-900 sm:mt-0.5">
+                      {onRoadBreakup.insurance}
+                    </p>
+                  </div>
+                  <div className="flex justify-between sm:block">
+                    <span className="text-slate-500">Fastag &amp; Others</span>
+                    <p className="font-bold text-slate-900 sm:mt-0.5">
+                      {onRoadBreakup.others}
                     </p>
                   </div>
                 </div>
-                <p className="text-xs text-green-700 font-medium mt-1">
-                  {vehicle.userReviewSummary.recommendPercent}% users recommend
-                  this {active.toLowerCase()}.
-                </p>
+              </div>
+            </div>
 
-                <div className="mt-4 space-y-1.5">
-                  {vehicle.userReviewSummary.breakdown.map((b) => (
-                    <RatingBar
-                      key={b.label}
-                      label={b.label}
-                      percent={b.percent}
+            <div className="px-6 pb-6">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-sm font-semibold text-slate-700">
+                  Est. On-Road Price in {selectedCity}:
+                </span>
+                <span className="text-xl font-bold text-red-600">
+                  {onRoadBreakup.total}
+                </span>
+              </div>
+              <button
+                type="button"
+                className="w-full bg-[#0f172a] hover:bg-[#172554] text-white py-2.5 rounded-lg text-sm font-semibold transition"
+              >
+                Get Dealer Quotes
+              </button>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col justify-between">
+            <div>
+              <div className="bg-[#0f172a] text-white px-6 py-3.5">
+                <h3 className="text-base font-bold">EMI &amp; Loan Calculator</h3>
+              </div>
+
+              <div className="p-6">
+                <div className="mb-4">
+                  <div className="flex justify-between text-xs mb-1.5">
+                    <span className="text-slate-500 font-medium">
+                      Loan Amount
+                    </span>
+                    <span className="font-bold text-slate-900">
+                      ₹{loanAmountLakhs} Lakh
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0.5}
+                    max={maxLoanSlider}
+                    step={0.1}
+                    value={loanAmountLakhs}
+                    onChange={(e) => setLoanAmountLakhs(Number(e.target.value))}
+                    className="w-full accent-[#0f172a] cursor-pointer"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <div className="flex justify-between text-xs mb-1.5">
+                      <span className="text-slate-500">Tenure</span>
+                      <span className="font-bold text-slate-900">
+                        {tenureYears} Years
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={1}
+                      max={7}
+                      step={1}
+                      value={tenureYears}
+                      onChange={(e) => setTenureYears(Number(e.target.value))}
+                      className="w-full accent-[#0f172a] cursor-pointer"
                     />
+                  </div>
+
+                  <div>
+                    <div className="flex justify-between text-xs mb-1.5">
+                      <span className="text-slate-500">Interest Rate</span>
+                      <span className="font-bold text-slate-900">
+                        {interestRate}%
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={7}
+                      max={15}
+                      step={0.25}
+                      value={interestRate}
+                      onChange={(e) => setInterestRate(Number(e.target.value))}
+                      className="w-full accent-[#0f172a] cursor-pointer"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="px-6 pb-6">
+              <div className="flex items-center justify-between mb-3 pt-3 border-t border-slate-100">
+                <span className="text-sm font-semibold text-slate-700">
+                  Estimated EMI:
+                </span>
+                <span className="text-xl font-bold text-red-600">
+                  ₹{monthlyEmi.toLocaleString("en-IN")}/mo
+                </span>
+              </div>
+              <button
+                type="button"
+                className="w-full bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-lg text-sm font-semibold transition"
+              >
+                Check Loan Eligibility
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* TABBED DETAILS SECTION */}
+        <section className="mt-8">
+          <div className="flex gap-6 border-b border-slate-200 overflow-x-auto">
+            {DETAIL_TABS.map((tab) => (
+              <button
+                type="button"
+                key={tab.id}
+                onClick={() => setActiveDetailTab(tab.id)}
+                className={`pb-3 text-sm font-semibold border-b-2 transition whitespace-nowrap ${
+                  activeDetailTab === tab.id
+                    ? "border-[#0f172a] text-[#0f172a]"
+                    : "border-transparent text-slate-500 hover:text-slate-800"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          {activeDetailTab === "specs" && (
+            <div className="mt-5 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
+              <h3 className="text-base font-bold text-[#0f172a] mb-4">
+                Key Specifications of {vehicle.name}
+              </h3>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                {(vehicle.keySpecs || []).map((spec) => (
+                  <div
+                    key={spec.label}
+                    className="border border-slate-100 bg-slate-50/70 rounded-xl px-4 py-3"
+                  >
+                    <p className="text-xs text-slate-500">{spec.label}</p>
+                    <p className="font-bold text-slate-900 mt-0.5">
+                      {spec.value}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeDetailTab === "variants" && (
+            <div className="mt-5 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <h3 className="text-base font-bold text-[#0f172a]">
+                  {vehicle.name} Variants &amp; Price List
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {versionFilters.map((tag) => (
+                    <button
+                      type="button"
+                      key={tag}
+                      onClick={() => setVariantFilter(tag)}
+                      className={`px-3 py-1 rounded-full text-xs font-semibold border transition ${
+                        variantFilter === tag
+                          ? "bg-[#0f172a] text-white border-[#0f172a]"
+                          : "bg-slate-50 text-slate-600 border-slate-200 hover:border-[#0f172a]"
+                      }`}
+                    >
+                      {tag}
+                    </button>
                   ))}
                 </div>
               </div>
 
-              <div className="md:flex-1 space-y-4">
-                {(vehicle.reviews || []).map((r) => (
-                  <div
-                    key={r.id}
-                    className="border border-gray-100 rounded-xl p-4 hover:shadow-sm transition"
-                  >
-                    <div className="flex items-center justify-between mb-1">
-                      <div className="flex items-center gap-2">
-                        <span className="bg-green-600 text-white text-xs px-2 py-0.5 rounded flex items-center gap-1">
-                          <FaStar className="text-[10px]" />
-                          {r.rating}
-                        </span>
-                        <p className="text-sm font-semibold text-gray-900">
-                          {r.title}
-                        </p>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr className="border-b border-slate-200 text-xs text-slate-500 uppercase">
+                      <th className="py-3 px-3">Variant</th>
+                      <th className="py-3 px-3">Fuel &amp; Transmission</th>
+                      <th className="py-3 px-3">Mileage / Range</th>
+                      <th className="py-3 px-3">Ex-Showroom Price</th>
+                      <th className="py-3 px-3 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {filteredVersions.map((ver) => (
+                      <tr key={ver.name} className="hover:bg-slate-50/80">
+                        <td className="py-3.5 px-3 font-semibold text-slate-900">
+                          {ver.name}
+                          {ver.tags?.[0] && (
+                            <span className="ml-2 text-[11px] bg-slate-100 text-[#0f172a] px-2 py-0.5 rounded font-semibold">
+                              {ver.tags[0]}
+                            </span>
+                          )}
+                        </td>
+                        <td className="py-3.5 px-3 text-slate-600">
+                          {ver.fuel} • {ver.transmission}
+                        </td>
+                        <td className="py-3.5 px-3 text-slate-600">
+                          {ver.mileage}
+                        </td>
+                        <td className="py-3.5 px-3 font-bold text-slate-900">
+                          {ver.price}
+                        </td>
+                        <td className="py-3.5 px-3 text-right">
+                          <button
+                            type="button"
+                            className="text-xs font-semibold text-red-600 hover:underline"
+                          >
+                            Get Offers
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {activeDetailTab === "reviews" && (
+            <div className="mt-5 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
+              <div className="grid md:grid-cols-3 gap-6 items-center pb-6 border-b border-slate-100">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-4xl font-extrabold text-[#0f172a]">
+                      {vehicle.userReviewSummary?.rating}
+                    </span>
+                    <FaStar className="text-amber-400 text-2xl" />
+                  </div>
+                  <p className="text-xs text-slate-500 mt-1">
+                    Based on {vehicle.userReviewSummary?.count} verified owners •{" "}
+                    {vehicle.userReviewSummary?.recommendPercent}% recommend
+                  </p>
+                </div>
+
+                <div className="md:col-span-2 space-y-1.5">
+                  {(vehicle.userReviewSummary?.breakdown || []).map((row) => (
+                    <div
+                      key={row.label}
+                      className="flex items-center gap-3 text-xs"
+                    >
+                      <span className="w-12 text-slate-600 font-medium">
+                        {row.label}
+                      </span>
+                      <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-[#0f172a] rounded-full"
+                          style={{ width: `${row.percent}%` }}
+                        />
                       </div>
-                      <span className="text-[11px] text-gray-400">
-                        {r.date}
+                      <span className="w-9 text-right text-slate-500">
+                        {row.percent}%
                       </span>
                     </div>
-                    <p className="text-xs text-gray-500 mb-2">{r.user}</p>
-                    <p className="text-sm text-gray-700 mb-2">{r.comment}</p>
-                    {r.usage && (
-                      <p className="text-xs text-gray-500">
-                        Usage: <span className="font-medium">{r.usage}</span>
-                      </p>
-                    )}
-                  </div>
-                ))}
-                {(!vehicle.reviews || vehicle.reviews.length === 0) && (
-                  <p className="text-sm text-gray-500">
-                    User reviews for this {active.toLowerCase()} will be
-                    updated soon.
-                  </p>
-                )}
+                  ))}
+                </div>
               </div>
-            </div>
-          </section>
-        )}
 
-        {/* NEWS / VIDEO SECTION */}
-        <section className="mt-8 grid md:grid-cols-3 gap-6">
-          <div className="md:col-span-1 bg-white rounded-2xl shadow p-4 flex flex-col justify-between">
-            <div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-3">
-                {vehicle.name} Video
-              </h3>
-              <div className="relative rounded-xl overflow-hidden h-40 bg-black">
-                <SafeImage
-                  src={vehicle.image}
-                  alt={vehicle.name}
-                  className="h-full w-full object-cover opacity-80"
-                />
-                <button className="absolute inset-0 flex items-center justify-center">
-                  <span className="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center shadow-lg">
-                    <FaPlay className="text-red-600 ml-1" />
-                  </span>
-                </button>
+              {vehicle.reviews && vehicle.reviews.length > 0 ? (
+                <div className="mt-5 grid md:grid-cols-2 gap-4">
+                  {vehicle.reviews.map((rev) => (
+                    <div
+                      key={rev.id}
+                      className="p-4 rounded-xl border border-slate-100 bg-slate-50/50"
+                    >
+                      <div className="flex justify-between items-center mb-1">
+                        <span className="font-bold text-sm text-slate-900">
+                          {rev.title}
+                        </span>
+                        <span className="text-xs bg-emerald-100 text-emerald-700 font-bold px-2 py-0.5 rounded">
+                          {rev.rating} ★
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-600 leading-relaxed">
+                        {rev.comment}
+                      </p>
+                      <p className="text-[11px] text-slate-400 mt-2">
+                        {rev.user} • {rev.date}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="mt-4 text-sm text-slate-500">
+                  No written owner reviews yet for this model.
+                </p>
+              )}
+            </div>
+          )}
+
+          {activeDetailTab === "verdict" && (
+            <div className="mt-5 space-y-4">
+              <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 grid md:grid-cols-2 gap-6">
+                <div>
+                  <h4 className="text-sm font-bold text-[#0f172a] mb-2">
+                    Latest Update
+                  </h4>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {vehicle.latestUpdate}
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold text-[#0f172a] mb-2">
+                    Expert Review Summary
+                  </h4>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {vehicle.expertSummary}
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
+                  <h4 className="font-bold text-emerald-700 mb-3 flex items-center gap-2 text-sm">
+                    <FaCheckCircle /> Pros
+                  </h4>
+                  <ul className="space-y-2 text-sm text-slate-700">
+                    {vehicle.pros.map((p, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <FaCheckCircle className="text-emerald-500 mt-1 shrink-0" />
+                        <span>{p}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
+                  <h4 className="font-bold text-red-600 mb-3 flex items-center gap-2 text-sm">
+                    <FaTimesCircle /> Cons
+                  </h4>
+                  <ul className="space-y-2 text-sm text-slate-700">
+                    {vehicle.cons.map((c, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <FaTimesCircle className="text-red-500 mt-1 shrink-0" />
+                        <span>{c}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
-            <button className="mt-4 text-xs text-blue-600 font-semibold flex items-center gap-1">
-              Watch more videos <FaChevronRight />
-            </button>
+          )}
+        </section>
+
+        {/* NAVY KEY HIGHLIGHTS BANNER + COMPACT VARIANTS PREVIEW */}
+        <section className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-6 bg-gradient-to-r from-[#0f172a] via-[#172554] to-[#0f172a] text-white p-6 rounded-2xl shadow-md flex flex-col justify-between">
+            <h3 className="text-base font-bold text-slate-100 mb-4">
+              Key Highlights
+            </h3>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+              <div>
+                <FaStar className="mx-auto text-amber-400 text-lg mb-1" />
+                <div className="text-base font-bold">
+                  {vehicle.rating.toFixed(1)} / 5
+                </div>
+                <div className="text-[11px] text-slate-300">
+                  {vehicle.reviewCount}+ Owners
+                </div>
+              </div>
+              <div>
+                <FaShieldAlt className="mx-auto text-emerald-400 text-lg mb-1" />
+                <div className="text-base font-bold">5-Star Rated</div>
+                <div className="text-[11px] text-slate-300">Safety Build</div>
+              </div>
+              <div>
+                <FaBolt className="mx-auto text-amber-300 text-lg mb-1" />
+                <div className="text-base font-bold">
+                  {vehicle.mileage.split(" ")[0]}
+                </div>
+                <div className="text-[11px] text-slate-300">
+                  {active === "EV" ? "Range / Charge" : "Claimed Mileage"}
+                </div>
+              </div>
+              <div>
+                <FaGasPump className="mx-auto text-amber-300 text-lg mb-1" />
+                <div className="text-base font-bold">
+                  {vehicle.price.split("–")[0].trim()}
+                </div>
+                <div className="text-[11px] text-slate-300">
+                  Starting Price
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="md:col-span-2 bg-white rounded-2xl shadow p-4">
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="text-lg font-semibold text-gray-900">
-                Latest News on {vehicle.name}
-              </h3>
-              <button className="flex items-center gap-1 text-xs text-blue-600 font-semibold">
-                View all <FaChevronRight />
+          <div className="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5">
+            <div className="flex justify-between items-center mb-3">
+              <h3 className="text-base font-bold text-[#0f172a]">Variants</h3>
+              <button
+                type="button"
+                onClick={() => setActiveDetailTab("variants")}
+                className="text-xs font-semibold text-[#0f172a] hover:underline"
+              >
+                Compare All ({vehicle.versions?.length || 0})
               </button>
             </div>
-            {vehicle.news && vehicle.news.length > 0 ? (
-              <div className="grid md:grid-cols-2 gap-4">
-                {vehicle.news.map((n) => (
-                  <div
-                    key={n.id}
-                    className="flex gap-3 border border-gray-100 rounded-xl overflow-hidden hover:shadow-sm transition"
-                  >
-                    <SafeImage
-                      src={n.image}
-                      alt={n.title}
-                      className="h-24 w-28 shrink-0 object-cover"
-                    />
-                    <div className="p-2 flex flex-col justify-between">
-                      <p className="text-sm font-semibold text-gray-900 line-clamp-2">
-                        {n.title}
-                      </p>
-                      <span className="text-[11px] text-gray-400">
-                        {n.date}
-                      </span>
-                    </div>
+            <div className="divide-y divide-slate-100 text-xs">
+              {(vehicle.versions || []).slice(0, 3).map((ver) => (
+                <div
+                  key={ver.name}
+                  className="py-2.5 flex items-center justify-between gap-2"
+                >
+                  <div>
+                    <p className="font-bold text-slate-800">{ver.name}</p>
+                    <p className="text-slate-400">
+                      {ver.transmission} • {ver.mileage}
+                    </p>
                   </div>
-                ))}
-              </div>
-            ) : (
-              <p className="text-sm text-gray-500">
-                News for this {active.toLowerCase()} will be added soon.
-              </p>
-            )}
+                  <span className="font-bold text-slate-900">{ver.price}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* IMAGE GALLERY */}
-        {vehicle.gallery && vehicle.gallery.length > 0 && (
-          <section className="mt-8 bg-white rounded-2xl shadow p-6">
+        {/* SIMILAR VEHICLES */}
+        {hasRelated && (
+          <section className="mt-8 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xl font-semibold text-gray-900">
-                {vehicle.name} Images
+              <h3 className="text-lg font-bold text-[#0f172a]">
+                Similar {activeLabel} to Consider
               </h3>
-              <button className="flex items-center gap-1 text-xs text-blue-600 font-semibold">
-                View all photos <FaChevronRight />
-              </button>
+              {relatedVehicles.length > 1 && (
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setRelatedIndex(
+                        (prev) =>
+                          (prev - 1 + relatedVehicles.length) %
+                          relatedVehicles.length
+                      )
+                    }
+                    className="p-2 rounded-full border border-slate-200 hover:bg-slate-50"
+                  >
+                    <FaChevronLeft className="text-xs" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setRelatedIndex(
+                        (prev) => (prev + 1) % relatedVehicles.length
+                      )
+                    }
+                    className="p-2 rounded-full border border-slate-200 hover:bg-slate-50"
+                  >
+                    <FaChevronRight className="text-xs" />
+                  </button>
+                </div>
+              )}
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              {vehicle.gallery.map((img, idx) => (
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {relatedVehicles.map((item, idx) => (
                 <div
-                  key={idx}
-                  className="rounded-xl overflow-hidden border border-gray-100 hover:shadow-md transition"
+                  key={item.name}
+                  className={`rounded-xl border p-4 transition ${
+                    idx === relatedIndex
+                      ? "border-[#0f172a] bg-slate-50"
+                      : "border-slate-200/80 bg-white"
+                  }`}
                 >
-                  <SafeImage
-                    src={img}
-                    alt={`${vehicle.name} ${idx + 1}`}
-                    className="h-28 w-full object-cover md:h-32"
-                  />
+                  <div className="h-32 bg-slate-50 rounded-lg flex items-center justify-center p-2 mb-3">
+                    <SafeImage
+                      src={item.image}
+                      alt={item.name}
+                      className="max-h-24 w-auto object-contain"
+                    />
+                  </div>
+                  <span className="text-[11px] font-semibold text-[#0f172a] bg-slate-100 px-2 py-0.5 rounded">
+                    {item.tag}
+                  </span>
+                  <h4 className="font-bold text-slate-900 mt-1.5">
+                    {item.name}
+                  </h4>
+                  <p className="text-sm font-semibold text-red-600 mt-0.5">
+                    {item.price}
+                  </p>
                 </div>
               ))}
             </div>
           </section>
         )}
 
-        {/* FAQ SECTION */}
-        <section className="mt-8 bg-white rounded-2xl shadow p-6">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h3 className="text-xl font-semibold text-gray-900">
-                FAQs about {vehicle.name}
-              </h3>
-              <p className="text-xs text-gray-500">
-                Answers to common questions asked by buyers of this {active.toLowerCase()}.
-              </p>
-            </div>
-          </div>
-          {hasFaqs ? (
-            <div className="divide-y divide-gray-100">
-              {vehicle.faqs.map((faq, index) => {
-                const open = openFaqIndex === index;
+        {/* FAQs ACCORDION */}
+        {vehicle.faqs && vehicle.faqs.length > 0 && (
+          <section className="mt-8 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
+            <h3 className="text-lg font-bold text-[#0f172a] mb-4">
+              Frequently Asked Questions about {vehicle.name}
+            </h3>
+            <div className="divide-y divide-slate-100">
+              {vehicle.faqs.map((faq, idx) => {
+                const isOpen = openFaqIndex === idx;
                 return (
-                  <button
-                    key={faq.q}
-                    type="button"
-                    onClick={() => setOpenFaqIndex(open ? -1 : index)}
-                    className="w-full text-left py-3 flex justify-between items-start gap-3"
-                  >
-                    <div className="flex items-start gap-3">
-                      <span className="mt-1 text-blue-500">
-                        <FaQuestionCircle />
-                      </span>
-                      <div>
-                        <p className="text-sm font-medium text-gray-900">
-                          {faq.q}
-                        </p>
-                        {open && (
-                          <p className="mt-1 text-sm text-gray-600">
-                            {faq.a}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                    <span
-                      className={`mt-1 text-gray-400 transition-transform ${open ? "rotate-180" : ""
-                        }`}
+                  <div key={idx} className="py-3.5 first:pt-0 last:pb-0">
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
+                      className="w-full flex items-center justify-between text-left font-semibold text-sm text-slate-900"
                     >
-                      <FaChevronDown />
-                    </span>
-                  </button>
+                      <span>{faq.q}</span>
+                      <FaChevronDown
+                        className={`text-xs text-slate-400 transition-transform ${
+                          isOpen ? "rotate-180 text-[#0f172a]" : ""
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                        {faq.a}
+                      </p>
+                    )}
+                  </div>
                 );
               })}
             </div>
-          ) : (
-            <p className="text-sm text-gray-500">
-              Frequently asked questions for this {active.toLowerCase()} will be updated soon.
-            </p>
-          )}
-        </section>
-
-        {/* QUICK LINKS */}
-        <section className="mt-8 bg-white rounded-xl shadow p-6 mb-4">
-          <h3 className="font-semibold text-gray-900 mb-6">
-            Quick Links
-          </h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <QuickLink icon={FaPhoneAlt} label="Get Best Price" />
-            <QuickLink icon={FaCalculator} label="EMI Calculator" />
-            <QuickLink icon={FaExchangeAlt} label="Exchange Offer" />
-            <QuickLink icon={FaMapMarkerAlt} label="Find Dealer" />
-          </div>
-        </section>
+          </section>
+        )}
       </main>
 
       <Footer />
@@ -1284,32 +2953,18 @@ export default function PopularVehicles() {
   );
 }
 
-const Spec = ({ label, value, icon: Icon }) => (
-  <div className="bg-gray-50 rounded-lg p-4 hover:bg-gray-100 transition">
-    {Icon && <Icon className="text-blue-500 mb-2" />}
-    <p className="text-sm text-gray-500">{label}</p>
-    <p className="font-semibold text-gray-900">{value}</p>
-  </div>
-);
-
-const QuickLink = ({ icon: Icon, label }) => (
-  <div className="text-center p-4 hover:bg-gray-50 rounded-lg cursor-pointer transition group">
-    <div className="text-2xl mb-2 group-hover:scale-110 transition text-primary-blue flex items-center justify-center">
-      {Icon ? <Icon /> : null}
+function MiniSpecTile({ icon: Icon, iconColor, label, value }) {
+  return (
+    <div className="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200/80 bg-slate-50/70">
+      <div className="w-8 h-8 rounded-lg bg-white border border-slate-200/70 flex items-center justify-center shrink-0">
+        <Icon className={`text-sm ${iconColor}`} />
+      </div>
+      <div className="min-w-0">
+        <p className="text-[11px] text-slate-400 leading-none">{label}</p>
+        <p className="text-xs font-bold text-slate-800 truncate mt-1">
+          {value}
+        </p>
+      </div>
     </div>
-    <p className="font-medium text-gray-700">{label}</p>
-  </div>
-);
-
-const RatingBar = ({ label, percent }) => (
-  <div className="flex items-center gap-2 text-xs text-gray-600">
-    <span className="w-10">{label}</span>
-    <div className="flex-1 h-2 rounded-full bg-gray-200 overflow-hidden">
-      <div
-        className="h-full bg-green-500"
-        style={{ width: `${percent}%` }}
-      />
-    </div>
-    <span className="w-8 text-right">{percent}%</span>
-  </div>
-);
+  );
+}

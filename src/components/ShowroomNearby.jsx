@@ -106,16 +106,16 @@ const ShowroomNearby = () => {
       </div>
 
       {/* Slider: city cards with round landmark images */}
-      <div className="-mx-4 px-4 sm:mx-0 sm:px-0">
+      <div className="-mx-4 px-4 pt-2 -mt-2 sm:mx-0 sm:px-0">
         <div
           ref={sliderRef}
-          className="flex items-stretch gap-4 sm:gap-6 overflow-x-auto sm:overflow-x-hidden scrollbar-hide pb-2 w-full touch-pan-x"
+          className="flex items-stretch gap-4 sm:gap-6 overflow-x-auto sm:overflow-x-hidden scrollbar-hide py-3 w-full touch-pan-x"
         >
           {cities.map((city, index) => (
             <Link
               key={index}
               to={`/stores?city=${encodeURIComponent(city.name)}&type=${selectedCategory || 'Bike'}`}
-              className="group flex min-h-[160px] w-[42%] shrink-0 flex-col items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 touch-manipulation hover:-translate-y-0.5 hover:border-primary-blue/40 hover:shadow-elevated sm:min-h-[134px] sm:w-[calc((100%-3*1.5rem)/4)] lg:w-[calc((100%-4*1.5rem)/5)]"
+              className="group flex min-h-[160px] w-[42%] shrink-0 flex-col items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 touch-manipulation  hover:border-primary-blue/40 hover:shadow-elevated sm:min-h-[134px] sm:w-[calc((100%-3*1.5rem)/4)] lg:w-[calc((100%-4*1.5rem)/5)]"
             >
               <img
                 src={city.image}
