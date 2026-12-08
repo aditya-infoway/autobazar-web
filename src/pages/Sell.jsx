@@ -1,7 +1,11 @@
+
 import { useState, useRef } from 'react'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { postLead } from '../utils/api'
+
+// Light navy blue used on this page (change this one value to re-color the page)
+const NAVY = '#2a4d7a'
 
 const STORAGE_USER = 'autobazar_user'
 const DEMO_OTP = '123456'
@@ -15,6 +19,11 @@ const BRANDS_BY_SEGMENT = {
   Tractor: ['Mahindra', 'John Deere', 'Sonalika'],
   EV: ['Tata', 'MG', 'Mahindra', 'Ola Electric', 'Ather'],
 }
+
+// Shared look of the form fields
+const inputCls =
+  'w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 placeholder:text-slate-400 transition focus:border-[#2A4D7A] focus:outline-none focus:ring-4 focus:ring-[#2A4D7A]/10 disabled:bg-slate-50 disabled:opacity-60'
+const labelCls = 'mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500'
 
 function readUser() {
   try {
@@ -71,7 +80,7 @@ function OtpBoxes({ value, onChange, length = 6 }) {
           onChange={(e) => handleChange(i, e.target.value)}
           onKeyDown={(e) => handleKeyDown(i, e)}
           onPaste={handlePaste}
-          className="h-12 w-12 flex-1 rounded-xl border border-gray-200 text-center font-mono text-lg font-bold transition focus:border-primary-blue focus:outline-none focus:ring-2 focus:ring-primary-blue/20"
+          className="h-12 w-12 flex-1 rounded-xl border border-slate-200 bg-white text-center font-mono text-lg font-bold text-slate-800 transition focus:border-[#2A4D7A] focus:outline-none focus:ring-4 focus:ring-[#2A4D7A]/10"
         />
       ))}
     </div>
@@ -100,7 +109,6 @@ export default function Sell() {
   const [country, setCountry] = useState('India')
   const [district, setDistrict] = useState('')
   const [address, setAddress] = useState('')
-
 
   const sendOtp = (e) => {
     e.preventDefault()
@@ -177,144 +185,300 @@ export default function Sell() {
 
   const brandOptions = vehicleSegment ? BRANDS_BY_SEGMENT[vehicleSegment] || [] : []
 
+  // Progress steps: 1 = sign in, 2 = vendor details, 3 = done
+  const currentStep = vDone ? 3 : showVendor ? 2 : 1
+  const steps = ['Sign in', 'Vendor details', 'Submitted']
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white to-bg-yellow/30">
+    <div className="min-h-screen bg-[#F4F7FB]">
       <Header />
-      <main className="container mx-auto px-4 py-10 md:py-14 max-w-4xl ">
-        <h1 className="text-3xl md:text-4xl font-bold text-primary-blue mb-2 text-center">
-          Sell your vehicle
-        </h1>
-        <p className="text-gray-600 mb-8 text-center">
-          List with AutoBazar — inspection-backed quotes and serious buyers.
-        </p>
 
-        <div className="max-w-2xl mx-auto space-y-6">
-          {!showVendor && (
-            <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-lg">
-              <h2 className="font-heading text-lg font-bold text-ink mb-2">Sign in</h2>
-              <p className="text-sm text-gray-600 mb-4">Sign in with your mobile number to save progress.</p>
+      <main className="container mx-auto max-w-6xl px-4 py-6 md:py-10">
+        {/* Two-column layout: Hero on left, form on right */}
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
 
-              {authStep === 'phone' && (
-                <form onSubmit={sendOtp} className="space-y-4">
-                  <div>
-                    <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-gray-500">Mobile number</label>
-                    <input
-                      type="tel"
-                      inputMode="numeric"
-                      maxLength={14}
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      className="w-full rounded-xl border border-gray-200 py-3.5 pl-4 pr-4 text-base font-medium transition focus:border-primary-blue focus:outline-none focus:ring-2 focus:ring-primary-blue/20"
-                      placeholder="98765 43210"
-                    />
-                  </div>
-                  {authErr && <p className="text-sm text-primary-red">{authErr}</p>}
-                  <button type="submit" className="w-full rounded-xl bg-gradient-to-r from-primary-blue to-primary-blue-end py-3.5 font-semibold text-white shadow-lg">Send OTP</button>
-                  <p className="text-center text-xs text-gray-500">Demo OTP: <span className="font-mono font-semibold">{DEMO_OTP}</span></p>
-                </form>
-              )}
+          {/* Hero banner - Left column */}
+          <section
+            className="relative h-full min-h-[420px] overflow-hidden rounded-3xl px-6 py-10 text-center shadow-md sm:px-10 sm:py-14"
+            style={{ background: `linear-gradient(135deg, ${NAVY} 0%, #3B6397 100%)` }}
+          >
+            <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-white/10" />
+            <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 right-10 h-48 w-48 rounded-full bg-white/10" />
 
-              {authStep === 'otp' && (
-                <form onSubmit={verifyOtp} className="space-y-4">
-                  <div>
-                    <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-gray-500">Enter OTP</label>
-                    <OtpBoxes value={otp} onChange={setOtp} length={6} />
-                  </div>
-                  {authErr && <p className="text-sm text-primary-red">{authErr}</p>}
-                  <div className="flex gap-3">
-                    <button type="button" onClick={() => { setAuthStep('phone'); setOtp(''); setAuthErr('') }} className="flex-1 rounded-xl border-2 border-gray-200 py-3.5 font-semibold text-gray-700">Back</button>
-                    <button type="submit" className="flex-1 rounded-xl bg-gradient-to-r from-primary-red to-primary-red-end py-3.5 font-semibold text-white">Verify</button>
-                  </div>
-                </form>
-              )}
-            </div>
-          )}
+            <div className="relative flex h-full flex-col justify-center">
+              <span className="inline-flex items-center self-center rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold tracking-[0.15em] text-white ring-1 ring-white/30 sm:text-xs">
+                SELL ON AUTOBAZAR
+              </span>
 
-          {showVendor ? (
-            <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-lg">
-              <h2 className="font-heading text-lg font-bold text-ink mb-2">Vendor Registration</h2>
-              <p className="text-sm text-gray-600 mb-4">Complete vendor details below.</p>
+              <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white md:text-5xl">
+                Sell your vehicle
+              </h1>
 
-              {vDone ? (
-                <div className="py-4 text-center">
-                  <p className="font-semibold text-ink mb-1">Registration submitted!</p>
-                  <p className="text-sm text-gray-600">We'll review and reach out soon.</p>
-                </div>
-              ) : (
-                <form onSubmit={submitVendor} className="space-y-4">
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-gray-500">Type</label>
-                      <div className="flex gap-6">
-                        {['New', 'Used'].map((t) => (
-                          <label key={t} className="flex items-center gap-2 text-sm font-semibold text-gray-800">
-                            <input type="radio" name="vehicleType" value={t} checked={vehicleType === t} onChange={() => setVehicleType(t)} className="h-4 w-4 border-gray-300 text-primary-blue" />
-                            {t}
-                          </label>
-                        ))}
+              <p className="mx-auto mt-3 max-w-xl text-sm text-white/85 md:text-base">
+                List with AutoBazar — inspection-backed quotes and serious buyers.
+              </p>
+
+              {/* Progress steps */}
+              <ol className="mx-auto mt-8 flex w-full max-w-md items-center justify-between">
+                {steps.map((label, i) => {
+                  const number = i + 1
+                  const done = currentStep > number
+                  const active = currentStep === number
+                  return (
+                    <li key={label} className="flex flex-1 items-center last:flex-none">
+                      <div className="flex flex-col items-center gap-1.5">
+                        <span
+                          className={`grid h-9 w-9 place-items-center rounded-full text-sm font-extrabold transition ${
+                            done || active ? 'bg-white' : 'bg-white/20 text-white'
+                          }`}
+                          style={done || active ? { color: NAVY } : undefined}
+                        >
+                          {done ? (
+                            <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                          ) : (
+                            number
+                          )}
+                        </span>
+                        <span className={`text-[11px] font-semibold ${active || done ? 'text-white' : 'text-white/60'}`}>
+                          {label}
+                        </span>
                       </div>
-                    </div>
-
-                    <div>
-                      <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-gray-500">Vehicle Segment</label>
-                      <select value={vehicleSegment} onChange={(e) => { setVehicleSegment(e.target.value); setBrand('') }} className="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm">
-                        <option value="">Select segment</option>
-                        {VEHICLE_SEGMENTS.map((seg) => <option key={seg} value={seg}>{seg}</option>)}
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-600">Name</label>
-                      <input value={name} onChange={(e) => setName(e.target.value)} className="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm" placeholder="Your name" />
-                    </div>
-                    <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-600">Gmail ID</label>
-                      <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm" placeholder="email@gmail.com" />
-                    </div>
-                    <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-600">PIN code</label>
-                      <input inputMode="numeric" value={pinCode} onChange={(e) => setPinCode(e.target.value.replace(/\D/g, '').slice(0, 6))} className="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm" placeholder="PIN code" />
-                    </div>
-                    <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-600">Country</label>
-                      <input value={country} onChange={(e) => setCountry(e.target.value)} className="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm" />
-                    </div>
-                    <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-600">State</label>
-                      <input value={vState} onChange={(e) => setVState(e.target.value)} className="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm" />
-                    </div>
-                    <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-600">District</label>
-                      <input value={district} onChange={(e) => setDistrict(e.target.value)} className="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm" />
-                    </div>
-                    <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-600">Brand</label>
-                      <select value={brand} onChange={(e) => setBrand(e.target.value)} disabled={!vehicleSegment} className="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm disabled:opacity-60">
-                        <option value="">{vehicleSegment ? 'Select brand' : 'Select segment first'}</option>
-                        {brandOptions.map((b) => <option key={b} value={b}>{b}</option>)}
-                      </select>
-                    </div>
-                    <div className="sm:col-span-2">
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-600">Address</label>
-                      <input value={address} onChange={(e) => setAddress(e.target.value)} className="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm" placeholder="Full address" />
-                    </div>
-                  </div>
-
-                  {vError && <p className="text-sm text-primary-red">{vError}</p>}
-                  <div className="flex gap-3">
-                    <button type="button" onClick={() => {
-                      setVehicleType('New'); setVehicleSegment(''); setName(''); setPinCode(''); setVState(''); setBrand(''); setEmail(''); setCountry('India'); setDistrict(''); setAddress('')
-                    }} className="flex-1 rounded-xl border-2 border-gray-200 py-3.5 font-semibold text-gray-700">Clear</button>
-                    <button type="submit" disabled={vSubmitting} className="flex-1 rounded-xl bg-gradient-to-r from-primary-blue to-primary-blue-end py-3.5 font-semibold text-white">{vSubmitting ? 'Submitting…' : 'Submit Registration'}</button>
-                  </div>
-                </form>
-              )}
+                      {i < steps.length - 1 && (
+                        <span className={`mx-2 mb-5 h-0.5 flex-1 rounded ${done ? 'bg-white' : 'bg-white/25'}`} />
+                      )}
+                    </li>
+                  )
+                })}
+              </ol>
             </div>
-          ) : null}
+          </section>
+
+          {/* Form card - Right column */}
+          <div className="w-full space-y-6 pb-10">
+            {/* Step 1: sign in */}
+            {!showVendor && (
+              <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                <div className="px-6 py-4 text-white" style={{ backgroundColor: NAVY }}>
+                  <h2 className="font-heading text-lg font-bold">Sign in</h2>
+                  <p className="mt-0.5 text-sm text-white/80">Sign in with your mobile number to save progress.</p>
+                </div>
+
+                <div className="p-6">
+                  {authStep === 'phone' && (
+                    <form onSubmit={sendOtp} className="space-y-4">
+                      <div>
+                        <label className={labelCls}>Mobile number</label>
+                        <input
+                          type="tel"
+                          inputMode="numeric"
+                          maxLength={14}
+                          value={phone}
+                          onChange={(e) => setPhone(e.target.value)}
+                          className={`${inputCls} py-3.5 text-base`}
+                          placeholder="98765 43210"
+                        />
+                      </div>
+                      {authErr && <p className="text-sm font-semibold text-primary-red">{authErr}</p>}
+                      <button
+                        type="submit"
+                        className="w-full rounded-xl py-3.5 font-bold text-white shadow-md transition hover:brightness-95"
+                        style={{ backgroundColor: NAVY }}
+                      >
+                        Send OTP
+                      </button>
+                      <p className="text-center text-xs text-slate-500">
+                        Demo OTP: <span className="font-mono font-semibold">{DEMO_OTP}</span>
+                      </p>
+                    </form>
+                  )}
+
+                  {authStep === 'otp' && (
+                    <form onSubmit={verifyOtp} className="space-y-4">
+                      <div>
+                        <label className={labelCls}>Enter OTP</label>
+                        <OtpBoxes value={otp} onChange={setOtp} length={6} />
+                      </div>
+                      {authErr && <p className="text-sm font-semibold text-primary-red">{authErr}</p>}
+                      <div className="flex gap-3">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setAuthStep('phone')
+                            setOtp('')
+                            setAuthErr('')
+                          }}
+                          className="flex-1 rounded-xl border border-slate-200 py-3.5 font-bold text-slate-700 transition hover:bg-slate-50"
+                        >
+                          Back
+                        </button>
+                        <button
+                          type="submit"
+                          className="flex-1 rounded-xl py-3.5 font-bold text-white shadow-md transition hover:brightness-95"
+                          style={{ backgroundColor: NAVY }}
+                        >
+                          Verify
+                        </button>
+                      </div>
+                    </form>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* Step 2: vendor registration */}
+            {showVendor ? (
+              <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                <div className="px-6 py-4 text-white" style={{ backgroundColor: NAVY }}>
+                  <h2 className="font-heading text-lg font-bold">Vendor Registration</h2>
+                  <p className="mt-0.5 text-sm text-white/80">Complete vendor details below.</p>
+                </div>
+
+                <div className="p-6">
+                  {vDone ? (
+                    <div className="py-6 text-center">
+                      <span className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-full bg-emerald-100 text-emerald-600">
+                        <svg className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                      </span>
+                      <p className="text-lg font-extrabold text-slate-900">Registration submitted!</p>
+                      <p className="mt-1 text-sm text-slate-600">We'll review and reach out soon.</p>
+                    </div>
+                  ) : (
+                    <form onSubmit={submitVendor} className="space-y-5">
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <div>
+                          <label className={labelCls}>Type</label>
+                          <div className="flex gap-3">
+                            {['New', 'Used'].map((t) => (
+                              <label
+                                key={t}
+                                className={`flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-bold transition ${
+                                  vehicleType === t
+                                    ? 'text-white border-transparent shadow'
+                                    : 'border-slate-200 bg-white text-slate-700 hover:bg-[#EAF0F8]'
+                                }`}
+                                style={vehicleType === t ? { backgroundColor: NAVY } : undefined}
+                              >
+                                <input
+                                  type="radio"
+                                  name="vehicleType"
+                                  value={t}
+                                  checked={vehicleType === t}
+                                  onChange={() => setVehicleType(t)}
+                                  className="sr-only"
+                                />
+                                {t}
+                              </label>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className={labelCls}>Vehicle Segment</label>
+                          <select
+                            value={vehicleSegment}
+                            onChange={(e) => {
+                              setVehicleSegment(e.target.value)
+                              setBrand('')
+                            }}
+                            className={inputCls}
+                          >
+                            <option value="">Select segment</option>
+                            {VEHICLE_SEGMENTS.map((seg) => (
+                              <option key={seg} value={seg}>{seg}</option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <div>
+                          <label className={labelCls}>Name</label>
+                          <input value={name} onChange={(e) => setName(e.target.value)} className={inputCls} placeholder="Your name" />
+                        </div>
+                        <div>
+                          <label className={labelCls}>Gmail ID</label>
+                          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} placeholder="email@gmail.com" />
+                        </div>
+                        <div>
+                          <label className={labelCls}>PIN code</label>
+                          <input
+                            inputMode="numeric"
+                            value={pinCode}
+                            onChange={(e) => setPinCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                            className={inputCls}
+                            placeholder="PIN code"
+                          />
+                        </div>
+                        <div>
+                          <label className={labelCls}>Country</label>
+                          <input value={country} onChange={(e) => setCountry(e.target.value)} className={inputCls} />
+                        </div>
+                        <div>
+                          <label className={labelCls}>State</label>
+                          <input value={vState} onChange={(e) => setVState(e.target.value)} className={inputCls} />
+                        </div>
+                        <div>
+                          <label className={labelCls}>District</label>
+                          <input value={district} onChange={(e) => setDistrict(e.target.value)} className={inputCls} />
+                        </div>
+                        <div>
+                          <label className={labelCls}>Brand</label>
+                          <select value={brand} onChange={(e) => setBrand(e.target.value)} disabled={!vehicleSegment} className={inputCls}>
+                            <option value="">{vehicleSegment ? 'Select brand' : 'Select segment first'}</option>
+                            {brandOptions.map((b) => (
+                              <option key={b} value={b}>{b}</option>
+                            ))}
+                          </select>
+                        </div>
+                        <div className="sm:col-span-2">
+                          <label className={labelCls}>Address</label>
+                          <input value={address} onChange={(e) => setAddress(e.target.value)} className={inputCls} placeholder="Full address" />
+                        </div>
+                      </div>
+
+                      {vError && <p className="text-sm font-semibold text-primary-red">{vError}</p>}
+
+                      <div className="flex gap-3">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setVehicleType('New')
+                            setVehicleSegment('')
+                            setName('')
+                            setPinCode('')
+                            setVState('')
+                            setBrand('')
+                            setEmail('')
+                            setCountry('India')
+                            setDistrict('')
+                            setAddress('')
+                          }}
+                          className="flex-1 rounded-xl border border-slate-200 py-3.5 font-bold text-slate-700 transition hover:bg-slate-50"
+                        >
+                          Clear
+                        </button>
+                        <button
+                          type="submit"
+                          disabled={vSubmitting}
+                          className="flex-1 rounded-xl py-3.5 font-bold text-white shadow-md transition hover:brightness-95 disabled:opacity-70"
+                          style={{ backgroundColor: NAVY }}
+                        >
+                          {vSubmitting ? 'Submitting…' : 'Submit Registration'}
+                        </button>
+                      </div>
+                    </form>
+                  )}
+                </div>
+              </div>
+            ) : null}
+          </div>
         </div>
       </main>
+
       <Footer />
     </div>
   )

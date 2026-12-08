@@ -1,4 +1,3 @@
-// src/pages/VehicleList.jsx
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
 import {
@@ -11,14 +10,10 @@ import {
   FaUserFriends,
   FaTachometerAlt,
   FaTimes,
-  FaMoneyBillWave,
-  FaRoad,
-  FaFileContract,
-  FaShieldAlt,
-  FaCarSide,
   FaHeart,
+  FaChevronLeft,
+  FaChevronRight,
 } from 'react-icons/fa'
-import { FaChevronLeft, FaChevronRight } from 'react-icons/fa'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import LocationSelector from '../components/location/LocationSelector'
@@ -31,20 +26,67 @@ import { LOGO_IMAGE_FALLBACK } from '../utils/images'
 import StoreDetailHeader from '../components/StoreDetailHeader'
 import { getStoreById } from '../data/storeData'
 
+// Brand logos (the same files your "Automobile by Brands" section uses).
+// A brand without a file here (MG, Nissan, Skoda) shows its first letter in the circle.
+const BRAND_LOGOS = {
+  Bike: {
+    Hero: '/img/hero.avif',
+    Honda: '/img/honda.avif',
+    Bajaj: '/img/bajaj.jpg',
+    TVS: '/img/TVS.png',
+    Yamaha: '/img/yamaha.avif',
+    'Royal Enfield': '/img/royal-enfield.avif',
+    Suzuki: '/img/szuki.webp',
+    KTM: '/img/ktm.jpg',
+  },
+  Car: {
+    Maruti: '/img/maruti.avif',
+    Hyundai: '/img/hyundai.avif',
+    Tata: '/img/tata.avif',
+    Mahindra: '/img/mahindra.webp',
+    Toyota: '/img/toyota.avif',
+    Honda: '/img/honda.png',
+    Kia: '/img/kia.jpg',
+  },
+  Tractor: {
+    Mahindra: '/img/mahindratractor.jpg',
+    'John Deere': '/img/jd.png',
+    Sonalika: '/img/images.png',
+  },
+}
+
+const getBrandLogo = (type, name) => (BRAND_LOGOS[type] || BRAND_LOGOS.Tractor)[name]
+
+function BrandLogo({ logo, name }) {
+  if (!logo) {
+    return <span className="text-lg font-extrabold text-[#203B5C]">{name.charAt(0)}</span>
+  }
+  return (
+    <SafeImage
+      src={logo}
+      alt={name}
+      className="h-full w-full object-contain"
+      fallbackSrc={LOGO_IMAGE_FALLBACK}
+    />
+  )
+}
+
+// Previous / Next button of the brand slider
+const brandNavBtn =
+  'grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/25 sm:h-10 sm:w-10'
+
 const VehicleList = () => {
   const [searchParams, setSearchParams] = useSearchParams()
   const [showFilters, setShowFilters] = useState(false)
   const [sortBy, setSortBy] = useState('popularity')
   const [currentPage, setCurrentPage] = useState(1)
 
-  // Get filter params from URL
   const vehicleType = searchParams.get('type') || 'Car'
   const brand = searchParams.get('brand') || ''
   const storeId = searchParams.get('store') || ''
   const model = searchParams.get('model') || ''
   const budget = searchParams.get('budget') || ''
 
-  // Filter states - Initialize from URL params
   const [selectedBudget, setSelectedBudget] = useState(budget)
   const [selectedBodyType, setSelectedBodyType] = useState(vehicleType === 'Car' ? 'SUV' : '')
   const [selectedFuelType, setSelectedFuelType] = useState('')
@@ -60,18 +102,15 @@ const VehicleList = () => {
 
   const selectedStore = useMemo(() => getStoreById(storeId), [storeId])
 
-  // Scroll to top on mount
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
 
-  // Update states when URL params change
   useEffect(() => {
     if (budget) setSelectedBudget(budget)
     if (brand) setSelectedBrand(brand)
   }, [budget, brand])
 
-  // Vehicle data based on type
   const vehicleData = {
     Car: [
       {
@@ -85,7 +124,7 @@ const VehicleList = () => {
         engine: '1.2L Petrol',
         transmission: 'Manual',
         seating: '5 Seater',
-        fuelType: 'Petrol'
+        fuelType: 'Petrol',
       },
       {
         id: 2,
@@ -98,7 +137,7 @@ const VehicleList = () => {
         engine: '1.2L Petrol',
         transmission: 'Manual',
         seating: '5 Seater',
-        fuelType: 'Petrol'
+        fuelType: 'Petrol',
       },
       {
         id: 3,
@@ -111,7 +150,7 @@ const VehicleList = () => {
         engine: '2.0L Diesel',
         transmission: 'Manual',
         seating: '4 Seater',
-        fuelType: 'Diesel'
+        fuelType: 'Diesel',
       },
       {
         id: 4,
@@ -124,7 +163,7 @@ const VehicleList = () => {
         engine: '1.0L Petrol',
         transmission: 'Manual',
         seating: '5 Seater',
-        fuelType: 'Petrol'
+        fuelType: 'Petrol',
       },
       {
         id: 5,
@@ -137,7 +176,7 @@ const VehicleList = () => {
         engine: '1.2L Petrol',
         transmission: 'Manual',
         seating: '5 Seater',
-        fuelType: 'Petrol'
+        fuelType: 'Petrol',
       },
       {
         id: 6,
@@ -150,7 +189,7 @@ const VehicleList = () => {
         engine: '1.5L Diesel',
         transmission: 'Manual',
         seating: '7 Seater',
-        fuelType: 'Diesel'
+        fuelType: 'Diesel',
       },
       {
         id: 7,
@@ -163,7 +202,7 @@ const VehicleList = () => {
         engine: '1.5L Petrol',
         transmission: 'Manual',
         seating: '5 Seater',
-        fuelType: 'Petrol'
+        fuelType: 'Petrol',
       },
       {
         id: 8,
@@ -176,7 +215,7 @@ const VehicleList = () => {
         engine: '1.2L Petrol',
         transmission: 'Manual',
         seating: '5 Seater',
-        fuelType: 'Petrol'
+        fuelType: 'Petrol',
       },
       {
         id: 9,
@@ -189,7 +228,7 @@ const VehicleList = () => {
         engine: '1.2L Petrol',
         transmission: 'Manual',
         seating: '5 Seater',
-        fuelType: 'Petrol'
+        fuelType: 'Petrol',
       },
       {
         id: 10,
@@ -202,10 +241,9 @@ const VehicleList = () => {
         engine: '1.0L Petrol',
         transmission: 'Manual',
         seating: '5 Seater',
-        fuelType: 'Petrol'
-      }
+        fuelType: 'Petrol',
+      },
     ],
-
     Bike: [
       {
         id: 1,
@@ -218,7 +256,7 @@ const VehicleList = () => {
         engine: '124.7cc',
         transmission: '5-speed Manual',
         seating: '2 Seater',
-        fuelType: 'Petrol'
+        fuelType: 'Petrol',
       },
       {
         id: 2,
@@ -231,7 +269,7 @@ const VehicleList = () => {
         engine: '124cc',
         transmission: '5-speed Manual',
         seating: '2 Seater',
-        fuelType: 'Petrol'
+        fuelType: 'Petrol',
       },
       {
         id: 3,
@@ -244,10 +282,9 @@ const VehicleList = () => {
         engine: '150cc',
         transmission: '5-speed Manual',
         seating: '2 Seater',
-        fuelType: 'Petrol'
-      }
+        fuelType: 'Petrol',
+      },
     ],
-
     Tractor: [
       {
         id: 1,
@@ -260,10 +297,9 @@ const VehicleList = () => {
         engine: '45 HP',
         transmission: 'Manual',
         seating: '1 Seater',
-        fuelType: 'Diesel'
-      }
+        fuelType: 'Diesel',
+      },
     ],
-
     EV: [
       {
         id: 1,
@@ -276,15 +312,15 @@ const VehicleList = () => {
         engine: 'Electric',
         transmission: 'Automatic',
         seating: '5 Seater',
-        fuelType: 'Electric'
-      }
-    ]
+        fuelType: 'Electric',
+      },
+    ],
   }
 
   const vehicles = vehicleData[vehicleType] || vehicleData.Car
 
-  const filteredVehicles = vehicles.filter(vehicle => {
-    if (brand && vehicle.brand !== brand) return false
+  const filteredVehicles = vehicles.filter((vehicle) => {
+    if (selectedBrand && vehicle.brand !== selectedBrand) return false
     if (model && !vehicle.name.toLowerCase().includes(model.toLowerCase())) return false
     if (selectedFuelType && vehicle.fuelType !== selectedFuelType) return false
     if (selectedTransmission && vehicle.transmission !== selectedTransmission) return false
@@ -296,7 +332,6 @@ const VehicleList = () => {
     isVehicleAvailableInCity(vehicle.name, cityId)
   )
 
-  // Sorting functionality
   const sortedVehicles = [...cityFilteredVehicles].sort((a, b) => {
     switch (sortBy) {
       case 'price-low':
@@ -332,19 +367,33 @@ const VehicleList = () => {
       ? ['Hero', 'Honda', 'Bajaj', 'TVS', 'Yamaha', 'Royal Enfield']
       : ['Mahindra', 'John Deere', 'Sonalika']
 
+  // ---- Brand logo slider: moves one logo at a time, with Previous / Next on both sides ----
   const brandsRef = useRef(null)
   const brandTouchStartX = useRef(null)
   const [brandIndex, setBrandIndex] = useState(0)
-  const [brandCardStep, setBrandCardStep] = useState(0)
+  const [brandStep, setBrandStep] = useState(0)
+  const [brandVisible, setBrandVisible] = useState(1)
   const [isPaused, setIsPaused] = useState(false)
+
+  // The last position where the row still fills the slider (no empty space at the end)
+  const maxBrandIndex = Math.max(0, brands.length - brandVisible)
 
   useEffect(() => {
     setBrandIndex(0)
   }, [vehicleType])
 
-  const moveBrandSlider = (direction) => {
-    setBrandIndex((prev) => (prev + direction + brands.length) % brands.length)
-  }
+  // direction: 1 = next logo, -1 = previous logo. Loops around at both ends.
+  const moveBrandSlider = useCallback(
+    (direction) => {
+      setBrandIndex((prev) => {
+        const next = prev + direction
+        if (next > maxBrandIndex) return 0
+        if (next < 0) return maxBrandIndex
+        return next
+      })
+    },
+    [maxBrandIndex]
+  )
 
   const handleBrandTouchStart = (event) => {
     brandTouchStartX.current = event.touches[0].clientX
@@ -353,53 +402,53 @@ const VehicleList = () => {
 
   const handleBrandTouchEnd = (event) => {
     if (brandTouchStartX.current === null) return
-
     const distance = event.changedTouches[0].clientX - brandTouchStartX.current
     brandTouchStartX.current = null
     setIsPaused(false)
-
     if (Math.abs(distance) < 48) return
     moveBrandSlider(distance < 0 ? 1 : -1)
   }
 
-  const updateBrandCardStep = useCallback(() => {
-    if (!brandsRef.current) return
-    const row = brandsRef.current.querySelector('[data-brand-row]')
-    const card = brandsRef.current.querySelector('[data-brand-card]')
+  // Measure one logo card (width + gap) and how many fit in the slider
+  const updateBrandMetrics = useCallback(() => {
+    const viewport = brandsRef.current
+    if (!viewport) return
+    const row = viewport.querySelector('[data-brand-row]')
+    const card = viewport.querySelector('[data-brand-card]')
     if (!row || !card) return
-
-    const cardRect = card.getBoundingClientRect()
-    const rowStyle = window.getComputedStyle(row)
-    const gap = parseFloat(rowStyle.gap || rowStyle.columnGap || '0')
-    setBrandCardStep(Math.round(cardRect.width + gap))
+    const gap = parseFloat(window.getComputedStyle(row).columnGap) || 0
+    const step = Math.round(card.getBoundingClientRect().width + gap)
+    if (!step) return
+    setBrandStep(step)
+    setBrandVisible(Math.max(1, Math.floor((viewport.clientWidth + gap) / step)))
   }, [])
 
   useEffect(() => {
-    updateBrandCardStep()
-    window.addEventListener('resize', updateBrandCardStep)
-    return () => window.removeEventListener('resize', updateBrandCardStep)
-  }, [updateBrandCardStep, vehicleType, brands.length])
+    updateBrandMetrics()
+    window.addEventListener('resize', updateBrandMetrics)
+    return () => window.removeEventListener('resize', updateBrandMetrics)
+  }, [updateBrandMetrics, vehicleType, brands.length])
 
-  // Auto-slide one brand at a time
+  // Auto-slide one logo every 3.2 seconds (stops while the mouse or a finger is on the slider)
   useEffect(() => {
-    const id = window.setInterval(() => {
-      if (isPaused) return
-      setBrandIndex((prev) => (prev + 1) % brands.length)
-    }, 3200)
+    if (isPaused || brands.length <= brandVisible) return
+    const id = window.setInterval(() => moveBrandSlider(1), 3200)
     return () => window.clearInterval(id)
-  }, [brands.length, isPaused])
+  }, [isPaused, brands.length, brandVisible, moveBrandSlider])
 
-  const features = ['Sunroof', 'Cruise Control', 'Ventilated Seats', 'Wireless Charger', '360 Degree Camera', 'ADAS', 'Airbags', 'ABS', 'Power Steering', 'Power Windows', 'Touchscreen Display', 'Alloy Wheels', 'Fog Lights', 'Rear Parking Sensors']
+  const features = [
+    'Sunroof', 'Cruise Control', 'Ventilated Seats', 'Wireless Charger',
+    '360 Degree Camera', 'ADAS', 'Airbags', 'ABS',
+    'Power Steering', 'Power Windows', 'Touchscreen Display', 'Alloy Wheels',
+    'Fog Lights', 'Rear Parking Sensors',
+  ]
 
   const toggleFeature = (feature) => {
-    setSelectedFeatures(prev =>
-      prev.includes(feature)
-        ? prev.filter(f => f !== feature)
-        : [...prev, feature]
+    setSelectedFeatures((prev) =>
+      prev.includes(feature) ? prev.filter((f) => f !== feature) : [...prev, feature]
     )
   }
 
-  // Update URL params when filters change (avoid using `searchParams` in deps to prevent loop)
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
     if (selectedBudget) params.set('budget', selectedBudget)
@@ -436,52 +485,70 @@ const VehicleList = () => {
     selectedTransmission,
     selectedMileage,
     selectedSeating,
-    ...selectedFeatures
+    ...selectedFeatures,
   ].filter(Boolean).length
 
+  const activeChips = [
+    selectedBrand && { label: selectedBrand, clear: () => setSelectedBrand('') },
+    selectedBudget && { label: selectedBudget, clear: () => setSelectedBudget('') },
+    selectedBodyType && { label: selectedBodyType, clear: () => setSelectedBodyType('') },
+    selectedFuelType && { label: selectedFuelType, clear: () => setSelectedFuelType('') },
+    selectedTransmission && { label: selectedTransmission, clear: () => setSelectedTransmission('') },
+    selectedSeating && { label: selectedSeating, clear: () => setSelectedSeating('') },
+    selectedMileage && { label: selectedMileage, clear: () => setSelectedMileage('') },
+    ...selectedFeatures.map((feat) => ({
+      label: feat,
+      clear: () => toggleFeature(feat),
+    })),
+  ].filter(Boolean)
+
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-[#F4F6FA]">
       <Header />
 
-      <main className="container mx-auto px-4 md:px-6 py-6 md:py-10 max-w-[1400px]">
-        {/* Dynamic Sticky Location Banner */}
-        <div className="sticky sticky-below-header z-30 -mx-4 px-4 md:px-0 py-0 mb-6 bg-gray-50/95 backdrop-blur border-b border-gray-200/80 md:static md:border-0 md:bg-transparent md:mb-6 md:py-0 md:mx-0">
+      <main className="container mx-auto px-4 md:px-6 py-5 md:py-8 max-w-[1400px]">
+        {/* Location Bar */}
+        <div className="sticky sticky-below-header z-30 -mx-4 px-4 md:px-0 mb-5 bg-[#F4F6FA]/95 backdrop-blur border-b border-gray-200/80 md:static md:border-0 md:bg-transparent md:mx-0">
           <LocationSelector />
         </div>
 
-        {/* Brand Slider Panel */}
-        <div className="mb-8 bg-white border border-gray-200/80 rounded-xl md:rounded-2xl p-4 md:p-6 shadow-sm">
-          <div className="relative">
-            <div className="flex items-center justify-between mb-4 pb-2 border-b border-gray-100">
-              <div className="flex items-center gap-2">
-                <h2 className="text-base md:text-xl text-primary-blue font-display font-extrabold tracking-tight">Top Brands</h2>
-                <span className="hidden sm:inline-block px-2 py-0.5 bg-gray-100 text-gray-500 rounded text-[11px] font-bold">
-                  {brands.length} Total
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  aria-label="Previous"
-                  className="w-7 h-7 md:w-9 md:h-9 flex items-center justify-center border border-gray-200 rounded-lg text-gray-600 bg-white hover:border-primary-blue hover:text-primary-blue active:scale-95 transition-all"
-                  onClick={() => moveBrandSlider(-1)}
-                >
-                  <FaChevronLeft className="text-[10px] md:text-xs" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next"
-                  className="w-7 h-7 md:w-9 md:h-9 flex items-center justify-center border border-gray-200 rounded-lg text-gray-600 bg-white hover:border-primary-blue hover:text-primary-blue active:scale-95 transition-all"
-                  onClick={() => moveBrandSlider(1)}
-                >
-                  <FaChevronRight className="text-[10px] md:text-xs" />
-                </button>
-              </div>
+        {/* Hero header with the brand logo slider */}
+        <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0B1739] via-[#102354] to-[#1E3A8A] text-white p-5 md:p-8 mb-6 shadow-xl">
+          <div className="mb-6">
+            <div className="flex items-center gap-2 mb-2">
+              <span className="px-2.5 py-0.5 rounded-full bg-red-500/20 border border-red-400/30 text-[10px] sm:text-xs font-bold tracking-wider uppercase text-red-300">
+                {selectedStore ? `${selectedStore.brand} at ${selectedStore.city}` : `${vehicleType} Marketplace`}
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] sm:text-xs font-semibold text-blue-100">
+                {sortedVehicles.length} Available
+              </span>
             </div>
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-extrabold tracking-tight">
+              {selectedStore
+                ? `Products at ${selectedStore.area}`
+                : `${getCategoryTitle()} ${budget ? `Under ${budget}` : 'in India'}`}
+            </h1>
+            <p className="text-xs sm:text-sm md:text-base text-blue-100/85 mt-1.5 max-w-2xl">
+              {selectedStore
+                ? `Browse ${sortedVehicles.length} ${getCategoryTitle().toLowerCase()} available at this ${vehicleType === 'Tractor' ? 'dealer' : 'showroom'}.`
+                : `Explore ${sortedVehicles.length} verified ${getCategoryTitle().toLowerCase()} with city-wise pricing, specs, and instant dealer offers.`}
+            </p>
+          </div>
+
+          {/* Previous button | logo slider | Next button (buttons are vertically centered) */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              aria-label="Previous brands"
+              className={brandNavBtn}
+              onClick={() => moveBrandSlider(-1)}
+            >
+              <FaChevronLeft className="text-xs" />
+            </button>
 
             <div
               ref={brandsRef}
-              className="relative overflow-hidden py-1"
+              className="relative min-w-0 flex-1 overflow-hidden py-1"
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
               onTouchStart={handleBrandTouchStart}
@@ -494,10 +561,10 @@ const VehicleList = () => {
             >
               <div
                 data-brand-row
-                className="flex gap-2.5 md:gap-4 transition-transform duration-500 ease-out"
-                style={{ transform: `translateX(-${brandIndex * (brandCardStep || 180)}px)` }}
+                className="flex gap-2.5 md:gap-3.5 transition-transform duration-500 ease-out"
+                style={{ transform: `translateX(-${brandIndex * (brandStep || 150)}px)` }}
               >
-                {brands.map((brandName, idx) => {
+                {brands.map((brandName) => {
                   const isActive = selectedBrand === brandName
                   return (
                     <button
@@ -507,98 +574,109 @@ const VehicleList = () => {
                       onClick={() => {
                         const next = selectedBrand === brandName ? '' : brandName
                         setSelectedBrand(next)
-                        setBrandIndex(idx)
                         const params = new URLSearchParams(window.location.search)
                         if (next) params.set('brand', next)
                         else params.delete('brand')
                         params.set('type', vehicleType)
                         setSearchParams(params, { replace: true })
                       }}
-                      className={`flex-shrink-0 w-[105px] sm:w-40 bg-gray-50/50 rounded-xl md:rounded-2xl p-2.5 md:p-4 text-center border transition-all duration-300 relative ${isActive
-                        ? 'bg-white border-primary-blue shadow-md ring-1 ring-primary-blue/20 scale-[1.02]'
-                        : 'border-gray-200/70 hover:border-gray-300 hover:bg-white hover:shadow-sm'
-                        }`}
+                      className={`flex-shrink-0 w-[104px] sm:w-36 rounded-xl p-2.5 text-center border transition-all duration-200 ${
+                        isActive
+                          ? 'bg-white text-primary-blue border-white shadow-lg'
+                          : 'bg-white/10 text-white border-white/15 hover:bg-white/20'
+                      }`}
                     >
-                      <div className={`w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-white border flex items-center justify-center mx-auto mb-2 p-2 shadow-inner transition-colors duration-300 ${isActive ? 'border-primary-blue/30' : 'border-gray-100'}`}>
-                        <SafeImage
-                          src={`/img/${brandName.toLowerCase().replace(/\s+/g, '')}.avif`}
-                          alt={brandName}
-                          className="h-full w-full object-contain"
-                          fallbackSrc={LOGO_IMAGE_FALLBACK}
-                        />
+                      <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white flex items-center justify-center mx-auto mb-1.5 p-2 shadow-sm overflow-hidden">
+                        <BrandLogo logo={getBrandLogo(vehicleType, brandName)} name={brandName} />
                       </div>
-                      <span className={`block text-[11px] sm:text-xs font-bold truncate tracking-tight transition-colors ${isActive ? 'text-primary-blue' : 'text-gray-700'}`}>
-                        {brandName}
-                      </span>
+                      <span className="block text-[11px] sm:text-xs font-bold truncate">{brandName}</span>
                     </button>
                   )
                 })}
               </div>
             </div>
+
+            <button
+              type="button"
+              aria-label="Next brands"
+              className={brandNavBtn}
+              onClick={() => moveBrandSlider(1)}
+            >
+              <FaChevronRight className="text-xs" />
+            </button>
           </div>
-        </div>
+        </section>
 
         {filteredVehicles.length > cityFilteredVehicles.length && (
-          <p className="text-xs sm:text-sm text-primary-blue-end bg-primary-light border border-primary-blue/15 rounded-xl sm:rounded-2xl px-4 py-3 mb-6">
+          <p className="text-xs sm:text-sm text-primary-blue bg-blue-50 border border-blue-200/80 rounded-xl px-4 py-3 mb-5">
             Some listings are hidden for {cityId} (availability). Change city above to see the full catalogue.
           </p>
         )}
 
         {selectedStore && <StoreDetailHeader store={selectedStore} />}
 
-        {/* Page Title */}
-        <div className="mb-6 md:mb-9">
-          <span className="inline-block text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase text-primary-red mb-1 sm:mb-3">
-            {selectedStore ? `${selectedStore.brand} at ${selectedStore.city}` : `${vehicleType} Marketplace`}
-          </span>
-          <h1 className="text-2xl md:text-5xl font-display font-extrabold text-primary-blue tracking-tight mb-2">
-            {selectedStore
-              ? `Products at ${selectedStore.area}`
-              : `${getCategoryTitle()} ${budget ? `Under ${budget}` : 'in India'}`}
-          </h1>
-          <p className="text-xs md:text-lg text-gray-500 max-w-2xl">
-            {selectedStore
-              ? `Browse ${sortedVehicles.length} ${getCategoryTitle().toLowerCase()} available at this ${vehicleType === 'Tractor' ? 'dealer' : 'showroom'}.`
-              : `Explore ${sortedVehicles.length} ${getCategoryTitle().toLowerCase()} available in India with best prices and offers.`}
-          </p>
-        </div>
-
-        {/* Sort and Filter Panel */}
-        <div className="sticky sticky-below-header z-20 md:static flex justify-between items-center mb-6 bg-white/95 backdrop-blur-md md:backdrop-blur-none px-4 py-3 md:px-5 md:py-4 rounded-xl md:rounded-2xl shadow-sm border border-gray-200/80">
-          <div className="flex items-center gap-3 flex-wrap">
-            <span className="text-xs md:text-base font-bold text-primary-blue">
-              {sortedVehicles.length} {getCategoryTitle()} found
-            </span>
-            <div className="relative">
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-                className="pl-3 pr-8 py-1.5 border border-gray-200 rounded-lg bg-gray-50 text-xs md:text-sm font-semibold text-primary-blue focus:border-primary-blue focus:ring-2 focus:ring-primary-blue/10 focus:outline-none appearance-none hover:border-gray-300 transition-colors"
-              >
-                <option value="popularity">Sort: Popularity</option>
-                <option value="price-low">Price: Low to High</option>
-                <option value="price-high">Price: High to Low</option>
-                <option value="rating">Rating: High to Low</option>
-              </select>
-              <FaChevronDown className="absolute right-2.5 top-1/2 transform -translate-y-1/2 text-gray-400 text-[10px] pointer-events-none" />
-            </div>
-          </div>
-          <button
-            onClick={() => setShowFilters(!showFilters)}
-            className="md:hidden relative flex items-center gap-1.5 px-3 py-2 bg-primary-blue text-white rounded-lg font-semibold text-xs shadow-sm active:scale-95 transition-transform"
-          >
-            <FaFilter className="text-[10px]" />
-            <span>Filters</span>
-            {activeFilterCount > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 w-4 h-4 flex items-center justify-center bg-primary-red text-white text-[9px] font-bold rounded-full">
-                {activeFilterCount}
+        {/* Sort + active filter chips */}
+        <div className="sticky sticky-below-header z-20 md:static bg-white/95 backdrop-blur-md px-4 py-3 md:px-5 md:py-3.5 rounded-2xl shadow-sm border border-gray-200/80 mb-6 space-y-2.5">
+          <div className="flex justify-between items-center gap-3 flex-wrap">
+            <div className="flex items-center gap-3 flex-wrap">
+              <span className="text-xs md:text-sm font-extrabold text-gray-900">
+                {sortedVehicles.length} {getCategoryTitle()} found
               </span>
-            )}
-          </button>
+              <div className="relative">
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value)}
+                  className="pl-3 pr-8 py-1.5 border border-gray-200 rounded-lg bg-gray-50 text-xs md:text-sm font-semibold text-primary-blue focus:border-primary-blue focus:outline-none appearance-none"
+                >
+                  <option value="popularity">Sort: Popularity</option>
+                  <option value="price-low">Price: Low to High</option>
+                  <option value="price-high">Price: High to Low</option>
+                  <option value="rating">Rating: High to Low</option>
+                </select>
+                <FaChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 text-[10px] pointer-events-none" />
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowFilters(!showFilters)}
+              className="md:hidden relative flex items-center gap-1.5 px-3.5 py-2 bg-primary-blue text-white rounded-xl font-bold text-xs shadow-sm"
+            >
+              <FaFilter className="text-[10px]" />
+              <span>Filters</span>
+              {activeFilterCount > 0 && (
+                <span className="w-4 h-4 flex items-center justify-center bg-primary-red text-white text-[9px] font-bold rounded-full">
+                  {activeFilterCount}
+                </span>
+              )}
+            </button>
+          </div>
+
+          {activeChips.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-gray-100">
+              {activeChips.map((chip) => (
+                <button
+                  key={chip.label}
+                  type="button"
+                  onClick={chip.clear}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 text-primary-blue border border-blue-200/70 text-[11px] font-bold hover:bg-blue-100 transition-colors"
+                >
+                  <span>{chip.label}</span>
+                  <FaTimes className="text-[9px]" />
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={clearAllFilters}
+                className="text-[11px] font-bold text-primary-red hover:underline ml-1"
+              >
+                Clear All
+              </button>
+            </div>
+          )}
         </div>
 
-        <div className="flex gap-8 relative items-start">
-          {/* Mobile Filter Overlay Backdrop */}
+        <div className="flex gap-7 relative items-start">
           {showFilters && (
             <div
               className="fixed inset-0 bg-black/50 z-40 md:hidden"
@@ -606,34 +684,37 @@ const VehicleList = () => {
             />
           )}
 
-          {/* Left Sidebar - Filters */}
+          {/* Left Filter Sidebar */}
           <aside
             className={`${showFilters ? 'block fixed left-0 top-0 bottom-0 z-[45]' : 'hidden'} md:block md:sticky md:top-24 w-full max-w-[20rem] sm:w-[22rem] md:w-72 flex-shrink-0 self-start`}
           >
-            <div className="bg-white h-full md:h-auto rounded-none md:rounded-2xl shadow-sm p-5 md:p-6 max-h-screen md:max-h-[calc(100vh-7rem)] overflow-y-auto border border-gray-200/80">
-              <div className="flex justify-between items-center mb-6 pb-4 border-b border-gray-100">
+            <div className="bg-white h-full md:h-auto rounded-none md:rounded-2xl shadow-sm p-5 max-h-screen md:max-h-[calc(100vh-7rem)] overflow-y-auto border border-gray-200/80">
+              {/* Filters title on a dark blue bar */}
+              <div className="flex justify-between items-center mb-5 rounded-xl bg-[#203B5C] px-4 py-3 text-white">
                 <div>
-                  <h3 className="text-lg font-display font-extrabold text-primary-blue">Filters</h3>
+                  <h3 className="text-base font-display font-extrabold text-white">Filters</h3>
                   {activeFilterCount > 0 && (
                     <button
+                      type="button"
                       onClick={clearAllFilters}
-                      className="text-xs font-semibold text-primary-red hover:underline mt-0.5"
+                      className="text-xs font-semibold text-red-300 hover:underline mt-0.5"
                     >
                       Clear {activeFilterCount} applied
-                    </button>   
+                    </button>
                   )}
                 </div>
                 <button
+                  type="button"
                   onClick={() => setShowFilters(false)}
-                  className="md:hidden text-gray-500 w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
+                  className="md:hidden text-white w-8 h-8 flex items-center justify-center rounded-full bg-white/15"
                 >
                   <FaTimes />
                 </button>
               </div>
 
-              {/* Budget Filter */}
-              <div className="mb-6">
-                <h4 className="text-[10px] md:text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">Budget</h4>
+              {/* Budget */}
+              <div className="mb-5">
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-2">Budget</h4>
                 <div className="flex flex-wrap gap-1.5">
                   {budgetOptions.map((option) => (
                     <label key={option} className="cursor-pointer">
@@ -645,10 +726,13 @@ const VehicleList = () => {
                         onChange={(e) => setSelectedBudget(e.target.value)}
                         className="sr-only"
                       />
-                      <span className={`inline-block px-3 py-1.5 rounded-full text-[11px] md:text-xs font-semibold text-center border transition-all duration-200 ${selectedBudget === option
-                        ? 'bg-primary-blue text-white border-primary-blue shadow-sm'
-                        : 'bg-white text-gray-600 border-gray-200 hover:border-primary-blue/40'
-                        }`}>
+                      <span
+                        className={`inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all ${
+                          selectedBudget === option
+                            ? 'bg-primary-blue text-white border-primary-blue'
+                            : 'bg-white text-gray-600 border-blue-200 hover:border-primary-blue/40'
+                        }`}
+                      >
                         {option}
                       </span>
                     </label>
@@ -656,10 +740,10 @@ const VehicleList = () => {
                 </div>
               </div>
 
-              {/* Body Type Filter */}
+              {/* Body Type */}
               {bodyTypes.length > 0 && (
-                <div className="mb-6">
-                  <h4 className="text-[10px] md:text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">Body Type</h4>
+                <div className="mb-5">
+                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-2">Body Type</h4>
                   <div className="grid grid-cols-3 gap-1.5">
                     {bodyTypes.map((type) => (
                       <label key={type} className="cursor-pointer">
@@ -671,10 +755,13 @@ const VehicleList = () => {
                           onChange={(e) => setSelectedBodyType(e.target.value)}
                           className="sr-only"
                         />
-                        <span className={`block w-full px-1 py-1.5 rounded-lg text-[10px] md:text-[11px] font-semibold text-center border transition-all duration-200 ${selectedBodyType === type
-                          ? 'bg-primary-red text-white border-primary-red shadow-sm'
-                          : 'bg-white text-gray-600 border-gray-200 hover:border-primary-blue/40'
-                          }`}>
+                        <span
+                          className={`block w-full px-1 py-1.5 rounded-lg text-[11px] font-semibold text-center border transition-all ${
+                            selectedBodyType === type
+                              ? 'bg-primary-red text-white border-primary-red'
+                              : 'bg-gray-50 text-gray-600 border-gray-200 hover:border-primary-blue/40'
+                          }`}
+                        >
                           {type}
                         </span>
                       </label>
@@ -683,9 +770,9 @@ const VehicleList = () => {
                 </div>
               )}
 
-              {/* Fuel Type Filter */}
-              <div className="mb-6">
-                <h4 className="text-[10px] md:text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">Fuel Type</h4>
+              {/* Fuel Type */}
+              <div className="mb-5">
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-2">Fuel Type</h4>
                 <div className="flex flex-wrap gap-1.5">
                   {fuelTypes.map((type) => (
                     <label key={type} className="cursor-pointer">
@@ -695,10 +782,13 @@ const VehicleList = () => {
                         onChange={(e) => setSelectedFuelType(e.target.checked ? type : '')}
                         className="sr-only"
                       />
-                      <span className={`inline-block px-3 py-1.5 rounded-full text-[11px] md:text-xs font-semibold text-center border transition-all duration-200 ${selectedFuelType === type
-                        ? 'bg-primary-blue text-white border-primary-blue shadow-sm'
-                        : 'bg-white text-gray-600 border-gray-200 hover:border-primary-blue/40'
-                        }`}>
+                      <span
+                        className={`inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all ${
+                          selectedFuelType === type
+                            ? 'bg-primary-blue text-white border-primary-blue'
+                            : 'bg-gray-50 text-gray-600 border-gray-200 hover:border-primary-blue/40'
+                        }`}
+                      >
                         {type}
                       </span>
                     </label>
@@ -706,9 +796,9 @@ const VehicleList = () => {
                 </div>
               </div>
 
-              {/* Transmission Filter */}
-              <div className="mb-6">
-                <h4 className="text-[10px] md:text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">Transmission</h4>
+              {/* Transmission */}
+              <div className="mb-5">
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-2">Transmission</h4>
                 <div className="flex flex-wrap gap-1.5">
                   {transmissions.map((trans) => (
                     <label key={trans} className="cursor-pointer">
@@ -718,10 +808,13 @@ const VehicleList = () => {
                         onChange={(e) => setSelectedTransmission(e.target.checked ? trans : '')}
                         className="sr-only"
                       />
-                      <span className={`inline-block px-3 py-1.5 rounded-full text-[11px] md:text-xs font-semibold text-center border transition-all duration-200 ${selectedTransmission === trans
-                        ? 'bg-primary-blue text-white border-primary-blue shadow-sm'
-                        : 'bg-white text-gray-600 border-gray-200 hover:border-primary-blue/40'
-                        }`}>
+                      <span
+                        className={`inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all ${
+                          selectedTransmission === trans
+                            ? 'bg-primary-blue text-white border-primary-blue'
+                            : 'bg-gray-50 text-gray-600 border-gray-200 hover:border-primary-blue/40'
+                        }`}
+                      >
                         {trans}
                       </span>
                     </label>
@@ -729,27 +822,27 @@ const VehicleList = () => {
                 </div>
               </div>
 
-              {/* Features Filter */}     
-              <div className="mb-6">
-                <h4 className="text-[10px] md:text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">Features</h4>
-                <div className="space-y-1 max-h-40 overflow-y-auto pr-1">
+              {/* Features */}
+              <div className="mb-5">
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-2">Features</h4>
+                <div className="space-y-1 max-h-36 overflow-y-auto pr-1">
                   {features.map((feature) => (
-                    <label key={feature} className="flex items-center gap-2 cursor-pointer py-1 group">
+                    <label key={feature} className="flex items-center gap-2 cursor-pointer py-0.5">
                       <input
                         type="checkbox"
                         checked={selectedFeatures.includes(feature)}
                         onChange={() => toggleFeature(feature)}
                         className="w-3.5 h-3.5 accent-primary-blue rounded"
                       />
-                      <span className="text-xs md:text-sm text-gray-600 group-hover:text-primary-blue transition-colors">{feature}</span>
+                      <span className="text-xs text-gray-600">{feature}</span>
                     </label>
                   ))}
                 </div>
               </div>
 
-              {/* Mileage Filter */}
-              <div className="mb-6">
-                <h4 className="text-[10px] md:text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">Mileage</h4>
+              {/* Mileage */}
+              <div className="mb-5">
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-2">Mileage</h4>
                 <div className="flex flex-wrap gap-1.5">
                   {mileageOptions.map((option) => (
                     <label key={option} className="cursor-pointer">
@@ -761,10 +854,13 @@ const VehicleList = () => {
                         onChange={(e) => setSelectedMileage(e.target.value)}
                         className="sr-only"
                       />
-                      <span className={`inline-block px-3 py-1.5 rounded-full text-[11px] md:text-xs font-semibold text-center border transition-all duration-200 ${selectedMileage === option
-                        ? 'bg-primary-blue text-white border-primary-blue shadow-sm'
-                        : 'bg-white text-gray-600 border-gray-200 hover:border-primary-blue/40'
-                        }`}>
+                      <span
+                        className={`inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all ${
+                          selectedMileage === option
+                            ? 'bg-primary-blue text-white border-primary-blue'
+                            : 'bg-gray-50 text-gray-600 border-gray-200 hover:border-primary-blue/40'
+                        }`}
+                      >
                         {option}
                       </span>
                     </label>
@@ -772,9 +868,9 @@ const VehicleList = () => {
                 </div>
               </div>
 
-              {/* Seating Capacity */}
-              <div className="mb-6">
-                <h4 className="text-[10px] md:text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">Seating Capacity</h4>
+              {/* Seating */}
+              <div className="mb-5">
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-2">Seating</h4>
                 <div className="grid grid-cols-3 gap-1.5">
                   {seatingOptions.map((seating) => (
                     <label key={seating} className="cursor-pointer">
@@ -786,10 +882,13 @@ const VehicleList = () => {
                         onChange={(e) => setSelectedSeating(e.target.value)}
                         className="sr-only"
                       />
-                      <span className={`block w-full px-1 py-1.5 rounded-lg text-[10px] md:text-[11px] font-semibold text-center border transition-all duration-200 ${selectedSeating === seating
-                        ? 'bg-primary-blue text-white border-primary-blue shadow-sm'
-                        : 'bg-white text-gray-600 border-gray-200 hover:border-primary-blue/40'
-                        }`}>
+                      <span
+                        className={`block w-full px-1 py-1.5 rounded-lg text-[11px] font-semibold text-center border transition-all ${
+                          selectedSeating === seating
+                            ? 'bg-primary-blue text-white border-primary-blue'
+                            : 'bg-gray-50 text-gray-600 border-gray-200 hover:border-primary-blue/40'
+                        }`}
+                      >
                         {seating}
                       </span>
                     </label>
@@ -797,43 +896,48 @@ const VehicleList = () => {
                 </div>
               </div>
 
-              {/* Brand Filter */}
-              <div className="mb-6">
-                <h4 className="text-[10px] md:text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">Brand</h4>
-                <div className="space-y-1 max-h-40 overflow-y-auto pr-1">
+              {/* Brand (with logos) */}
+              <div className="mb-5">
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-2">Brand</h4>
+                <div className="space-y-1 max-h-44 overflow-y-auto pr-1">
                   {brands.map((brandName) => (
-                    <label key={brandName} className="flex items-center gap-2 cursor-pointer py-1 group">
+                    <label key={brandName} className="flex items-center gap-2 cursor-pointer py-0.5">
                       <input
                         type="checkbox"
                         checked={selectedBrand === brandName}
                         onChange={(e) => setSelectedBrand(e.target.checked ? brandName : '')}
                         className="w-3.5 h-3.5 accent-primary-blue rounded"
                       />
-                      <span className="text-xs md:text-sm text-gray-600 group-hover:text-primary-blue transition-colors">{brandName}</span>
+                      <span className="w-6 h-6 rounded-full bg-white border border-gray-200 flex items-center justify-center p-0.5 overflow-hidden shrink-0">
+                        <BrandLogo logo={getBrandLogo(vehicleType, brandName)} name={brandName} />
+                      </span>
+                      <span className="text-xs text-gray-600">{brandName}</span>
                     </label>
                   ))}
                 </div>
               </div>
 
               <button
+                type="button"
                 onClick={clearAllFilters}
-                className="w-full bg-gray-50 text-primary-blue py-2.5 px-4 rounded-xl font-bold text-xs md:text-sm border border-gray-200 hover:bg-primary-blue hover:text-white hover:border-primary-blue transition-all duration-200"
+                className="w-full bg-gray-100 text-primary-blue py-2.5 px-4 rounded-xl font-bold text-xs border border-gray-200 hover:bg-primary-blue hover:text-white transition-all"
               >
                 Reset Filters
               </button>
             </div>
           </aside>
 
-          {/* Main Content - Vehicle Listings (2 Cards per row on mobile) */}
+          {/* Vehicle Grid */}
           <div className="flex-1 min-w-0">
-            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5">
               {sortedVehicles.length === 0 ? (
-                <div className="col-span-full bg-white rounded-2xl shadow-sm p-8 md:p-16 text-center border border-gray-200/80">
-                  <p className="text-lg md:text-xl font-bold text-primary-blue mb-1">No vehicles match your filters</p>
-                  <p className="text-xs md:text-sm text-gray-500 mb-4 md:mb-6">Try widening your budget or clearing a few filters.</p>
+                <div className="col-span-full bg-white rounded-2xl shadow-sm p-8 md:p-14 text-center border border-gray-200/80">
+                  <p className="text-lg font-bold text-gray-900 mb-1">No vehicles match your filters</p>
+                  <p className="text-xs md:text-sm text-gray-500 mb-5">Try widening your budget or clearing a few filters.</p>
                   <button
+                    type="button"
                     onClick={clearAllFilters}
-                    className="px-6 py-2.5 md:px-8 md:py-3 bg-primary-blue text-white rounded-xl font-bold text-xs md:text-sm hover:bg-primary-blue-end transition-colors"
+                    className="px-6 py-2.5 bg-primary-blue text-white rounded-xl font-bold text-xs md:text-sm"
                   >
                     Reset Filters
                   </button>
@@ -845,98 +949,36 @@ const VehicleList = () => {
                   const displayPrice = adjustPriceDisplayForCity(vehicle.price, priceMultiplier)
                   const catalogKey = vehicleType === 'Car' ? resolveKeyByName(vehicle.name) : null
                   const inList = Boolean(catalogKey && isInCompare(catalogKey))
+                  const wishlisted = isInWishlist(vehicle.id)
+
                   return (
                     <article
                       key={vehicle.id}
-                      className="bg-white rounded-xl md:rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden group border border-gray-200/80 hover:border-primary-blue/25 flex flex-col h-full"
+                      className="bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden group border border-gray-200/80 hover:border-primary-blue/30 flex flex-col h-full"
                     >
-                      {/* Image */}
-                      <Link
-                        to={detailTo}
-                        className="relative block overflow-hidden bg-gray-100 aspect-[16/10]"
-                      >
-                        <SafeImage
-                          src={vehicle.image}
-                          alt={vehicle.name}
-                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        />
-                        <div className="absolute top-1.5 left-1.5 md:top-2.5 md:left-2.5 flex items-center gap-0.5 bg-white/95 backdrop-blur-sm rounded-full px-1.5 py-0.5 shadow-sm">
-                          <FaStar className="text-yellow-400 text-[8px] md:text-[10px]" />
-                          <span className="text-[9px] md:text-[11px] font-bold text-primary-blue">{vehicle.rating}</span>
-                        </div>
-                        <div className="absolute top-1.5 right-1.5 md:top-2.5 md:right-2.5 bg-primary-blue/90 backdrop-blur-sm rounded-full px-1.5 py-0.5">
-                          <span className="text-[8px] md:text-[9px] font-bold text-white uppercase tracking-wide">{vehicle.fuelType}</span>
-                        </div>
-                      </Link>
-
-                      {/* Details */}
-                      <div className="flex flex-col flex-1 p-2.5 md:p-4">
-                        <Link to={detailTo}>
-                          <h3 className="text-xs md:text-base font-display font-extrabold text-primary-blue group-hover:text-primary-red transition-colors truncate leading-tight">
-                            {vehicle.name}
-                          </h3>
+                      {/* Picture with rating, fuel type and wishlist */}
+                      <div className="relative bg-gray-100 aspect-[16/10] overflow-hidden">
+                        <Link to={detailTo} className="block h-full w-full">
+                          <SafeImage
+                            src={vehicle.image}
+                            alt={vehicle.name}
+                            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                          />
                         </Link>
-                        <p className="text-[9px] md:text-[11px] text-gray-400 font-medium mb-1 md:mb-2">{vehicle.brand}</p>
 
-                        <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 mb-2 md:mb-3">
-                          <p className="text-sm md:text-lg text-primary-red font-extrabold leading-none">
-                            {displayPrice}
-                          </p>
-                          <div className="hidden sm:flex items-center gap-0.5">
-                            {[...Array(5)].map((_, i) => (
-                              <FaStar
-                                key={i}
-                                className={`text-[10px] ${i < Math.round(vehicle.rating) ? 'text-yellow-400' : 'text-gray-200'}`}
-                              />
-                            ))}
-                            <span className="text-[10px] font-bold text-gray-500 ml-0.5">{vehicle.rating}/5</span>
-                          </div>
+                        <div className="absolute top-2 left-2 flex items-center gap-1 bg-white/95 backdrop-blur-sm rounded-full px-2 py-0.5 shadow-sm">
+                          <FaStar className="text-yellow-400 text-[9px]" />
+                          <span className="text-[10px] font-bold text-gray-900">{vehicle.rating}</span>
                         </div>
 
-                        {/* Specs Grid */}
-                        <div className="grid grid-cols-2 gap-1 md:gap-1.5 mb-3">
-                          <div className="flex items-center gap-1 bg-gray-50 rounded-md md:rounded-lg px-1.5 py-1 md:px-2 md:py-1.5 min-w-0">
-                            <FaTachometerAlt className="text-primary-blue text-[8px] md:text-[10px] flex-shrink-0" />
-                            <div className="min-w-0">
-                              <p className="hidden md:block text-[8px] text-gray-400 leading-none mb-0.5">Mileage</p>
-                              <p className="text-[9px] md:text-[10px] font-bold text-primary-blue truncate leading-none">{vehicle.mileage}</p>
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-1 bg-gray-50 rounded-md md:rounded-lg px-1.5 py-1 md:px-2 md:py-1.5 min-w-0">
-                            <FaGasPump className="text-primary-blue text-[8px] md:text-[10px] flex-shrink-0" />
-                            <div className="min-w-0">
-                              <p className="hidden md:block text-[8px] text-gray-400 leading-none mb-0.5">Engine</p>
-                              <p className="text-[9px] md:text-[10px] font-bold text-primary-blue truncate leading-none">{vehicle.engine}</p>
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-1 bg-gray-50 rounded-md md:rounded-lg px-1.5 py-1 md:px-2 md:py-1.5 min-w-0">
-                            <FaCogs className="text-primary-blue text-[8px] md:text-[10px] flex-shrink-0" />
-                            <div className="min-w-0">
-                              <p className="hidden md:block text-[8px] text-gray-400 leading-none mb-0.5">Transmission</p>
-                              <p className="text-[9px] md:text-[10px] font-bold text-primary-blue truncate leading-none">{vehicle.transmission}</p>
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-1 bg-gray-50 rounded-md md:rounded-lg px-1.5 py-1 md:px-2 md:py-1.5 min-w-0">
-                            <FaUserFriends className="text-primary-blue text-[8px] md:text-[10px] flex-shrink-0" />
-                            <div className="min-w-0">
-                              <p className="hidden md:block text-[8px] text-gray-400 leading-none mb-0.5">Seating</p>
-                              <p className="text-[9px] md:text-[10px] font-bold text-primary-blue truncate leading-none">{vehicle.seating}</p>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Actions Stack */}
-                        <div className="mt-auto flex flex-col sm:flex-row gap-1 md:gap-2 pt-2 md:pt-3 border-t border-gray-100">
-                          <Link
-                            to={detailTo}
-                            className="w-full sm:flex-1 inline-flex justify-center items-center bg-gradient-to-r from-primary-red to-primary-red-end text-white py-1.5 md:px-4 md:py-2 rounded-md md:rounded-lg font-bold text-[10px] md:text-xs hover:shadow-lg transition-all"
-                          >
-                            Offers
-                          </Link>
+                        <div className="absolute top-2 right-2 flex items-center gap-1.5">
+                          <span className="bg-[#0B1739]/85 backdrop-blur-sm rounded-full px-2 py-0.5 text-[9px] font-bold text-white uppercase tracking-wide">
+                            {vehicle.fuelType}
+                          </span>
                           <button
                             type="button"
-                            onClick={() => {
-                              const productToSave = {
+                            onClick={() =>
+                              toggleWishlist({
                                 id: vehicle.id,
                                 category: vehicleType.toLowerCase(),
                                 slug: vehicleSlug,
@@ -946,18 +988,59 @@ const VehicleList = () => {
                                 image: vehicle.image,
                                 mileage: vehicle.mileage,
                                 fuelType: vehicle.fuelType,
-                              }
-                              toggleWishlist(productToSave)
-                            }}
-                            title={isInWishlist(vehicle.id) ? 'Remove from wishlist' : 'Add to wishlist'}
-                            className={`w-full sm:w-auto inline-flex justify-center items-center gap-1 py-1.5 px-2 md:px-3 md:py-2 rounded-md md:rounded-lg font-bold text-[10px] md:text-xs transition-colors flex-shrink-0 ${isInWishlist(vehicle.id)
-                              ? 'bg-red-100 text-red-600 border border-red-200 hover:bg-red-200'
-                              : 'border border-gray-200 text-gray-600 hover:border-red-300 hover:text-red-600'
-                              }`}
+                              })
+                            }
+                            aria-label="Wishlist"
+                            className={`w-7 h-7 rounded-full flex items-center justify-center shadow-sm transition-colors ${
+                              wishlisted ? 'bg-red-100 text-red-600' : 'bg-white/95 text-gray-600 hover:text-red-600'
+                            }`}
                           >
-                            <FaHeart className={`text-[9px] md:text-xs ${isInWishlist(vehicle.id) ? 'fill-current' : ''}`} />
-                            <span className="sm:inline">Wishlist</span>
+                            <FaHeart className="text-[11px]" />
                           </button>
+                        </div>
+                      </div>
+
+                      {/* Card Body */}
+                      <div className="flex flex-col flex-1 p-3 md:p-4">
+                        <Link to={detailTo}>
+                          <h3 className="text-xs sm:text-sm md:text-base font-display font-extrabold text-gray-900 group-hover:text-primary-blue transition-colors truncate">
+                            {vehicle.name}
+                          </h3>
+                        </Link>
+                        <p className="text-[10px] md:text-xs text-gray-400 font-medium mb-1">{vehicle.brand}</p>
+
+                        <p className="text-sm md:text-lg text-primary-red font-extrabold mb-3">
+                          {displayPrice}
+                        </p>
+
+                        {/* 2x2 key specs */}
+                        <div className="grid grid-cols-2 gap-1.5 mb-3.5">
+                          <div className="flex items-center gap-1.5 bg-gray-50 rounded-lg px-2 py-1.5 min-w-0">
+                            <FaTachometerAlt className="text-primary-blue text-[10px] flex-shrink-0" />
+                            <span className="text-[10px] md:text-[11px] font-bold text-gray-700 truncate">{vehicle.mileage}</span>
+                          </div>
+                          <div className="flex items-center gap-1.5 bg-gray-50 rounded-lg px-2 py-1.5 min-w-0">
+                            <FaGasPump className="text-primary-blue text-[10px] flex-shrink-0" />
+                            <span className="text-[10px] md:text-[11px] font-bold text-gray-700 truncate">{vehicle.engine}</span>
+                          </div>
+                          <div className="flex items-center gap-1.5 bg-gray-50 rounded-lg px-2 py-1.5 min-w-0">
+                            <FaCogs className="text-primary-blue text-[10px] flex-shrink-0" />
+                            <span className="text-[10px] md:text-[11px] font-bold text-gray-700 truncate">{vehicle.transmission}</span>
+                          </div>
+                          <div className="flex items-center gap-1.5 bg-gray-50 rounded-lg px-2 py-1.5 min-w-0">
+                            <FaUserFriends className="text-primary-blue text-[10px] flex-shrink-0" />
+                            <span className="text-[10px] md:text-[11px] font-bold text-gray-700 truncate">{vehicle.seating}</span>
+                          </div>
+                        </div>
+
+                        {/* Actions */}
+                        <div className="mt-auto flex flex-col sm:flex-row gap-1.5 pt-2.5 border-t border-gray-100">
+                          <Link
+                            to={detailTo}
+                            className="flex-1 inline-flex justify-center items-center bg-primary-red text-white py-2 px-3 rounded-xl font-bold text-[11px] md:text-xs hover:bg-primary-red-end transition-colors"
+                          >
+                            View Offers
+                          </Link>
                           {catalogKey && (
                             <button
                               type="button"
@@ -965,11 +1048,10 @@ const VehicleList = () => {
                                 if (!inList && canAdd) add(catalogKey)
                                 window.location.href = '/compare'
                               }}
-                              title={inList ? 'In compare' : 'Add to compare'}
-                              className="w-full sm:w-auto inline-flex justify-center items-center gap-1 border border-gray-200 text-primary-blue py-1.5 px-2 md:px-3 md:py-2 rounded-md md:rounded-lg font-bold text-[10px] md:text-xs hover:border-primary-blue hover:bg-primary-light transition-colors flex-shrink-0"
+                              className="inline-flex justify-center items-center gap-1 border border-gray-200 text-primary-blue py-2 px-3 rounded-xl font-bold text-[11px] md:text-xs hover:border-primary-blue hover:bg-blue-50 transition-colors"
                             >
-                              <FaBalanceScale className="text-[9px] md:text-xs" />
-                              <span className="sm:inline">{inList ? 'Added' : 'Compare'}</span>
+                              <FaBalanceScale className="text-[10px]" />
+                              <span>{inList ? 'Added' : 'Compare'}</span>
                             </button>
                           )}
                         </div>
@@ -982,39 +1064,39 @@ const VehicleList = () => {
 
             {/* Pagination */}
             {sortedVehicles.length > 0 && (
-              <div className="flex justify-center items-center gap-1.5 md:gap-2 mt-8 md:mt-12">
+              <div className="flex justify-center items-center gap-2 mt-8 md:mt-10">
                 <button
-                  onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
+                  type="button"
+                  onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
                   disabled={currentPage === 1}
-                  className="px-3 py-2 md:px-5 md:py-2.5 border border-gray-200 rounded-lg md:rounded-xl disabled:opacity-40 disabled:cursor-not-allowed hover:border-primary-blue hover:bg-primary-blue hover:text-white transition-all duration-200 font-bold text-xs md:text-sm text-primary-blue"
+                  className="px-4 py-2 border border-gray-200 bg-white rounded-xl disabled:opacity-40 hover:border-primary-blue hover:bg-primary-blue hover:text-white transition-all font-bold text-xs md:text-sm text-primary-blue"
                 >
                   Prev
                 </button>
-
-                {[1, 2, 3].map(page => (
+                {[1, 2, 3].map((page) => (
                   <button
                     key={page}
+                    type="button"
                     onClick={() => setCurrentPage(page)}
-                    className={`w-9 h-9 md:w-11 md:h-11 rounded-lg md:rounded-xl transition-all duration-200 font-bold text-xs md:text-sm ${currentPage === page
-                      ? 'bg-primary-blue text-white shadow-sm'
-                      : 'border border-gray-200 text-primary-blue hover:border-primary-blue'
-                      }`}
+                    className={`w-10 h-10 rounded-xl transition-all font-bold text-xs md:text-sm ${
+                      currentPage === page
+                        ? 'bg-[#002147] text-white shadow-sm'
+                        : 'border border-gray-200 bg-white text-primary-blue hover:border-primary-blue'
+                    }`}
                   >
                     {page}
                   </button>
                 ))}
-
                 <button
-                  onClick={() => setCurrentPage(prev => prev + 1)}
+                  type="button"
+                  onClick={() => setCurrentPage((prev) => prev + 1)}
                   disabled={currentPage === 3}
-                  className="px-3 py-2 md:px-5 md:py-2.5 border border-gray-200 rounded-lg md:rounded-xl disabled:opacity-40 disabled:cursor-not-allowed hover:border-primary-blue hover:bg-primary-blue hover:text-white transition-all duration-200 font-bold text-xs md:text-sm text-primary-blue"
+                  className="px-4 py-2 border border-gray-200 bg-white rounded-xl disabled:opacity-40 hover:border-primary-blue hover:bg-primary-blue hover:text-white transition-all font-bold text-xs md:text-sm text-primary-blue"
                 >
                   Next
                 </button>
               </div>
-            )}
-
-
+            )}4
           </div>
         </div>
       </main>
