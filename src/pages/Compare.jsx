@@ -17,7 +17,7 @@ export default function Compare() {
   const categories = ['Bike', 'Car', 'Tractor', 'EV']
 
   return (
-    <div className="min-h-screen bg-[#F4F7FB] pb-24 lg:pb-10">
+    <div className="min-h-screen bg-white pb-24 lg:pb-10">
       <Header />
       <main className="container mx-auto px-4 py-6 md:py-10 max-w-6xl">
 

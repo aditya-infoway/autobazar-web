@@ -23,13 +23,15 @@ function SectionImage() {
   if (index >= SECTION_IMAGES.length) return null
 
   return (
-    <img
-      src={SECTION_IMAGES[index]}
-      alt="Cars, bikes, EVs and tractors on Auto Bazar"
-      loading="lazy"
-      className="h-full w-full object-contain object-center"
-      onError={() => setIndex((i) => i + 1)}
-    />
+    <div className="h-56 sm:h-72 lg:h-[30rem]">
+      <img
+        src={SECTION_IMAGES[index]}
+        alt="Cars, bikes, EVs and tractors on Auto Bazar"
+        loading="lazy"
+        className="h-full w-full object-contain object-center"
+        onError={() => setIndex((i) => i + 1)}
+      />
+    </div>
   )
 }
 
@@ -39,7 +41,7 @@ const Footer = () => {
   return (
     <>
       {/* Find Your Perfect Vehicle Section */}
-      <section className="bg-[#EFF6FF] py-16 md:py-14">
+      <section className="bg-[#EFF6FF] py-12 md:py-14">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
             <div>
@@ -69,26 +71,27 @@ const Footer = () => {
                 dealers—all in one place.
               </p>
 
-              <button className="mt-10 bg-primary-red flex gap-2 items-center hover:bg-red-700 text-white px-8 py-4 rounded-xl font-semibold transition">
+              <button
+                type="button"
+                className="mt-10 bg-primary-red flex gap-2 items-center hover:bg-red-700 text-white px-8 py-4 rounded-xl font-semibold transition"
+              >
                 Explore Vehicles <FaChevronRight size={14} />
               </button>
             </div>
 
-            {/* Picture in the empty space on the right (below the text on phones and tablets) */}
-            <div className="h-64 sm:h-80 lg:h-[30rem]">
-              <SectionImage />
-            </div>
+            {/* Picture on the right (below the text on phones and tablets; collapses cleanly if missing) */}
+            <SectionImage />
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-gray-300">
+      <footer className="bg-gray-900 text-gray-300 pb-20 lg:pb-0">
         <div className="container mx-auto px-6 py-8 md:py-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-6 md:mb-8">
 
             {/* Company Info */}
-            <div className="col-span-2 lg:col-span-1">
+            <div className="md:col-span-2 lg:col-span-1">
               <Link to="/" className="flex items-center space-x-2 mb-4">
                 <SafeImage
                   src="/logo.png"

@@ -8,14 +8,14 @@ export default {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#1D4ED8',
-          muted: '#3B82F6',
+          DEFAULT: '#0B3D91', // main blue (same blue as the AutoBid site)
+          muted: '#2F5FB3',
           light: '#EFF6FF',
         },
         ink: '#111827',
         'primary-blue': {
-          DEFAULT: '#1D4ED8',
-          end: '#1E3A8A',
+          DEFAULT: '#0B3D91', // every bg-primary-blue / text-primary-blue / border-primary-blue uses this
+          end: '#082C6C',
         },
         'primary-red': {
           DEFAULT: '#E20A17',
@@ -23,7 +23,7 @@ export default {
         },
         'bg-yellow': '#FBF8DD',
         // Page backgrounds: change these two values to re-color the whole site
-        'surface-dark': '#DCE3EA', // dark blue band
+        'surface-dark': '#203B5C', // dark blue band
         'surface-card': '#FFFFFF', // white band
       },
       fontFamily: {

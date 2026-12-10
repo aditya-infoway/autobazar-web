@@ -1,11 +1,12 @@
-
 import { useState, useRef } from 'react'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { postLead } from '../utils/api'
 
-// Light navy blue used on this page (change this one value to re-color the page)
-const NAVY = '#2a4d7a'
+// Sea blue used on this page (change this one value to re-color the page)
+const SEA = '#1E7FB0'
+const SEA_LIGHT = '#38A3D1'
+const SEA_TINT = '#E6F3FA'
 
 const STORAGE_USER = 'autobazar_user'
 const DEMO_OTP = '123456'
@@ -22,7 +23,7 @@ const BRANDS_BY_SEGMENT = {
 
 // Shared look of the form fields
 const inputCls =
-  'w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 placeholder:text-slate-400 transition focus:border-[#2A4D7A] focus:outline-none focus:ring-4 focus:ring-[#2A4D7A]/10 disabled:bg-slate-50 disabled:opacity-60'
+  'w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 placeholder:text-slate-400 transition focus:border-[#1E7FB0] focus:outline-none focus:ring-4 focus:ring-[#1E7FB0]/10 disabled:bg-slate-50 disabled:opacity-60'
 const labelCls = 'mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500'
 
 function readUser() {
@@ -80,7 +81,7 @@ function OtpBoxes({ value, onChange, length = 6 }) {
           onChange={(e) => handleChange(i, e.target.value)}
           onKeyDown={(e) => handleKeyDown(i, e)}
           onPaste={handlePaste}
-          className="h-12 w-12 flex-1 rounded-xl border border-slate-200 bg-white text-center font-mono text-lg font-bold text-slate-800 transition focus:border-[#2A4D7A] focus:outline-none focus:ring-4 focus:ring-[#2A4D7A]/10"
+          className="h-12 w-12 flex-1 rounded-xl border border-slate-200 bg-white text-center font-mono text-lg font-bold text-slate-800 transition focus:border-[#1E7FB0] focus:outline-none focus:ring-4 focus:ring-[#1E7FB0]/10"
         />
       ))}
     </div>
@@ -144,6 +145,34 @@ export default function Sell() {
     setShowVendor(true)
   }
 
+  // Empty every field of the vendor form
+  const resetVendorForm = () => {
+    setVehicleType('New')
+    setVehicleSegment('')
+    setName('')
+    setPinCode('')
+    setVState('')
+    setBrand('')
+    setEmail('')
+    setCountry('India')
+    setDistrict('')
+    setAddress('')
+    setVError('')
+  }
+
+  // Go back to step 1 (signs the user out of this browser)
+  const signOut = () => {
+    localStorage.removeItem(STORAGE_USER)
+    window.dispatchEvent(new Event('autobazar:auth-changed'))
+    resetVendorForm()
+    setVDone(false)
+    setShowVendor(false)
+    setAuthStep('phone')
+    setPhone('')
+    setOtp('')
+    setAuthErr('')
+  }
+
   const submitVendor = async (e) => {
     e.preventDefault()
     setVError('')
@@ -185,28 +214,29 @@ export default function Sell() {
 
   const brandOptions = vehicleSegment ? BRANDS_BY_SEGMENT[vehicleSegment] || [] : []
 
-  // Progress steps: 1 = sign in, 2 = vendor details, 3 = done
+  // Progress steps: 1 = sign in, 2 = vendor details, 3 = submitted
+  // Not signed in -> step 1. Signed in -> step 2. After pressing Submit Registration -> step 3.
   const currentStep = vDone ? 3 : showVendor ? 2 : 1
   const steps = ['Sign in', 'Vendor details', 'Submitted']
 
   return (
-    <div className="min-h-screen bg-[#F4F7FB]">
+    <div className="min-h-screen bg-white">
       <Header />
 
       <main className="container mx-auto max-w-6xl px-4 py-6 md:py-10">
-        {/* Two-column layout: Hero on left, form on right */}
+        {/* Two columns: banner on the left, form on the right */}
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
 
-          {/* Hero banner - Left column */}
+          {/* Banner (left) */}
           <section
             className="relative h-full min-h-[420px] overflow-hidden rounded-3xl px-6 py-10 text-center shadow-md sm:px-10 sm:py-14"
-            style={{ background: `linear-gradient(135deg, ${NAVY} 0%, #3B6397 100%)` }}
+            style={{ background: `linear-gradient(135deg, ${SEA} 0%, ${SEA_LIGHT} 100%)` }}
           >
-            <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-white/10" />
-            <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 right-10 h-48 w-48 rounded-full bg-white/10" />
+            <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-white/15" />
+            <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 right-10 h-48 w-48 rounded-full bg-white/15" />
 
             <div className="relative flex h-full flex-col justify-center">
-              <span className="inline-flex items-center self-center rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold tracking-[0.15em] text-white ring-1 ring-white/30 sm:text-xs">
+              <span className="inline-flex items-center self-center rounded-full bg-white/20 px-3 py-1 text-[10px] font-bold tracking-[0.15em] text-white ring-1 ring-white/40 sm:text-xs">
                 SELL ON AUTOBAZAR
               </span>
 
@@ -214,11 +244,11 @@ export default function Sell() {
                 Sell your vehicle
               </h1>
 
-              <p className="mx-auto mt-3 max-w-xl text-sm text-white/85 md:text-base">
+              <p className="mx-auto mt-3 max-w-xl text-sm text-white/90 md:text-base">
                 List with AutoBazar — inspection-backed quotes and serious buyers.
               </p>
 
-              {/* Progress steps */}
+              {/* Progress steps: tick = finished, big white circle = you are here, faded = coming next */}
               <ol className="mx-auto mt-8 flex w-full max-w-md items-center justify-between">
                 {steps.map((label, i) => {
                   const number = i + 1
@@ -228,10 +258,15 @@ export default function Sell() {
                     <li key={label} className="flex flex-1 items-center last:flex-none">
                       <div className="flex flex-col items-center gap-1.5">
                         <span
-                          className={`grid h-9 w-9 place-items-center rounded-full text-sm font-extrabold transition ${
-                            done || active ? 'bg-white' : 'bg-white/20 text-white'
+                          aria-current={active ? 'step' : undefined}
+                          className={`grid place-items-center rounded-full text-sm font-extrabold transition-all ${
+                            active
+                              ? 'h-11 w-11 bg-white ring-4 ring-white/40'
+                              : done
+                                ? 'h-9 w-9 bg-white'
+                                : 'h-9 w-9 border-2 border-white/50 text-white'
                           }`}
-                          style={done || active ? { color: NAVY } : undefined}
+                          style={active || done ? { color: SEA } : undefined}
                         >
                           {done ? (
                             <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
@@ -241,28 +276,32 @@ export default function Sell() {
                             number
                           )}
                         </span>
-                        <span className={`text-[11px] font-semibold ${active || done ? 'text-white' : 'text-white/60'}`}>
+                        <span className={`text-[11px] font-semibold ${active ? 'text-white' : done ? 'text-white/90' : 'text-white/60'}`}>
                           {label}
                         </span>
                       </div>
                       {i < steps.length - 1 && (
-                        <span className={`mx-2 mb-5 h-0.5 flex-1 rounded ${done ? 'bg-white' : 'bg-white/25'}`} />
+                        <span className={`mx-2 mb-5 h-0.5 flex-1 rounded ${done ? 'bg-white' : 'bg-white/30'}`} />
                       )}
                     </li>
                   )
                 })}
               </ol>
+
+              <p className="mt-6 text-xs font-semibold text-white/85">
+                Step {currentStep} of {steps.length}: {steps[currentStep - 1]}
+              </p>
             </div>
           </section>
 
-          {/* Form card - Right column */}
+          {/* Form (right) */}
           <div className="w-full space-y-6 pb-10">
             {/* Step 1: sign in */}
             {!showVendor && (
               <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-                <div className="px-6 py-4 text-white" style={{ backgroundColor: NAVY }}>
+                <div className="px-6 py-4 text-white" style={{ backgroundColor: SEA }}>
                   <h2 className="font-heading text-lg font-bold">Sign in</h2>
-                  <p className="mt-0.5 text-sm text-white/80">Sign in with your mobile number to save progress.</p>
+                  <p className="mt-0.5 text-sm text-white/90">Sign in with your mobile number to save progress.</p>
                 </div>
 
                 <div className="p-6">
@@ -284,7 +323,7 @@ export default function Sell() {
                       <button
                         type="submit"
                         className="w-full rounded-xl py-3.5 font-bold text-white shadow-md transition hover:brightness-95"
-                        style={{ backgroundColor: NAVY }}
+                        style={{ backgroundColor: SEA }}
                       >
                         Send OTP
                       </button>
@@ -316,7 +355,7 @@ export default function Sell() {
                         <button
                           type="submit"
                           className="flex-1 rounded-xl py-3.5 font-bold text-white shadow-md transition hover:brightness-95"
-                          style={{ backgroundColor: NAVY }}
+                          style={{ backgroundColor: SEA }}
                         >
                           Verify
                         </button>
@@ -327,12 +366,21 @@ export default function Sell() {
               </div>
             )}
 
-            {/* Step 2: vendor registration */}
+            {/* Step 2 and 3: vendor registration */}
             {showVendor ? (
               <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-                <div className="px-6 py-4 text-white" style={{ backgroundColor: NAVY }}>
-                  <h2 className="font-heading text-lg font-bold">Vendor Registration</h2>
-                  <p className="mt-0.5 text-sm text-white/80">Complete vendor details below.</p>
+                <div className="flex items-start justify-between gap-3 px-6 py-4 text-white" style={{ backgroundColor: SEA }}>
+                  <div>
+                    <h2 className="font-heading text-lg font-bold">Vendor Registration</h2>
+                    <p className="mt-0.5 text-sm text-white/90">Complete vendor details below.</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={signOut}
+                    className="shrink-0 rounded-lg bg-white/20 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/30"
+                  >
+                    Sign out
+                  </button>
                 </div>
 
                 <div className="p-6">
@@ -345,6 +393,17 @@ export default function Sell() {
                       </span>
                       <p className="text-lg font-extrabold text-slate-900">Registration submitted!</p>
                       <p className="mt-1 text-sm text-slate-600">We'll review and reach out soon.</p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          resetVendorForm()
+                          setVDone(false)
+                        }}
+                        className="mt-5 rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-bold transition hover:bg-[#E6F3FA]"
+                        style={{ color: SEA }}
+                      >
+                        Register another vehicle
+                      </button>
                     </div>
                   ) : (
                     <form onSubmit={submitVendor} className="space-y-5">
@@ -358,9 +417,9 @@ export default function Sell() {
                                 className={`flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-bold transition ${
                                   vehicleType === t
                                     ? 'text-white border-transparent shadow'
-                                    : 'border-slate-200 bg-white text-slate-700 hover:bg-[#EAF0F8]'
+                                    : 'border-slate-200 bg-white text-slate-700 hover:bg-[#E6F3FA]'
                                 }`}
-                                style={vehicleType === t ? { backgroundColor: NAVY } : undefined}
+                                style={vehicleType === t ? { backgroundColor: SEA } : undefined}
                               >
                                 <input
                                   type="radio"
@@ -445,18 +504,7 @@ export default function Sell() {
                       <div className="flex gap-3">
                         <button
                           type="button"
-                          onClick={() => {
-                            setVehicleType('New')
-                            setVehicleSegment('')
-                            setName('')
-                            setPinCode('')
-                            setVState('')
-                            setBrand('')
-                            setEmail('')
-                            setCountry('India')
-                            setDistrict('')
-                            setAddress('')
-                          }}
+                          onClick={resetVendorForm}
                           className="flex-1 rounded-xl border border-slate-200 py-3.5 font-bold text-slate-700 transition hover:bg-slate-50"
                         >
                           Clear
@@ -465,7 +513,7 @@ export default function Sell() {
                           type="submit"
                           disabled={vSubmitting}
                           className="flex-1 rounded-xl py-3.5 font-bold text-white shadow-md transition hover:brightness-95 disabled:opacity-70"
-                          style={{ backgroundColor: NAVY }}
+                          style={{ backgroundColor: SEA }}
                         >
                           {vSubmitting ? 'Submitting…' : 'Submit Registration'}
                         </button>
