@@ -25,7 +25,7 @@ const COLOR_HEX = {
   White: "#f8fafc",
   Blue: "#1e3a8a",
   Grey: "#64748b",
-  Black: "#0f172a",
+  Black: "#23396b",
   Silver: "#cbd5e1",
   "Prussian Blue": "#172554",
   "Empowered Oxide": "#7c2d12",
@@ -2121,10 +2121,17 @@ export default function PopularVehicles() {
   );
 
   return (
-    <div className="bg-gradient-to-b from-slate-100 via-[#f8fafc] to-slate-100 min-h-screen text-[#0f172a]">
+    <div className="bg-white min-h-screen text-[#0f172a]">
       <Header />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+        {/* GREY BREADCRUMB */}
+        {/* <nav aria-label="Breadcrumb" className="mb-6 rounded-lg bg-slate-100 px-4 py-3 text-sm text-slate-600">
+          <span className="font-medium">Home</span>
+          <span className="mx-2 text-slate-400">/</span>
+          <span className="font-semibold text-slate-700">Popular Vehicles</span>
+        </nav> */}
+
         {/* PAGE HEADING */}
         <div className="mb-6">
           <h1 className="text-2xl md:text-3xl font-bold text-[#0f172a] tracking-tight">
@@ -2155,8 +2162,8 @@ export default function PopularVehicles() {
                 onClick={() => setActive(cat)}
                 className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold border transition-all whitespace-nowrap ${
                   isSelected
-                    ? "bg-[#0f172a] text-white border-[#0f172a] shadow-sm"
-                    : "bg-[#172554]/5 text-[#0f172a] border-[#172554]/20 hover:bg-[#172554] hover:text-white hover:border-[#172554]"
+                    ? "bg-[#172554] text-white border-[#172554] shadow-sm"
+                    : "bg-[#172554]/5 text-[#0f172a] border-[#1E7FB0]/30 hover:bg-[#172554] hover:text-white hover:border-[#172554]"
                 }`}
               >
                 <Icon className="text-sm" />
@@ -2179,8 +2186,8 @@ export default function PopularVehicles() {
                 onClick={() => setSelectedModelIdx(idx)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition whitespace-nowrap ${
                   activeModel
-                    ? "bg-[#0f172a] text-white border-[#0f172a]"
-                    : "bg-[#172554]/5 text-[#172554] border-[#172554]/20 hover:bg-[#172554] hover:text-white hover:border-[#172554]"
+                    ? "bg-[#172554] text-white border-[#172554]"
+                    : "bg-[#172554]/5 text-[#1E7FB0] border-[#1E7FB0]/30 hover:bg-[#172554] hover:text-white hover:border-[#172554]"
                 }`}
               >
                 {item.name}
@@ -2191,8 +2198,8 @@ export default function PopularVehicles() {
 
         {/* HERO VEHICLE SHOWCASE CARD */}
         <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-6 relative rounded-xl bg-gradient-to-b from-slate-100 via-slate-50 to-slate-200/70 border border-slate-200/70 h-[270px] md:h-[330px] flex flex-col items-center justify-center p-4 overflow-hidden">
-            <div className="absolute top-3.5 left-3.5 bg-[#0f172a] text-white px-3 py-1 rounded-lg shadow-xs">
+          <div className="lg:col-span-6 relative rounded-xl bg-white border border-slate-200/70 h-[270px] md:h-[330px] flex flex-col items-center justify-center p-4 overflow-hidden">
+            <div className="absolute top-3.5 left-3.5 bg-[#172554] text-white px-3 py-1 rounded-lg shadow-xs">
               <span className="text-xs font-bold tracking-wider uppercase">
                 {vehicle.brand}
               </span>
@@ -2220,7 +2227,7 @@ export default function PopularVehicles() {
                     onClick={() => setActiveImageIdx(idx)}
                     className={`w-6 h-4 rounded overflow-hidden border transition ${
                       activeImageIdx === idx
-                        ? "border-[#0f172a] ring-2 ring-[#172554]/30"
+                        ? "border-[#172554] ring-2 ring-[#1E7FB0]/30"
                         : "border-slate-300 opacity-60 hover:opacity-100"
                     }`}
                     title={`View ${idx + 1}`}
@@ -2251,7 +2258,7 @@ export default function PopularVehicles() {
                   <span className="font-bold text-slate-800">
                     {vehicle.rating.toFixed(1)}
                   </span>
-                  <span className="text-[#172554] text-xs font-semibold">
+                  <span className="text-[#1E7FB0] text-xs font-semibold">
                     ({vehicle.reviewCount} Reviews)
                   </span>
                 </div>
@@ -2273,7 +2280,7 @@ export default function PopularVehicles() {
                 />
                 <MiniSpecTile
                   icon={FaCog}
-                  iconColor="text-[#172554]"
+                  iconColor="text-[#1E7FB0]"
                   label={active === "EV" ? "Battery" : "Engine"}
                   value={vehicle.engine}
                 />
@@ -2297,7 +2304,7 @@ export default function PopularVehicles() {
                 />
                 <MiniSpecTile
                   icon={FaUsers}
-                  iconColor="text-[#172554]"
+                  iconColor="text-[#1E7FB0]"
                   label="Category"
                   value={vehicle.seating}
                 />
@@ -2342,7 +2349,7 @@ export default function PopularVehicles() {
               </button>
               <a
                 href="#calculators"
-                className="bg-[#0f172a] hover:bg-[#172554] text-white px-6 py-2.5 rounded-lg text-sm font-semibold transition"
+                className="bg-[#172554] hover:bg-[#1E7FB0] text-white px-6 py-2.5 rounded-lg text-sm font-semibold transition"
               >
                 Calculate On-Road Price
               </a>
@@ -2357,8 +2364,8 @@ export default function PopularVehicles() {
         >
           <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col justify-between">
             <div>
-              <div className="bg-[#0f172a] text-white px-6 py-3.5">
-                <h3 className="text-base font-bold">On-Road Price Calculator</h3>
+              <div className="bg-white border-b border-slate-200 px-6 py-3.5">
+                <h3 className="text-base font-bold text-[#1E7FB0]">On-Road Price Calculator</h3>
               </div>
 
               <div className="p-6">
@@ -2370,7 +2377,7 @@ export default function PopularVehicles() {
                     <select
                       value={selectedCity}
                       onChange={(e) => setSelectedCity(e.target.value)}
-                      className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-medium text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-[#172554]"
+                      className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-medium text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-[#1E7FB0]"
                     >
                       {(vehicle.onRoadPrice?.cities || ["New Delhi"]).map(
                         (city) => (
@@ -2391,7 +2398,7 @@ export default function PopularVehicles() {
                       onChange={(e) =>
                         setSelectedVariantIdx(Number(e.target.value))
                       }
-                      className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-medium text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-[#172554]"
+                      className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-medium text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-[#1E7FB0]"
                     >
                       {(vehicle.versions || []).map((ver, idx) => (
                         <option key={ver.name} value={idx}>
@@ -2442,7 +2449,7 @@ export default function PopularVehicles() {
               </div>
               <button
                 type="button"
-                className="w-full bg-[#0f172a] hover:bg-[#172554] text-white py-2.5 rounded-lg text-sm font-semibold transition"
+                className="w-full bg-[#172554] hover:bg-[#1E7FB0] text-white py-2.5 rounded-lg text-sm font-semibold transition"
               >
                 Get Dealer Quotes
               </button>
@@ -2451,8 +2458,8 @@ export default function PopularVehicles() {
 
           <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col justify-between">
             <div>
-              <div className="bg-[#0f172a] text-white px-6 py-3.5">
-                <h3 className="text-base font-bold">EMI &amp; Loan Calculator</h3>
+              <div className="bg-white border-b border-slate-200 px-6 py-3.5">
+                <h3 className="text-base font-bold text-[#1E7FB0]">EMI &amp; Loan Calculator</h3>
               </div>
 
               <div className="p-6">
@@ -2545,7 +2552,7 @@ export default function PopularVehicles() {
                 onClick={() => setActiveDetailTab(tab.id)}
                 className={`pb-3 text-sm font-semibold border-b-2 transition whitespace-nowrap ${
                   activeDetailTab === tab.id
-                    ? "border-[#0f172a] text-[#0f172a]"
+                    ? "border-[#1E7FB0] text-[#1E7FB0]"
                     : "border-transparent text-slate-500 hover:text-slate-800"
                 }`}
               >
@@ -2589,8 +2596,8 @@ export default function PopularVehicles() {
                       onClick={() => setVariantFilter(tag)}
                       className={`px-3 py-1 rounded-full text-xs font-semibold border transition ${
                         variantFilter === tag
-                          ? "bg-[#0f172a] text-white border-[#0f172a]"
-                          : "bg-slate-50 text-slate-600 border-slate-200 hover:border-[#0f172a]"
+                          ? "bg-[#172554] text-white border-[#172554]"
+                          : "bg-slate-50 text-slate-600 border-slate-200 hover:border-[#172554]"
                       }`}
                     >
                       {tag}
@@ -2673,7 +2680,7 @@ export default function PopularVehicles() {
                       </span>
                       <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-[#0f172a] rounded-full"
+                          className="h-full bg-[#1E7FB0] rounded-full"
                           style={{ width: `${row.percent}%` }}
                         />
                       </div>
@@ -2773,8 +2780,8 @@ export default function PopularVehicles() {
 
         {/* NAVY KEY HIGHLIGHTS BANNER + COMPACT VARIANTS PREVIEW */}
         <section className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-6 bg-gradient-to-r from-[#0f172a] via-[#172554] to-[#0f172a] text-white p-6 rounded-2xl shadow-md flex flex-col justify-between">
-            <h3 className="text-base font-bold text-slate-100 mb-4">
+          <div className="lg:col-span-6 bg-white text-slate-900 p-6 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
+            <h3 className="text-base font-bold text-[#1E7FB0] mb-4">
               Key Highlights
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
@@ -2783,21 +2790,21 @@ export default function PopularVehicles() {
                 <div className="text-base font-bold">
                   {vehicle.rating.toFixed(1)} / 5
                 </div>
-                <div className="text-[11px] text-slate-300">
+                <div className="text-[11px] text-slate-500">
                   {vehicle.reviewCount}+ Owners
                 </div>
               </div>
               <div>
                 <FaShieldAlt className="mx-auto text-emerald-400 text-lg mb-1" />
                 <div className="text-base font-bold">5-Star Rated</div>
-                <div className="text-[11px] text-slate-300">Safety Build</div>
+                <div className="text-[11px] text-slate-500">Safety Build</div>
               </div>
               <div>
                 <FaBolt className="mx-auto text-amber-300 text-lg mb-1" />
                 <div className="text-base font-bold">
                   {vehicle.mileage.split(" ")[0]}
                 </div>
-                <div className="text-[11px] text-slate-300">
+                <div className="text-[11px] text-slate-500">
                   {active === "EV" ? "Range / Charge" : "Claimed Mileage"}
                 </div>
               </div>
@@ -2806,7 +2813,7 @@ export default function PopularVehicles() {
                 <div className="text-base font-bold">
                   {vehicle.price.split("–")[0].trim()}
                 </div>
-                <div className="text-[11px] text-slate-300">
+                <div className="text-[11px] text-slate-500">
                   Starting Price
                 </div>
               </div>
@@ -2886,7 +2893,7 @@ export default function PopularVehicles() {
                   key={item.name}
                   className={`rounded-xl border p-4 transition ${
                     idx === relatedIndex
-                      ? "border-[#0f172a] bg-slate-50"
+                      ? "border-[#172554] bg-slate-50"
                       : "border-slate-200/80 bg-white"
                   }`}
                 >
