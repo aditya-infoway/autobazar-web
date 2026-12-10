@@ -4,17 +4,49 @@ import Header from '../components/Header'
 import SafeImage from '../components/ui/SafeImage'
 import { LOGO_IMAGE_FALLBACK, VEHICLE_IMAGE_FALLBACK } from '../utils/images'
 import Footer from '../components/Footer'
-import { FaChevronDown, FaPhone, FaMapMarkerAlt, FaCar, FaUser, FaPlay, FaFileAlt, FaMoneyBillWave, FaUmbrella, FaArrowRight, FaSearch, FaChevronLeft, FaTimes, FaExclamationCircle } from 'react-icons/fa'
+import {
+  FaChevronDown,
+  FaChevronLeft,
+  FaChevronRight,
+  FaPhone,
+  FaMapMarkerAlt,
+  FaCar,
+  FaUser,
+  FaPlay,
+  FaFileAlt,
+  FaMoneyBillWave,
+  FaUmbrella,
+  FaArrowRight,
+  FaSearch,
+  FaTimes,
+  FaExclamationCircle,
+  FaTools,
+  FaWrench,
+  FaSnowflake,
+  FaCog,
+  FaPaintRoller,
+  FaBolt,
+  FaSoap,
+} from 'react-icons/fa'
+
+// Sea blue used on this page (change these values to re-color the page)
+const SEA = '#1E7FB0'
+const SEA_LIGHT = '#38A3D1'
+const SEA_TINT = '#E6F3FA'
+
+// Shared styles
+const fieldBtn =
+  'w-full px-4 py-3 bg-white border rounded-xl flex items-center justify-between transition-all text-left hover:border-[#1E7FB0] focus:outline-none focus:ring-4 focus:ring-[#1E7FB0]/10'
+const dropdownBox =
+  'absolute top-full left-0 right-0 mt-2 bg-white border border-slate-200 rounded-xl shadow-xl z-50 max-h-64 overflow-y-auto'
+const labelCls = 'block text-xs font-bold uppercase tracking-wide text-slate-500 mb-2'
+const card = 'bg-white rounded-2xl border border-slate-200 shadow-sm'
 
 const ServiceCenters = () => {
-  // Pending selections — these only reflect what the user is picking in the form,
-  // they do NOT affect the results shown below until "Search" is clicked.
   const [selectedCategory, setSelectedCategory] = useState('Car')
   const [selectedBrand, setSelectedBrand] = useState('')
   const [selectedLocation, setSelectedLocation] = useState('Ahmedabad')
 
-  // Applied filters — these actually drive what's rendered in the results section.
-  // They only change when handleSearch() runs (Search button clicked / brand tile clicked).
   const [appliedCategory, setAppliedCategory] = useState('Car')
   const [appliedBrand, setAppliedBrand] = useState('')
   const [appliedLocation, setAppliedLocation] = useState('Ahmedabad')
@@ -125,16 +157,12 @@ const ServiceCenters = () => {
     { name: 'New Holland', category: 'Tractor', logo: '/img/nh.png' },
   ]
 
-  // Used to populate the dropdown options in the form (based on pending selection)
   const currentData = vehicleData[selectedCategory] || vehicleData.Car
-
-  // Used to render the actual results below — driven by APPLIED filters only
   const appliedData = vehicleData[appliedCategory] || vehicleData.Car
   const filteredServiceCenters = appliedBrand
     ? appliedData.serviceCenters.filter(sc => sc.name.toLowerCase().includes(appliedBrand.toLowerCase()))
     : appliedData.serviceCenters
 
-  // Runs when the Search button is clicked (or a brand tile is picked directly)
   const handleSearch = () => {
     if (!selectedBrand) {
       setSearchError('Please select a brand before searching.')
@@ -149,7 +177,6 @@ const ServiceCenters = () => {
     setShowLocationDropdown(false)
   }
 
-  // Reset all filters (both pending and applied) back to their default state
   const handleResetFilters = () => {
     setSelectedCategory('Car')
     setSelectedBrand('')
@@ -177,16 +204,71 @@ const ServiceCenters = () => {
     { name: 'Tata Nexon', price: '₹8.15 - 15.80 Lakh', image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=200&h=150&fit=crop' },
   ]
 
+  // const tools = [
+  //   { icon: FaCar, label: 'New Vehicles' },
+  //   { icon: FaUser, label: 'Dealers' },
+  //   { icon: FaPlay, label: 'Vehicle Videos' },
+  //   { icon: FaFileAlt, label: 'User Reviews' },
+  //   { icon: FaMoneyBillWave, label: 'Loan' },
+  //   { icon: FaUmbrella, label: 'Insurance' },
+  // ]
   const tools = [
-    { icon: FaCar, label: 'New Vehicles', color: 'primary-blue' },
-    { icon: FaUser, label: 'Dealers', color: 'primary-red' },
-    { icon: FaPlay, label: 'Vehicle Videos', color: 'primary-blue' },
-    { icon: FaFileAlt, label: 'User Reviews', color: 'primary-red' },
-    { icon: FaMoneyBillWave, label: 'Loan', color: 'primary-blue' },
-    { icon: FaUmbrella, label: 'Insurance', color: 'primary-red' },
+    {
+      icon: FaCar,
+      label: 'New Vehicles',
+      desc: 'Explore latest models & prices',
+      bg: 'from-sky-50 to-blue-50/60',
+      border: 'border-sky-200/80 hover:border-sky-400',
+      iconBg: 'bg-gradient-to-br from-sky-500 to-blue-600',
+      textHover: 'group-hover:text-sky-700',
+    },
+    {
+      icon: FaUser,
+      label: 'Dealers',
+      desc: 'Find verified showrooms nearby',
+      bg: 'from-indigo-50 to-violet-50/60',
+      border: 'border-indigo-200/80 hover:border-indigo-400',
+      iconBg: 'bg-gradient-to-br from-indigo-500 to-violet-600',
+      textHover: 'group-hover:text-indigo-700',
+    },
+    {
+      icon: FaPlay,
+      label: 'Vehicle Videos',
+      desc: 'Watch walkarounds & road tests',
+      bg: 'from-rose-50 to-pink-50/60',
+      border: 'border-rose-200/80 hover:border-rose-400',
+      iconBg: 'bg-gradient-to-br from-rose-500 to-pink-600',
+      textHover: 'group-hover:text-rose-700',
+    },
+    {
+      icon: FaFileAlt,
+      label: 'User Reviews',
+      desc: 'Real owner ratings & feedback',
+      bg: 'from-amber-50 to-orange-50/60',
+      border: 'border-amber-200/80 hover:border-amber-400',
+      iconBg: 'bg-gradient-to-br from-amber-500 to-orange-500',
+      textHover: 'group-hover:text-amber-700',
+    },
+    {
+      icon: FaMoneyBillWave,
+      label: 'Loan',
+      desc: 'Check EMI & instant approval',
+      bg: 'from-emerald-50 to-teal-50/60',
+      border: 'border-emerald-200/80 hover:border-emerald-400',
+      iconBg: 'bg-gradient-to-br from-emerald-500 to-teal-600',
+      textHover: 'group-hover:text-emerald-700',
+    },
+    {
+      icon: FaUmbrella,
+      label: 'Insurance',
+      desc: 'Compare & renew policy online',
+      bg: 'from-cyan-50 to-sky-50/60',
+      border: 'border-cyan-200/80 hover:border-cyan-400',
+      iconBg: 'bg-gradient-to-br from-cyan-500 to-sky-600',
+      textHover: 'group-hover:text-cyan-700',
+    },
   ]
 
-  // Explore/browse tiles — reflect the pending category so users can browse before applying
   const activeBrands = allBrands.filter(brand => brand.category === selectedCategory || selectedCategory === 'All')
 
   useEffect(() => {
@@ -194,8 +276,8 @@ const ServiceCenters = () => {
     if (!slider || activeBrands.length <= 4) return
 
     const interval = setInterval(() => {
-      if (slider.scrollLeft >= slider.scrollWidth - slider.clientWidth) {
-        slider.scrollTo({ scrollLeft: 0, behavior: 'smooth' })
+      if (slider.scrollLeft >= slider.scrollWidth - slider.clientWidth - 2) {
+        slider.scrollTo({ left: 0, behavior: 'smooth' })
       } else {
         slider.scrollBy({ left: 200, behavior: 'smooth' })
       }
@@ -216,7 +298,6 @@ const ServiceCenters = () => {
     }
   }
 
-  // Clicking a brand tile is a direct, explicit pick — select it and apply immediately
   const handleBrandTileClick = (brandName) => {
     setSelectedBrand(brandName)
     setSearchError('')
@@ -226,37 +307,50 @@ const ServiceCenters = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-800">
+    <div className="min-h-screen bg-white text-slate-800">
       <Header />
 
-      <div className="container mx-auto px-4 pt-6 space-y-6">
-        <section className="relative w-full h-[200px] md:h-[320px] rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+      <div className="container mx-auto px-4 pt-6">
+        {/* Hero banner */}
+        <section className="relative w-full h-[340px] md:h-[460px] rounded-3xl overflow-hidden shadow-md bg-[#9BBBD4]">
           <div className="absolute inset-0">
             <SafeImage
-              src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1600&h=800&fit=crop&q=80"
+              src="/img/serviceimage.webp"
+              fallbackSrc="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1600&h=800&fit=crop&q=80"
               alt="Service Centers"
               loading="eager"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover object-[70%_center]"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent" />
+            <div
+              className="absolute inset-0"
+              style={{
+                background: `linear-gradient(to right, rgba(15, 23, 42, 0.82) 0%, rgba(30, 127, 176, 0.52) 48%, rgba(30, 127, 176, 0.08) 100%)`,
+              }}
+            />
           </div>
 
           <div className="relative z-10 px-6 md:px-12 h-full flex items-center">
             <div className="w-full max-w-xl">
-              <h1 className="text-xl md:text-3xl lg:text-4xl font-bold text-white font-display leading-tight drop-shadow-sm">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-[10px] sm:text-xs font-bold tracking-[0.15em] text-white ring-1 ring-white/40">
+                <FaTools className="text-[10px]" />
+                SERVICE CENTERS
+              </span>
+              <h1 className="mt-3 text-2xl md:text-4xl font-extrabold text-white font-display leading-tight">
                 Helping you connect to the right service centers
               </h1>
-              <p className="text-xs md:text-sm text-gray-200 mt-2 opacity-90 hidden sm:block">
+              <p className="text-xs md:text-sm text-white/90 mt-2 hidden sm:block">
                 Locate verified workshops, dynamic servicing, and certified vehicle mechanics near you.
               </p>
             </div>
           </div>
         </section>
 
-        <section className="bg-white rounded-2xl shadow-sm p-5 md:p-6 border border-gray-100">
+        {/* Search form */}
+        <section className={`${card} relative z-20 mt-6 mx-2 md:mx-8 p-5 md:p-6 shadow-lg`}>
           <form onSubmit={(e) => { e.preventDefault(); handleSearch(); }} className="flex flex-col md:flex-row gap-4">
+            {/* Category */}
             <div className="flex-1 relative" ref={categoryRef}>
-              <label className="block text-xs font-bold text-gray-600 mb-2">Select Category</label>
+              <label className={labelCls}>Select Category</label>
               <button
                 type="button"
                 onClick={() => {
@@ -264,13 +358,13 @@ const ServiceCenters = () => {
                   setShowBrandDropdown(false)
                   setShowLocationDropdown(false)
                 }}
-                className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl flex items-center justify-between hover:border-primary-blue transition-all text-left"
+                className={`${fieldBtn} border-slate-200`}
               >
-                <span className="text-gray-800 font-semibold text-sm">{selectedCategory}</span>
-                <FaChevronDown className={`transition-transform text-gray-500 text-xs ${showCategoryDropdown ? 'rotate-180' : ''}`} />
+                <span className="text-slate-800 font-semibold text-sm">{selectedCategory}</span>
+                <FaChevronDown className={`transition-transform text-slate-400 text-xs ${showCategoryDropdown ? 'rotate-180' : ''}`} />
               </button>
               {showCategoryDropdown && (
-                <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-100 rounded-xl shadow-xl z-50 max-h-64 overflow-y-auto">
+                <div className={dropdownBox}>
                   {['Bike', 'Car', 'Tractor', 'EV'].map((category) => (
                     <button
                       key={category}
@@ -281,8 +375,12 @@ const ServiceCenters = () => {
                         setSearchError('')
                         setShowCategoryDropdown(false)
                       }}
-                      className={`w-full px-4 py-2.5 text-left hover:bg-primary-blue hover:text-white transition-colors text-sm ${selectedCategory === category ? 'bg-primary-blue text-white font-semibold' : 'text-gray-700'
-                        }`}
+                      className={`w-full px-4 py-2.5 text-left transition-colors text-sm ${
+                        selectedCategory === category
+                          ? 'text-white font-semibold'
+                          : 'text-slate-700 hover:bg-[#E6F3FA]'
+                      }`}
+                      style={selectedCategory === category ? { backgroundColor: SEA } : undefined}
                     >
                       {category}
                     </button>
@@ -291,8 +389,9 @@ const ServiceCenters = () => {
               )}
             </div>
 
+            {/* Brand */}
             <div className="flex-1 relative" ref={brandRef}>
-              <label className="block text-xs font-bold text-gray-600 mb-2">Select Brand</label>
+              <label className={labelCls}>Select Brand</label>
               <button
                 type="button"
                 onClick={() => {
@@ -300,16 +399,15 @@ const ServiceCenters = () => {
                   setShowCategoryDropdown(false)
                   setShowLocationDropdown(false)
                 }}
-                className={`w-full px-4 py-3 bg-gray-50 border rounded-xl flex items-center justify-between hover:border-primary-blue transition-all text-left ${searchError ? 'border-primary-red' : 'border-gray-200'
-                  }`}
+                className={`${fieldBtn} ${searchError ? 'border-primary-red' : 'border-slate-200'}`}
               >
-                <span className={`text-sm ${selectedBrand ? 'text-gray-800 font-semibold' : 'text-gray-400 font-medium'}`}>
+                <span className={`text-sm ${selectedBrand ? 'text-slate-800 font-semibold' : 'text-slate-400 font-medium'}`}>
                   {selectedBrand || 'Select Brand'}
                 </span>
-                <FaChevronDown className={`transition-transform text-gray-500 text-xs ${showBrandDropdown ? 'rotate-180' : ''}`} />
+                <FaChevronDown className={`transition-transform text-slate-400 text-xs ${showBrandDropdown ? 'rotate-180' : ''}`} />
               </button>
               {showBrandDropdown && (
-                <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-100 rounded-xl shadow-xl z-50 max-h-64 overflow-y-auto">
+                <div className={dropdownBox}>
                   {currentData.brands.map((brand) => (
                     <button
                       key={brand}
@@ -319,8 +417,12 @@ const ServiceCenters = () => {
                         setSearchError('')
                         setShowBrandDropdown(false)
                       }}
-                      className={`w-full px-4 py-2.5 text-left hover:bg-primary-blue hover:text-white transition-colors text-sm ${selectedBrand === brand ? 'bg-primary-blue text-white font-semibold' : 'text-gray-700'
-                        }`}
+                      className={`w-full px-4 py-2.5 text-left transition-colors text-sm ${
+                        selectedBrand === brand
+                          ? 'text-white font-semibold'
+                          : 'text-slate-700 hover:bg-[#E6F3FA]'
+                      }`}
+                      style={selectedBrand === brand ? { backgroundColor: SEA } : undefined}
                     >
                       {brand}
                     </button>
@@ -335,8 +437,9 @@ const ServiceCenters = () => {
               )}
             </div>
 
+            {/* Location */}
             <div className="flex-1 relative" ref={locationRef}>
-              <label className="block text-xs font-bold text-gray-600 mb-2">Select Location</label>
+              <label className={labelCls}>Select Location</label>
               <button
                 type="button"
                 onClick={() => {
@@ -344,13 +447,13 @@ const ServiceCenters = () => {
                   setShowCategoryDropdown(false)
                   setShowBrandDropdown(false)
                 }}
-                className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl flex items-center justify-between hover:border-primary-blue transition-all text-left"
+                className={`${fieldBtn} border-slate-200`}
               >
-                <span className="text-gray-800 font-semibold text-sm">{selectedLocation}</span>
-                <FaChevronDown className={`transition-transform text-gray-500 text-xs ${showLocationDropdown ? 'rotate-180' : ''}`} />
+                <span className="text-slate-800 font-semibold text-sm">{selectedLocation}</span>
+                <FaChevronDown className={`transition-transform text-slate-400 text-xs ${showLocationDropdown ? 'rotate-180' : ''}`} />
               </button>
               {showLocationDropdown && (
-                <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-100 rounded-xl shadow-xl z-50 max-h-64 overflow-y-auto">
+                <div className={dropdownBox}>
                   {locations.map((location) => (
                     <button
                       key={location}
@@ -359,8 +462,12 @@ const ServiceCenters = () => {
                         setSelectedLocation(location)
                         setShowLocationDropdown(false)
                       }}
-                      className={`w-full px-4 py-2.5 text-left hover:bg-primary-blue hover:text-white transition-colors text-sm ${selectedLocation === location ? 'bg-primary-blue text-white font-semibold' : 'text-gray-700'
-                        }`}
+                      className={`w-full px-4 py-2.5 text-left transition-colors text-sm ${
+                        selectedLocation === location
+                          ? 'text-white font-semibold'
+                          : 'text-slate-700 hover:bg-[#E6F3FA]'
+                      }`}
+                      style={selectedLocation === location ? { backgroundColor: SEA } : undefined}
                     >
                       {location}
                     </button>
@@ -369,10 +476,12 @@ const ServiceCenters = () => {
               )}
             </div>
 
+            {/* Buttons */}
             <div className="flex items-end gap-2">
               <button
                 type="submit"
-                className="w-full md:w-auto px-8 py-3 bg-primary-red text-white rounded-xl font-bold hover:bg-opacity-95 transition-all duration-300 flex items-center justify-center gap-2 transform active:scale-98 shadow-sm h-11 md:h-12"
+                className="w-full md:w-auto px-8 py-3 text-white rounded-xl font-bold hover:brightness-95 transition-all duration-300 flex items-center justify-center gap-2 shadow-md h-12"
+                style={{ backgroundColor: SEA }}
               >
                 <FaSearch className="text-sm" />
                 <span>Search</span>
@@ -382,7 +491,7 @@ const ServiceCenters = () => {
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="w-full md:w-auto px-5 py-3 bg-gray-100 text-gray-700 rounded-xl font-bold hover:bg-gray-200 transition-all duration-300 flex items-center justify-center gap-2 transform active:scale-98 shadow-sm h-11 md:h-12 border border-gray-200"
+                  className="w-full md:w-auto px-5 py-3 bg-white text-slate-700 rounded-xl font-bold hover:bg-slate-50 transition-all duration-300 flex items-center justify-center gap-2 h-12 border border-slate-200"
                   title="Reset Filters"
                 >
                   <FaTimes className="text-sm" />
@@ -394,114 +503,243 @@ const ServiceCenters = () => {
         </section>
       </div>
 
-      <main className="container mx-auto px-4 py-6">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+      {/* Quick services strip */}
+      <section className={`${card} mt-4 mx-2 md:mx-8 p-4 md:p-6`}>
+        <div className="flex items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 className="text-sm md:text-base font-extrabold text-slate-900 font-display">
+              Popular {selectedCategory} Services in {selectedLocation}
+            </h2>
+            <p className="text-[11px] text-slate-500">
+              Pick a service type or select a brand below to find nearby centers
+            </p>
+          </div>
+          <span
+            className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full shadow-xs"
+            style={{ backgroundColor: SEA_TINT, color: SEA }}
+          >
+            <span className="h-2 w-2 rounded-full bg-[#1E7FB0] animate-ping" />
+            Verified Workshops
+          </span>
+        </div>
 
-          <div className="lg:col-span-3 space-y-6">
-
-            {!selectedBrand && (
-              <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 relative group/section">
-                <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-1 font-display">
-                  {selectedCategory} Service Centers in {selectedLocation}
-                </h2>
-                <p className="text-xs text-gray-500 mb-6">Connect to the Authorized Service Center</p>
-
-                <div className="relative w-full flex items-center">
-                  <button
-                    type="button"
-                    onClick={handlePrevSlide}
-                    className="absolute -left-2 z-10 p-2 bg-white rounded-full shadow-lg border border-gray-100 hover:text-primary-blue transition-all opacity-0 group-hover/section:opacity-100 hidden sm:block"
-                  >
-                    <FaChevronLeft className="text-xs" />
-                  </button>
-
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+          {[
+            {
+              title: 'Periodic Service',
+              tag: 'Every 10k km',
+              icon: FaWrench,
+              bg: 'bg-sky-50 hover:bg-sky-100/80',
+              border: 'border-sky-200 hover:border-sky-500',
+              iconBg: 'bg-sky-500 text-white',
+              titleColor: 'group-hover:text-sky-700',
+            },
+            {
+              title: 'AC & Cooling',
+              tag: 'Deep Check',
+              icon: FaSnowflake,
+              bg: 'bg-cyan-50 hover:bg-cyan-100/80',
+              border: 'border-cyan-200 hover:border-cyan-500',
+              iconBg: 'bg-cyan-500 text-white',
+              titleColor: 'group-hover:text-cyan-700',
+            },
+            {
+              title: 'Tyres & Wheel Care',
+              tag: 'Align & Balance',
+              icon: FaCog,
+              bg: 'bg-indigo-50 hover:bg-indigo-100/80',
+              border: 'border-indigo-200 hover:border-indigo-500',
+              iconBg: 'bg-indigo-500 text-white',
+              titleColor: 'group-hover:text-indigo-700',
+            },
+            {
+              title: 'Denting & Paint',
+              tag: 'Color Match',
+              icon: FaPaintRoller,
+              bg: 'bg-amber-50 hover:bg-amber-100/80',
+              border: 'border-amber-200 hover:border-amber-500',
+              iconBg: 'bg-amber-500 text-white',
+              titleColor: 'group-hover:text-amber-700',
+            },
+            {
+              title: 'Battery & Lights',
+              tag: 'Quick Fix',
+              icon: FaBolt,
+              bg: 'bg-rose-50 hover:bg-rose-100/80',
+              border: 'border-rose-200 hover:border-rose-500',
+              iconBg: 'bg-rose-500 text-white',
+              titleColor: 'group-hover:text-rose-700',
+            },
+            {
+              title: 'Car Spa & Detailing',
+              tag: 'Interior & Wash',
+              icon: FaSoap,
+              bg: 'bg-emerald-50 hover:bg-emerald-100/80',
+              border: 'border-emerald-200 hover:border-emerald-500',
+              iconBg: 'bg-emerald-500 text-white',
+              titleColor: 'group-hover:text-emerald-700',
+            },
+          ].map((item) => {
+            const ServiceIcon = item.icon
+            return (
+              <button
+                key={item.title}
+                type="button"
+                onClick={() => {
+                  setSearchError('')
+                  setAppliedCategory(selectedCategory)
+                  setAppliedLocation(selectedLocation)
+                }}
+                className={`p-3.5 rounded-2xl border ${item.bg} ${item.border} transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-md active:scale-95 text-left group relative overflow-hidden`}
+              >
+                <div className="flex items-center justify-between mb-2.5">
                   <div
-                    ref={sliderRef}
-                    className="w-full flex gap-4 overflow-x-auto scrollbar-none snap-x snap-mandatory scroll-smooth pb-2"
-                    style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+                    className={`w-9 h-9 rounded-xl ${item.iconBg} flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6`}
                   >
-                    {activeBrands.map((brand, index) => (
-                      <div
-                        key={index}
-                        className="min-w-[140px] sm:min-w-[160px] bg-gray-50 rounded-xl p-3 hover:bg-white hover:shadow-md transition-all duration-300 cursor-pointer group border border-gray-100 hover:border-primary-blue text-center snap-start shrink-0"
-                        onClick={() => handleBrandTileClick(brand.name)}
-                      >
-                        <div className="w-full h-12 flex items-center justify-center mb-2 p-1">
-                          <SafeImage
-                            src={brand.logo}
-                            alt={brand.name}
-                            fallbackSrc={LOGO_IMAGE_FALLBACK}
-                            className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
-                          />
-                        </div>
-                        <p className="text-xs font-bold text-gray-600 group-hover:text-primary-blue transition-colors truncate">
-                          {brand.name}
-                        </p>
-                      </div>
-                    ))}
+                    <ServiceIcon className="text-sm" />
+                  </div>
+                  <FaArrowRight className="text-[10px] text-slate-400 opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" />
+                </div>
+                <p className={`text-xs font-extrabold text-slate-800 ${item.titleColor} transition-colors line-clamp-1`}>
+                  {item.title}
+                </p>
+                <p className="text-[10px] font-medium text-slate-500 mt-0.5">{item.tag}</p>
+              </button>
+            )
+          })}
+        </div>
+      </section>
+
+      <main className="container mx-auto px-4 py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+          <div className="lg:col-span-3 space-y-6">
+            {/* Brand tiles */}
+            {!selectedBrand && (
+              <section className={`${card} p-6 relative`}>
+                <div className="flex items-end justify-between gap-4 mb-6">
+                  <div>
+                    <h2 className="text-xl md:text-2xl font-extrabold text-slate-900 font-display">
+                      {selectedCategory} Service Centers in {selectedLocation}
+                    </h2>
+                    <p className="text-xs text-slate-500 mt-1">Connect to the Authorized Service Center</p>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={handleNextSlide}
-                    className="absolute -right-2 z-10 p-2 bg-white rounded-full shadow-lg border border-gray-100 hover:text-primary-blue transition-all opacity-0 group-hover/section:opacity-100 hidden sm:block"
-                  >
-                    <FaChevronDown className="text-xs -rotate-90" />
-                  </button>
+                  <div className="hidden sm:flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={handlePrevSlide}
+                      aria-label="Previous brands"
+                      className="grid h-9 w-9 place-items-center rounded-full border border-slate-200 bg-white shadow-sm transition hover:bg-[#E6F3FA]"
+                      style={{ color: SEA }}
+                    >
+                      <FaChevronLeft className="text-xs" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNextSlide}
+                      aria-label="Next brands"
+                      className="grid h-9 w-9 place-items-center rounded-full border border-slate-200 bg-white shadow-sm transition hover:bg-[#E6F3FA]"
+                      style={{ color: SEA }}
+                    >
+                      <FaChevronRight className="text-xs" />
+                    </button>
+                  </div>
+                </div>
+
+                <div
+                  ref={sliderRef}
+                  className="w-full flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2"
+                  style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+                >
+                  {activeBrands.map((brand, index) => (
+                    <button
+                      type="button"
+                      key={index}
+                      className="min-w-[140px] sm:min-w-[160px] bg-white rounded-xl p-4 hover:shadow-md transition-all duration-300 group border border-slate-200 hover:border-[#1E7FB0] text-center snap-start shrink-0"
+                      onClick={() => handleBrandTileClick(brand.name)}
+                    >
+                      <div
+                        className="mx-auto mb-3 grid h-16 w-16 place-items-center rounded-full p-2 ring-4"
+                        style={{ backgroundColor: '#fff', '--tw-ring-color': SEA_TINT }}
+                      >
+                        <SafeImage
+                          src={brand.logo}
+                          alt={brand.name}
+                          fallbackSrc={LOGO_IMAGE_FALLBACK}
+                          className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
+                      <p className="text-xs font-bold text-slate-700 group-hover:text-[#1E7FB0] transition-colors truncate">
+                        {brand.name}
+                      </p>
+                    </button>
+                  ))}
                 </div>
 
                 <div className="mt-4">
-                  <Link to="/brands" className="text-primary-blue text-xs font-bold hover:text-primary-red transition-colors inline-flex items-center gap-2">
+                  <Link
+                    to="/brands"
+                    className="text-xs font-bold hover:underline inline-flex items-center gap-2"
+                    style={{ color: SEA }}
+                  >
                     View All Brands <FaArrowRight className="text-[10px]" />
                   </Link>
                 </div>
               </section>
             )}
 
+            {/* Results */}
             {appliedBrand && filteredServiceCenters.length > 0 && (
-              <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-                <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-6 font-display">
+              <section className={`${card} p-6`}>
+                <h3 className="text-lg md:text-xl font-extrabold text-slate-900 mb-6 font-display">
                   Available {appliedCategory} Service Centers
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {filteredServiceCenters.map((center, index) => (
                     <div
                       key={index}
-                      className="border border-gray-200 rounded-xl p-5 hover:border-primary-blue hover:shadow-md transition-all duration-300 flex flex-col justify-between group bg-white"
+                      className="border border-slate-200 rounded-2xl p-5 hover:border-[#1E7FB0] hover:shadow-md transition-all duration-300 flex flex-col justify-between group bg-white"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-2 mb-3">
-                          <h4 className="font-bold text-sm md:text-base text-gray-900 group-hover:text-primary-blue transition-colors line-clamp-2">
+                          <h4 className="font-bold text-sm md:text-base text-slate-900 group-hover:text-[#1E7FB0] transition-colors line-clamp-2">
                             {center.name}
                           </h4>
                           {center.preferred && (
-                            <span className="bg-primary-blue text-white text-[9px] px-1.5 py-0.5 rounded font-bold tracking-wide shrink-0">
+                            <span
+                              className="text-white text-[9px] px-2 py-0.5 rounded-full font-bold tracking-wide shrink-0"
+                              style={{ backgroundColor: SEA }}
+                            >
                               PREFERRED
                             </span>
                           )}
                         </div>
 
                         <div className="space-y-2.5 mb-5">
-                          <div className="flex items-start gap-2.5 text-gray-600">
-                            <FaMapMarkerAlt className="text-primary-blue mt-1 shrink-0 text-xs md:text-sm" />
+                          <div className="flex items-start gap-2.5 text-slate-600">
+                            <FaMapMarkerAlt className="mt-1 shrink-0 text-xs md:text-sm" style={{ color: SEA }} />
                             <span className="text-xs line-clamp-2">{center.address}</span>
                           </div>
-                          <div className="flex items-center gap-2.5 text-gray-600">
-                            <FaPhone className="text-primary-blue shrink-0 text-xs md:text-sm inline-block rotate-90 text-primary-blue text-xs" />
+                          <div className="flex items-center gap-2.5 text-slate-600">
+                            <FaPhone className="shrink-0 text-xs md:text-sm rotate-90" style={{ color: SEA }} />
                             <span className="text-xs font-semibold">{center.phone}</span>
                           </div>
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-2 pt-3 border-t border-gray-100">
+                      <div className="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100">
                         <a
                           href={`tel:${center.phone.replace(/\s/g, '')}`}
-                          className="px-3 py-2 bg-gray-50 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors flex items-center justify-center gap-2 text-xs font-bold border border-gray-200"
+                          className="px-3 py-2.5 bg-white text-slate-700 rounded-lg hover:bg-[#E6F3FA] transition-colors flex items-center justify-center gap-2 text-xs font-bold border border-slate-200"
                         >
-                          <FaPhone className="inline-block rotate-90 text-primary-blue text-xs" />
+                          <FaPhone className="rotate-90 text-xs" style={{ color: SEA }} />
                           <span>Call Dealer</span>
                         </a>
-                        <button className="px-3 py-2 bg-primary-red text-white text-xs font-bold rounded-lg hover:bg-opacity-95 transition-all duration-300">
+                        <button
+                          type="button"
+                          className="px-3 py-2.5 text-white text-xs font-bold rounded-lg hover:brightness-95 transition-all duration-300"
+                          style={{ backgroundColor: SEA }}
+                        >
                           Contact Dealer
                         </button>
                       </div>
@@ -511,56 +749,130 @@ const ServiceCenters = () => {
               </section>
             )}
 
-            <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-              <h3 className="text-lg font-bold text-gray-900 mb-3 font-display capitalize">
+            {/* About */}
+            <section className={`${card} p-6`}>
+              <h3 className="text-lg font-extrabold text-slate-900 mb-3 font-display capitalize">
                 New {appliedCategory.toLowerCase()} service centers
               </h3>
-              <p className="text-gray-600 text-xs md:text-sm leading-relaxed mb-3">
+              <p className="text-slate-600 text-xs md:text-sm leading-relaxed mb-3">
                 Auto Bazar lists {filteredServiceCenters.length * 12} {appliedCategory.toLowerCase()} service centers in India spread across {locations.length * 8} cities.
                 Find authorized {appliedCategory.toLowerCase()} service centers near you. Get service center address, contact number, service timings,
                 and more information. Book your {appliedCategory.toLowerCase()} service online and get the best deals on service and repairs.
               </p>
-              <button className="text-primary-blue text-xs font-bold hover:text-primary-red transition-colors">
+              <button type="button" className="text-xs font-bold hover:underline" style={{ color: SEA }}>
                 Read More
               </button>
             </section>
-
-            <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-              <h3 className="text-lg font-bold text-gray-900 mb-4 font-display">
-                {appliedCategory} Service Centers in Nearest Cities
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {nearbyCities.map((city, index) => (
-                  <button
-                    key={index}
-                    onClick={() => setSelectedLocation(city)}
-                    className="px-4 py-2 bg-gray-50 text-gray-600 rounded-lg hover:bg-primary-blue hover:text-white border border-gray-100 transition-all duration-200 text-xs font-bold"
+            {/* Nearest cities */}
+            <section className={`${card} p-6 md:p-7 overflow-hidden relative`}>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                <div>
+                  <span
+                    className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1.5"
+                    style={{ backgroundColor: SEA_TINT, color: SEA }}
                   >
-                    {city}
-                  </button>
-                ))}
+                    Regional Coverage
+                  </span>
+                  <h3 className="text-lg md:text-xl font-extrabold text-slate-900 font-display">
+                    {appliedCategory} Service Centers in Nearest Cities
+                  </h3>
+                </div>
+                <p className="text-xs text-slate-500">
+                  Click a city to switch location instantly
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-2.5">
+                {nearbyCities.map((city, index) => {
+                  const isActive = selectedLocation === city
+                  const cityStyles = [
+                    'bg-sky-50/80 text-sky-800 border-sky-200 hover:bg-sky-500 hover:text-white hover:border-sky-500',
+                    'bg-sky-50/80 text-indigo-800 border-indigo-200 hover:bg-sky-500 hover:text-white hover:border-sky-500',
+                    'bg-sky-50/80 text-teal-800 border-teal-200 hover:bg-sky-500 hover:text-white hover:border-sky-500',
+                    'bg-sky-50/80 text-amber-800 border-amber-200 hover:bg-sky-500 hover:text-white hover:border-sky-500',
+                    'bg-sky-50/80 text-cyan-800 border-cyan-200 hover:bg-sky-500 hover:text-white hover:border-sky-500',
+                    'bg-sky-50/80 text-emerald-800 border-emerald-200 hover:bg-sky-500 hover:text-white hover:border-sky-500',
+                    'bg-sky-50/80 text-rose-800 border-rose-200 hover:bg-sky-500 hover:text-white hover:border-sky-500',
+                  ]
+                  const styleCls = cityStyles[index % cityStyles.length]
+
+                  return (
+                    <button
+                      key={city}
+                      type="button"
+                      onClick={() => {
+                        setSelectedLocation(city)
+                        setAppliedLocation(city)
+                      }}
+                      className={`group inline-flex items-center gap-2 px-4 py-2.5 rounded-full border text-xs font-bold transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md active:scale-95 ${
+                        isActive
+                          ? 'text-white border-transparent shadow-md -translate-y-0.5'
+                          : styleCls
+                      }`}
+                      style={isActive ? { backgroundColor: SEA } : undefined}
+                    >
+                      <FaMapMarkerAlt
+                        className={`text-[11px] transition-transform duration-300 group-hover:scale-110 ${
+                          isActive ? 'text-white' : 'opacity-80 group-hover:text-white'
+                        }`}
+                      />
+                      <span>{city}</span>
+                      <FaArrowRight className="text-[9px] opacity-0 -ml-1 -translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:ml-0 group-hover:translate-x-0" />
+                    </button>
+                  )
+                })}
               </div>
             </section>
+            {/* Tools */}
+            <section className={`${card} p-6 md:p-7 overflow-hidden relative`}>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                <div>
+                  <span
+                    className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1.5"
+                    style={{ backgroundColor: SEA_TINT, color: SEA }}
+                  >
+                    Smart Auto Utilities
+                  </span>
+                  <h3 className="text-lg md:text-xl font-extrabold text-slate-900 font-display">
+                    Tools to help you
+                  </h3>
+                </div>
+                <p className="text-xs text-slate-500">
+                  Everything you need before & after servicing your vehicle
+                </p>
+              </div>
 
-            <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-              <h3 className="text-lg font-bold text-gray-900 mb-6 font-display text-center">
-                Tools to help you
-              </h3>
-              <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 md:gap-4">
                 {tools.map((tool, index) => {
                   const Icon = tool.icon
-                  const bgColor = tool.color === 'primary-blue' ? 'bg-primary-blue' : 'bg-primary-red'
                   return (
                     <div
                       key={index}
-                      className="flex flex-col items-center p-3 rounded-xl hover:bg-white hover:shadow-md border border-transparent hover:border-gray-100 transition-all duration-300 cursor-pointer group text-center"
+                      className={`group relative rounded-2xl border ${tool.border} bg-gradient-to-br ${tool.bg} p-4 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-lg cursor-pointer overflow-hidden`}
                     >
-                      <div className={`w-12 h-12 ${bgColor} rounded-full flex items-center justify-center mb-2.5 group-hover:scale-105 transition-transform shadow-sm`}>
-                        <Icon className="text-base text-white" />
+                      {/* Decorative soft circle in corner */}
+                      <div className="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-white/60 transition-transform duration-500 group-hover:scale-150" />
+
+                      <div className="relative z-10 flex items-start justify-between mb-3.5">
+                        <div
+                          className={`w-11 h-11 rounded-xl ${tool.iconBg} flex items-center justify-center shadow-md transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6`}
+                        >
+                          <Icon className="text-white text-base" />
+                        </div>
+
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-400 opacity-0 translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">
+                          Explore <FaArrowRight className="text-[9px]" />
+                        </span>
                       </div>
-                      <p className="text-[11px] text-gray-600 font-bold group-hover:text-primary-blue transition-colors line-clamp-2">
-                        {tool.label}
-                      </p>
+
+                      <div className="relative z-10">
+                        <h4 className={`text-sm font-extrabold text-slate-800 ${tool.textHover} transition-colors`}>
+                          {tool.label}
+                        </h4>
+                        <p className="text-[11px] text-slate-500 mt-1 line-clamp-1">
+                          {tool.desc}
+                        </p>
+                      </div>
                     </div>
                   )
                 })}
@@ -568,54 +880,59 @@ const ServiceCenters = () => {
             </section>
           </div>
 
-          <div className="lg:col-span-1 space-y-6">
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
+          {/* Right sidebar */}
+          <aside className="space-y-6">
+            <div className={`${card} overflow-hidden`}>
               <SafeImage
-                src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=400&h=300&fit=crop"
-                alt="Advertisement"
-                className="mb-4 h-36 w-full rounded-xl object-cover"
+                src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600&h=360&fit=crop&q=80"
+                fallbackSrc={VEHICLE_IMAGE_FALLBACK}
+                alt="Popular Vehicle"
+                className="w-full h-40 object-cover"
               />
-              <h4 className="font-bold text-gray-900 text-sm mb-1">Popular Vehicle</h4>
-              <p className="text-gray-500 text-[11px] mb-4">No.1 in Mid size segment. Price: 10.79 Lakhs</p>
-              <div className="text-xs text-gray-500 pt-3 border-t border-gray-100">
-                <p className="font-bold text-gray-700">AUTO BAZAR</p>
-                <p className="font-semibold text-[11px] mt-0.5">+91 90815 40775</p>
+              <div className="p-5">
+                <span
+                  className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full"
+                  style={{ backgroundColor: SEA_TINT, color: SEA }}
+                >
+                  Popular Vehicle
+                </span>
+                <h4 className="text-base font-extrabold text-slate-900 mt-2 font-display">
+                  Featured Performance
+                </h4>
+                <p className="text-xs text-slate-500 mt-1">
+                  Trusted listings and verified workshop support on Auto Bazar.
+                </p>
+                <div className="mt-4 pt-3 border-t border-slate-100">
+                  <p className="text-xs font-extrabold text-slate-900">AUTO BAZAR</p>
+                  <p className="text-xs font-semibold text-slate-600 mt-0.5">+91 90815 40775</p>
+                </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
-              <h4 className="font-bold text-gray-900 text-sm mb-4 capitalize">Popular {appliedCategory.toLowerCase()}s</h4>
+            <div className={`${card} p-5`}>
+              <h4 className="text-base font-extrabold text-slate-900 mb-4 font-display">
+                Popular Cars
+              </h4>
               <div className="space-y-3">
-                {popularVehicles.slice(0, 5).map((vehicle, index) => (
-                  <Link
-                    key={index}
-                    to="/vehicles"
-                    className="flex gap-3 p-2 rounded-xl hover:bg-gray-50 transition-colors group"
-                  >
+                {popularVehicles.map((vehicle, idx) => (
+                  <div key={idx} className="flex items-center gap-3 group cursor-pointer">
                     <SafeImage
                       src={vehicle.image}
-                      alt={vehicle.name}
                       fallbackSrc={VEHICLE_IMAGE_FALLBACK}
-                      className="h-12 w-14 rounded-lg object-cover shrink-0 transition-transform group-hover:scale-102"
+                      alt={vehicle.name}
+                      className="w-16 h-12 rounded-lg object-cover shrink-0"
                     />
-                    <div className="flex-1 min-w-0">
-                      <h5 className="font-bold text-xs text-gray-800 group-hover:text-primary-blue transition-colors truncate">
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-slate-800 group-hover:text-[#1E7FB0] truncate">
                         {vehicle.name}
-                      </h5>
-                      <p className="text-[11px] text-gray-500 mt-0.5">{vehicle.price}</p>
+                      </p>
+                      <p className="text-[11px] text-slate-500">{vehicle.price}</p>
                     </div>
-                  </Link>
+                  </div>
                 ))}
               </div>
-              <Link
-                to="/vehicles"
-                className="text-primary-blue font-bold hover:text-primary-red transition-colors inline-flex items-center gap-1.5 mt-4 text-xs"
-              >
-                View All Popular {appliedCategory}s <FaArrowRight className="text-[9px]" />
-              </Link>
             </div>
-          </div>
-
+          </aside>
         </div>
       </main>
 

@@ -6,8 +6,6 @@ import SafeImage from './ui/SafeImage'
 import ViewAllButton from './ui/ViewAllButton'
 import SectionHeading from './ui/SectionHeading'
 
-// Round Previous / Next button: far left and far right of the cards, centered vertically.
-// Hidden on phones (the cards swipe there) and shown from the sm size up.
 const sideBtn =
   'hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-primary-blue shadow-md transition-all duration-200 hover:border-primary-blue hover:bg-primary-blue hover:text-white sm:flex'
 
@@ -16,7 +14,6 @@ const CompareBikes = () => {
   const [currentIndex, setCurrentIndex] = useState(0)
   const sliderRef = useRef(null)
 
-  // The 3rd comparison of every category is new (sample data) - replace it with your real vehicles.
   const categoryData = {
     Bike: {
       title: 'Compare Bikes',
@@ -281,7 +278,6 @@ const CompareBikes = () => {
         </div>
       </div>
 
-      {/* Previous button on the far left, cards in the middle, Next button on the far right */}
       <div className="flex items-center gap-2 sm:gap-3">
         <button
           type="button"
@@ -300,8 +296,13 @@ const CompareBikes = () => {
             {currentData.comparisons.map((comparison, index) => (
               <div
                 key={index}
-                className="bg-white rounded-xl shadow-md border border-gray-100 p-4 sm:p-6 transition-all duration-300 hover:shadow-lg w-[78vw] sm:w-[380px] md:w-[420px] shrink-0"
+                className="group relative bg-white rounded-xl shadow-md border border-slate-200 p-4 sm:p-6 overflow-hidden transition-all duration-300 ease-out hover:-translate-y-1 hover:border-primary-blue/70 hover:shadow-xl w-[78vw] sm:w-[380px] md:w-[420px] lg:w-[calc((100%_-_3rem)/3)] shrink-0"
               >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-primary-blue via-sky-500 to-primary-red transition-transform duration-500 ease-out group-hover:scale-x-100"
+                />
+
                 <div className="flex items-center justify-between mb-4 sm:mb-6 relative">
                   <div className="flex-1 flex flex-col items-center text-center">
                     <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-lg mb-2 flex items-center justify-center overflow-hidden bg-gray-50 p-1">
