@@ -1,6 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
 import {
-  FaChevronRight,
   FaChevronDown,
   FaCarSide,
   FaMotorcycle,
@@ -15,6 +14,16 @@ import Footer from "../components/Footer";
 import SafeImage from "../components/ui/SafeImage";
 import { LOGO_IMAGE_FALLBACK, categorySvgFallback } from "../utils/images";
 
+const THEME = {
+  navy: "#0F294A",
+  navyDeep: "#091B33",
+  sea: "#1E7FB0",
+  seaDark: "#15638B",
+  seaLight: "#38A3D1",
+  seaTint: "#E6F3FA",
+  softBg: "#F4F9FD",
+};
+
 const NEW_LAUNCHES_DATA = {
   Car: [
     {
@@ -24,7 +33,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "SUV",
       badgeType: "NEW LAUNCH",
       price: "₹46.99 Lakh*",
-      image: "/img/tata.avif",
+      image: "/img/TAYRONCAR.webp",
       launchDate: "Feb 19, 2026",
       hasOffers: true,
       variants: 1,
@@ -36,7 +45,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "EV SUV",
       badgeType: "NEW LAUNCH",
       price: "₹15.99 - 20.01 Lakh*",
-      image: "/img/maruti.avif",
+      image: "/img/marutievitara.jpg",
       launchDate: "Feb 18, 2026",
       hasOffers: true,
       variants: 4,
@@ -48,7 +57,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "SUV",
       badgeType: "NEW LAUNCH",
       price: "₹5.65 - 8.94 Lakh*",
-      image: "/img/mg.png",
+      image: "/img/NISSANGRAVITE.avif",
       launchDate: "Feb 17, 2026",
       hasOffers: true,
       variants: 8,
@@ -60,7 +69,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "Luxury SUV",
       badgeType: "NEW VARIANT",
       price: "₹71.20 - 74.50 Lakh*",
-      image: "/img/tata.avif",
+      image: "/img/BMW.avif",
       launchDate: "Feb 16, 2026",
       hasOffers: true,
       variants: 1,
@@ -72,7 +81,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "SUV",
       badgeType: "NEW VARIANT",
       price: "₹23.33 - 37.82 Lakh*",
-      image: "/img/hyundai.avif",
+      image: "/img/jeep.avif",
       launchDate: "Feb 16, 2026",
       hasOffers: true,
       variants: 4,
@@ -84,7 +93,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "Hatchback",
       badgeType: "NEW VARIANT",
       price: "₹5.99 - 10.44 Lakh*",
-      image: "/img/hyundai.avif",
+      image: "/img/i20.avif",
       launchDate: "Feb 05, 2026",
       hasOffers: true,
       variants: 5,
@@ -98,7 +107,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "Sports",
       badgeType: "NEW LAUNCH",
       price: "₹1.35 - 1.45 Lakh*",
-      image: "/img/hero.avif",
+      image: "/img/heroxteam200.avif",
       launchDate: "Jan 15, 2026",
       hasOffers: true,
       variants: 2,
@@ -110,7 +119,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "Sports",
       badgeType: "NEW VARIANT",
       price: "₹1.40 - 1.50 Lakh*",
-      image: "/img/yamaha.avif",
+      image: "/img/pulser.avif",
       launchDate: "Jan 10, 2026",
       hasOffers: true,
       variants: 1,
@@ -122,7 +131,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "Commuter",
       badgeType: "NEW LAUNCH",
       price: "₹64,000 - 68,000*",
-      image: "/img/honda.avif",
+      image: "/img/hondashine.avif",
       launchDate: "Jan 08, 2026",
       hasOffers: true,
       variants: 2,
@@ -134,7 +143,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "Commuter",
       badgeType: "NEW LAUNCH",
       price: "₹70,000 - 78,000*",
-      image: "/img/hero.avif",
+      image: "/img/herospelander.webp",
       launchDate: "Jan 08, 2026",
       hasOffers: true,
       variants: 2,
@@ -146,7 +155,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "Commuter",
       badgeType: "NEW VARIANT",
       price: "₹80,000 - 95,000*",
-      image: "/img/honda.avif",
+      image: "/img/hondashine.avif",
       launchDate: "Jan 09, 2026",
       hasOffers: true,
       variants: 2,
@@ -158,7 +167,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "Cruiser",
       badgeType: "NEW LAUNCH",
       price: "₹1.50 - 1.75 Lakh*",
-      image: "/img/royal-enfield.avif",
+      image: "/img/hunter.jpg",
       launchDate: "Jan 22, 2026",
       hasOffers: true,
       variants: 3,
@@ -172,7 +181,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "Utility",
       badgeType: "NEW LAUNCH",
       price: "₹9.50 - 10.50 Lakh*",
-      image: "/img/Mahindra-Logo.png",
+      image: "/img/mahindratractor.webp",
       launchDate: "Jan 20, 2026",
       hasOffers: true,
       variants: 1,
@@ -184,7 +193,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "Utility",
       badgeType: "NEW LAUNCH",
       price: "₹11.50 - 12.50 Lakh*",
-      image: "/img/Mahindra-Logo.png",
+      image: "/img/johndeertractor.webp",
       launchDate: "Jan 15, 2026",
       hasOffers: true,
       variants: 1,
@@ -196,7 +205,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "Utility",
       badgeType: "NEW LAUNCH",
       price: "₹8.50 - 10.50 Lakh*",
-      image: "/img/Mahindra-Logo.png",
+      image: "/img/eicher480.webp",
       launchDate: "Jan 12, 2026",
       hasOffers: true,
       variants: 1,
@@ -208,7 +217,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "Heavy Duty",
       badgeType: "NEW VARIANT",
       price: "₹8.25 - 9.10 Lakh*",
-      image: "/img/Mahindra-Logo.png",
+      image: "/img/swaraj744.jpg",
       launchDate: "Jan 18, 2026",
       hasOffers: true,
       variants: 2,
@@ -220,7 +229,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "Utility",
       badgeType: "NEW LAUNCH",
       price: "₹8.90 - 9.85 Lakh*",
-      image: "/img/Mahindra-Logo.png",
+      image: "/img/sonalika.jpg",
       launchDate: "Jan 25, 2026",
       hasOffers: true,
       variants: 2,
@@ -232,7 +241,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "Compact",
       badgeType: "NEW VARIANT",
       price: "₹7.40 - 8.20 Lakh*",
-      image: "/img/Mahindra-Logo.png",
+      image: "/img/masseytractor.jpg",
       launchDate: "Feb 02, 2026",
       hasOffers: true,
       variants: 2,
@@ -246,7 +255,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "EV SUV",
       badgeType: "NEW LAUNCH",
       price: "₹1.33 - 1.48 Cr*",
-      image: "/img/tata.avif",
+      image: "/img/mercedesbenz.avif",
       launchDate: "Jan 14, 2026",
       hasOffers: true,
       variants: 2,
@@ -258,7 +267,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "EV Sedan",
       badgeType: "NEW LAUNCH",
       price: "₹5.59 - 6.49 Lakh*",
-      image: "/img/tata.avif",
+      image: "/img/tataxpressev.avif",
       launchDate: "Jan 23, 2026",
       hasOffers: true,
       variants: 2,
@@ -270,7 +279,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "EV SUV",
       badgeType: "NEW LAUNCH",
       price: "₹15.99 - 20.01 Lakh*",
-      image: "/img/maruti.avif",
+      image: "/img/marutievitaraa.jpg",
       launchDate: "Feb 18, 2026",
       hasOffers: true,
       variants: 4,
@@ -282,7 +291,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "EV SUV",
       badgeType: "NEW VARIANT",
       price: "₹13.50 - 15.50 Lakh*",
-      image: "/img/mg.png",
+      image: "/img/mgwinder.webp",
       launchDate: "Jan 28, 2026",
       hasOffers: true,
       variants: 3,
@@ -294,7 +303,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "EV SUV",
       badgeType: "NEW LAUNCH",
       price: "₹17.99 - 23.50 Lakh*",
-      image: "/img/hyundai.avif",
+      image: "/img/CREATAEV.jpg",
       launchDate: "Feb 04, 2026",
       hasOffers: true,
       variants: 4,
@@ -306,7 +315,7 @@ const NEW_LAUNCHES_DATA = {
       segment: "EV SUV",
       badgeType: "NEW VARIANT",
       price: "₹60.95 - 65.95 Lakh*",
-      image: "/img/kia.png",
+      image: "/img/kiaev6.jpg",
       launchDate: "Feb 11, 2026",
       hasOffers: true,
       variants: 2,
@@ -365,7 +374,14 @@ const CATEGORY_FILTERS = {
     launchMonths: ["January 2026", "December 2025", "November 2025"],
   },
   Tractor: {
-    brands: ["Mahindra", "John Deere", "Sonalika", "Swaraj", "Eicher", "Massey Ferguson"],
+    brands: [
+      "Mahindra",
+      "John Deere",
+      "Sonalika",
+      "Swaraj",
+      "Eicher",
+      "Massey Ferguson",
+    ],
     styles: ["Utility", "Compact", "Heavy Duty"],
     launchMonths: ["February 2026", "January 2026", "December 2025"],
   },
@@ -416,52 +432,179 @@ const POPULAR_BRANDS_BY_CATEGORY = {
 
 const TRENDING_BY_CATEGORY = {
   Car: [
-    { name: "Volkswagen Tayron R-Line", price: "₹46.90 Lakh*", rating: "4.8", image: "/img/tata.avif" },
-    { name: "Maruti e Vitara", price: "₹16.90 - 20.01 Lakh*", rating: "4.8", image: "/img/maruti.avif" },
-    { name: "Nissan Gravite", price: "₹5.65 - 8.94 Lakh*", rating: "4.9", image: "/img/mg.png" },
+    {
+      name: "Volkswagen Tayron R-Line",
+      price: "₹46.90 Lakh*",
+      rating: "4.8",
+      image: "/img/tata.avif",
+    },
+    {
+      name: "Maruti e Vitara",
+      price: "₹16.90 - 20.01 Lakh*",
+      rating: "4.8",
+      image: "/img/maruti.avif",
+    },
+    {
+      name: "Nissan Gravite",
+      price: "₹5.65 - 8.94 Lakh*",
+      rating: "4.9",
+      image: "/img/mg.png",
+    },
   ],
   Bike: [
-    { name: "Hero Xtreme 200R 2026", price: "₹1.35 - 1.45 Lakh*", rating: "4.7", image: "/img/hero.avif" },
-    { name: "Royal Enfield Hunter 350", price: "₹1.50 - 1.75 Lakh*", rating: "4.8", image: "/img/royal-enfield.avif" },
-    { name: "Honda Shine 125", price: "₹80,000 - 95,000*", rating: "4.7", image: "/img/honda.avif" },
+    {
+      name: "Hero Xtreme 200R 2026",
+      price: "₹1.35 - 1.45 Lakh*",
+      rating: "4.7",
+      image: "/img/hero.avif",
+    },
+    {
+      name: "Royal Enfield Hunter 350",
+      price: "₹1.50 - 1.75 Lakh*",
+      rating: "4.8",
+      image: "/img/royal-enfield.avif",
+    },
+    {
+      name: "Honda Shine 125",
+      price: "₹80,000 - 95,000*",
+      rating: "4.7",
+      image: "/img/honda.avif",
+    },
   ],
   Tractor: [
-    { name: "Mahindra 575 DI Pro", price: "₹9.50 - 10.50 Lakh*", rating: "4.8", image: "/img/Mahindra-Logo.png" },
-    { name: "John Deere 5310", price: "₹11.50 - 12.50 Lakh*", rating: "4.7", image: "/img/Mahindra-Logo.png" },
-    { name: "Swaraj 744 FE", price: "₹8.25 - 9.10 Lakh*", rating: "4.6", image: "/img/Mahindra-Logo.png" },
+    {
+      name: "Mahindra 575 DI Pro",
+      price: "₹9.50 - 10.50 Lakh*",
+      rating: "4.8",
+      image: "/img/Mahindra-Logo.png",
+    },
+    {
+      name: "John Deere 5310",
+      price: "₹11.50 - 12.50 Lakh*",
+      rating: "4.7",
+      image: "/img/Mahindra-Logo.png",
+    },
+    {
+      name: "Swaraj 744 FE",
+      price: "₹8.25 - 9.10 Lakh*",
+      rating: "4.6",
+      image: "/img/Mahindra-Logo.png",
+    },
   ],
   EV: [
-    { name: "Maruti e Vitara", price: "₹15.99 - 20.01 Lakh*", rating: "4.8", image: "/img/maruti.avif" },
-    { name: "MG Windsor EV", price: "₹13.50 - 15.50 Lakh*", rating: "4.7", image: "/img/mg.png" },
-    { name: "Hyundai Creta Electric", price: "₹17.99 - 23.50 Lakh*", rating: "4.8", image: "/img/hyundai.avif" },
+    {
+      name: "Maruti e Vitara",
+      price: "₹15.99 - 20.01 Lakh*",
+      rating: "4.8",
+      image: "/img/maruti.avif",
+    },
+    {
+      name: "MG Windsor EV",
+      price: "₹13.50 - 15.50 Lakh*",
+      rating: "4.7",
+      image: "/img/mg.png",
+    },
+    {
+      name: "Hyundai Creta Electric",
+      price: "₹17.99 - 23.50 Lakh*",
+      rating: "4.8",
+      image: "/img/hyundai.avif",
+    },
   ],
 };
 
 const UPCOMING_BY_CATEGORY = {
   Car: [
-    { name: "Tata Punch EV Facelift", meta: "1 Variant • Expected Feb 20, 2026", price: "₹12.00 - 15.00 Lakh*", image: "/img/tata.avif" },
-    { name: "Toyota Urban Cruiser EBELLA", meta: "2 Variants • Expected Feb 28, 2026", price: "₹18.00 - 21.00 Lakh*", image: "/img/maruti.avif" },
-    { name: "Mercedes-Benz V-Class", meta: "1 Variant • Expected Mar 04, 2026", price: "₹1.00 Cr*", image: "/img/hyundai.avif" },
+    {
+      name: "Tata Punch EV Facelift",
+      meta: "1 Variant • Expected Feb 20, 2026",
+      price: "₹12.00 - 15.00 Lakh*",
+      image: "/img/tata.avif",
+    },
+    {
+      name: "Toyota Urban Cruiser EBELLA",
+      meta: "2 Variants • Expected Feb 28, 2026",
+      price: "₹18.00 - 21.00 Lakh*",
+      image: "/img/maruti.avif",
+    },
+    {
+      name: "Mercedes-Benz V-Class",
+      meta: "1 Variant • Expected Mar 04, 2026",
+      price: "₹1.00 Cr*",
+      image: "/img/hyundai.avif",
+    },
   ],
   Bike: [
-    { name: "Hero Karizma XMR 210", meta: "1 Variant • Expected Mar 2026", price: "₹1.70 Lakh*", image: "/img/hero.avif" },
-    { name: "Bajaj Pulsar 400", meta: "2 Variants • Expected Apr 2026", price: "₹2.50 Lakh*", image: "/img/yamaha.avif" },
-    { name: "TVS Apache RTX 310", meta: "1 Variant • Expected May 2026", price: "₹2.60 Lakh*", image: "/img/royal-enfield.avif" },
+    {
+      name: "Hero Karizma XMR 210",
+      meta: "1 Variant • Expected Mar 2026",
+      price: "₹1.70 Lakh*",
+      image: "/img/hero.avif",
+    },
+    {
+      name: "Bajaj Pulsar 400",
+      meta: "2 Variants • Expected Apr 2026",
+      price: "₹2.50 Lakh*",
+      image: "/img/yamaha.avif",
+    },
+    {
+      name: "TVS Apache RTX 310",
+      meta: "1 Variant • Expected May 2026",
+      price: "₹2.60 Lakh*",
+      image: "/img/royal-enfield.avif",
+    },
   ],
   Tractor: [
-    { name: "Mahindra 6050 DI", meta: "1 Variant • Expected Mar 2026", price: "₹12.00 Lakh*", image: "/img/Mahindra-Logo.png" },
-    { name: "John Deere 5405 GearPro", meta: "2 Variants • Expected Apr 2026", price: "₹13.50 Lakh*", image: "/img/Mahindra-Logo.png" },
-    { name: "Sonalika Sikander RX 60", meta: "1 Variant • Expected May 2026", price: "₹10.80 Lakh*", image: "/img/Mahindra-Logo.png" },
+    {
+      name: "Mahindra 6050 DI",
+      meta: "1 Variant • Expected Mar 2026",
+      price: "₹12.00 Lakh*",
+      image: "/img/Mahindra-Logo.png",
+    },
+    {
+      name: "John Deere 5405 GearPro",
+      meta: "2 Variants • Expected Apr 2026",
+      price: "₹13.50 Lakh*",
+      image: "/img/Mahindra-Logo.png",
+    },
+    {
+      name: "Sonalika Sikander RX 60",
+      meta: "1 Variant • Expected May 2026",
+      price: "₹10.80 Lakh*",
+      image: "/img/Mahindra-Logo.png",
+    },
   ],
   EV: [
-    { name: "Tata Punch EV Facelift", meta: "2 Variants • Expected Feb 20, 2026", price: "₹12.00 - 15.00 Lakh*", image: "/img/tata.avif" },
-    { name: "Hyundai Creta EV Long Range", meta: "2 Variants • Expected Mar 2026", price: "₹22.00 - 25.00 Lakh*", image: "/img/hyundai.avif" },
-    { name: "Mahindra BE 6 Pack Three", meta: "2 Variants • Expected Mar 2026", price: "₹26.90 Lakh*", image: "/img/mg.png" },
+    {
+      name: "Tata Punch EV Facelift",
+      meta: "2 Variants • Expected Feb 20, 2026",
+      price: "₹12.00 - 15.00 Lakh*",
+      image: "/img/tata.avif",
+    },
+    {
+      name: "Hyundai Creta EV Long Range",
+      meta: "2 Variants • Expected Mar 2026",
+      price: "₹22.00 - 25.00 Lakh*",
+      image: "/img/hyundai.avif",
+    },
+    {
+      name: "Mahindra BE 6 Pack Three",
+      meta: "2 Variants • Expected Mar 2026",
+      price: "₹26.90 Lakh*",
+      image: "/img/mg.png",
+    },
   ],
 };
 
 const BUDGET_CHIPS_BY_CATEGORY = {
-  Car: ["Under ₹5 Lakh", "₹5 - 10 Lakh", "₹10 - 15 Lakh", "₹15 - 20 Lakh", "₹20 - 35 Lakh", "Above ₹35 Lakh"],
+  Car: [
+    "Under ₹5 Lakh",
+    "₹5 - 10 Lakh",
+    "₹10 - 15 Lakh",
+    "₹15 - 20 Lakh",
+    "₹20 - 35 Lakh",
+    "Above ₹35 Lakh",
+  ],
   Bike: ["Under ₹75K", "₹75K - 1 Lakh", "₹1 - 1.5 Lakh", "₹1.5 - 2 Lakh", "Above ₹2 Lakh"],
   Tractor: ["Under ₹8 Lakh", "₹8 - 10 Lakh", "₹10 - 12 Lakh", "Above ₹12 Lakh"],
   EV: ["Under ₹10 Lakh", "₹10 - 15 Lakh", "₹15 - 25 Lakh", "₹25 - 60 Lakh", "Above ₹60 Lakh"],
@@ -529,7 +672,7 @@ export default function NewLaunches() {
   const [selectedMonth, setSelectedMonth] = useState("");
   const [selectedBudget, setSelectedBudget] = useState("");
   const [compareIds, setCompareIds] = useState([]);
-  const [expandedFaq, setExpandedFaq] = useState(0);
+  const [expandedFaq, setExpandedFaq] = useState(null);
 
   const allVehicles = NEW_LAUNCHES_DATA[activeCategory] || [];
 
@@ -558,7 +701,7 @@ export default function NewLaunches() {
     setSelectedMonth("");
     setSelectedBudget("");
     setCompareIds([]);
-    setExpandedFaq(0);
+    setExpandedFaq(null);
   }, [activeCategory]);
 
   const toggleCompare = (id) => {
@@ -579,40 +722,65 @@ export default function NewLaunches() {
   const hasFilters = Boolean(selectedBrand || selectedStyle || selectedMonth);
 
   return (
-    <div className="min-h-screen bg-[#f4f7fb] text-slate-900">
+    <div
+      className="min-h-screen text-slate-900"
+      style={{ backgroundColor: THEME.softBg }}
+    >
       <Header />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-7">
-        {/* TOP HEADING & CATEGORY PILLS */}
-        <section className="mb-5">
-          <h1 className="text-2xl md:text-3xl font-bold text-[#0f172a] tracking-tight">
-            New Launches 2026
-          </h1>
-          <p className="text-xs md:text-sm text-slate-500 mt-1">
-            Explore newly launched cars, bikes, tractors, and EVs in India
-          </p>
+      <main className="container mx-auto px-4 py-6 md:py-10 max-w-[1400px]">
+        {/* TOP HEADER BANNER & CATEGORY PILLS */}
+        <section
+          className="mb-6 rounded-2xl p-5 sm:p-6 border border-[#0F294A] shadow-sm text-white"
+          style={{
+            background: `linear-gradient(125deg, ${THEME.navyDeep} 0%, ${THEME.navy} 55%, ${THEME.sea} 100%)`,
+          }}
+        >
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span
+                className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1.5"
+                style={{ backgroundColor: "rgba(255,255,255,0.16)", color: "#E6F3FA" }}
+              >
+                Auto Bazar • 2026 Lineup
+              </span>
+              <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white">
+                New Launches 2026
+              </h1>
+              <p className="text-xs md:text-sm text-sky-100 mt-1">
+                Explore newly launched cars, bikes, tractors, and EVs in India
+              </p>
+            </div>
 
-          <div className="flex items-center gap-2.5 mt-4 overflow-x-auto pb-1 scrollbar-hide">
+            <div
+              className="self-start md:self-auto px-3.5 py-2 rounded-xl border border-white/15 text-xs font-bold"
+              style={{ backgroundColor: "rgba(255,255,255,0.10)" }}
+            >
+              {vehicles.length} {CATEGORY_LABELS[activeCategory]} Listed
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2.5 mt-5 pt-4 border-t border-white/15 overflow-x-auto pb-1 scrollbar-hide">
             {CATEGORIES.map((cat) => {
               const Icon =
                 cat === "Car"
                   ? FaCarSide
                   : cat === "Bike"
-                  ? FaMotorcycle
-                  : cat === "Tractor"
-                  ? FaTractor
-                  : FaBolt;
+                    ? FaMotorcycle
+                    : cat === "Tractor"
+                      ? FaTractor
+                      : FaBolt;
               const isSelected = activeCategory === cat;
               return (
                 <button
                   type="button"
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs md:text-sm font-semibold border transition whitespace-nowrap ${
-                    isSelected
-                      ? "bg-[#0f172a] text-white border-[#0f172a] shadow-xs"
-                      : "bg-white text-slate-700 border-slate-200 hover:border-[#1e3a8a] hover:text-[#1e3a8a]"
-                  }`}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs md:text-sm font-bold border transition whitespace-nowrap ${isSelected
+                    ? "bg-white border-white shadow-xs"
+                    : "bg-white/10 text-white border-white/20 hover:bg-white/20"
+                    }`}
+                  style={isSelected ? { color: THEME.navy } : undefined}
                 >
                   <Icon className="text-xs" />
                   <span>{CATEGORY_LABELS[cat]}</span>
@@ -622,14 +790,17 @@ export default function NewLaunches() {
           </div>
         </section>
 
-        {/* NAVY BLUE HORIZONTAL FILTER BAR */}
-        <section className="mb-6 bg-[#172554] rounded-xl p-3 shadow-xs border border-[#0f172a]">
+        {/* NAVY + SEA BLUE HORIZONTAL FILTER BAR */}
+        <section
+          className="mb-6 rounded-2xl p-3.5 shadow-sm border border-[#0F294A]"
+          style={{ backgroundColor: THEME.navy }}
+        >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center">
             <div className="lg:col-span-3">
               <select
                 value={selectedBrand}
                 onChange={(e) => setSelectedBrand(e.target.value)}
-                className="w-full bg-white text-slate-800 text-xs md:text-sm font-medium rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="w-full bg-white text-slate-800 text-xs md:text-sm font-semibold rounded-xl px-3 py-2.5 border border-transparent focus:outline-none focus:ring-2 focus:ring-[#38A3D1]"
               >
                 <option value="">Select Brand</option>
                 {filters.brands.map((brand) => (
@@ -644,7 +815,7 @@ export default function NewLaunches() {
               <select
                 value={selectedStyle}
                 onChange={(e) => setSelectedStyle(e.target.value)}
-                className="w-full bg-white text-slate-800 text-xs md:text-sm font-medium rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="w-full bg-white text-slate-800 text-xs md:text-sm font-semibold rounded-xl px-3 py-2.5 border border-transparent focus:outline-none focus:ring-2 focus:ring-[#38A3D1]"
               >
                 <option value="">Select Body Style</option>
                 {filters.styles.map((style) => (
@@ -659,7 +830,7 @@ export default function NewLaunches() {
               <select
                 value={selectedMonth}
                 onChange={(e) => setSelectedMonth(e.target.value)}
-                className="w-full bg-white text-slate-800 text-xs md:text-sm font-medium rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="w-full bg-white text-slate-800 text-xs md:text-sm font-semibold rounded-xl px-3 py-2.5 border border-transparent focus:outline-none focus:ring-2 focus:ring-[#38A3D1]"
               >
                 <option value="">Select Launch Month</option>
                 {filters.launchMonths.map((month) => (
@@ -673,7 +844,8 @@ export default function NewLaunches() {
             <div className="lg:col-span-3 flex gap-2">
               <button
                 type="button"
-                className="flex-1 bg-red-600 hover:bg-red-700 text-white text-xs md:text-sm font-semibold py-2.5 px-4 rounded-lg inline-flex items-center justify-center gap-1.5 transition"
+                className="flex-1 text-white text-xs md:text-sm font-bold py-2.5 px-4 rounded-xl inline-flex items-center justify-center gap-1.5 transition hover:brightness-110 shadow-2xs"
+                style={{ backgroundColor: THEME.sea }}
               >
                 <span>Search Vehicles</span>
                 <FaArrowRight className="text-[11px]" />
@@ -682,7 +854,7 @@ export default function NewLaunches() {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-2.5 rounded-lg transition"
+                  className="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-2.5 rounded-xl transition"
                 >
                   Reset
                 </button>
@@ -691,125 +863,116 @@ export default function NewLaunches() {
           </div>
         </section>
 
-        {/* MAIN 3-COLUMN GRID + NAVY SIDEBAR */}
+        {/* MAIN GRID + SIDEBAR */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* LEFT (8 cols): 3-COLUMN VEHICLE CARDS GRID */}
+          {/* LEFT (8 cols): VEHICLE CARDS GRID */}
           <div className="lg:col-span-8">
-            {compareIds.length > 0 && (
-              <div className="mb-4 bg-[#0f172a] text-white px-4 py-2.5 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="font-semibold">
-                  Selected for Comparison: <strong>{compareIds.length}/3</strong>
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setCompareIds([])}
-                  className="text-blue-300 hover:underline font-medium"
-                >
-                  Clear Selection
-                </button>
-              </div>
-            )}
-
-            {vehicles.length === 0 ? (
-              <div className="bg-white rounded-xl border border-slate-200 p-10 text-center">
-                <p className="text-sm font-bold text-slate-800 mb-1">
-                  No vehicles match your selected filter
-                </p>
-                <p className="text-xs text-slate-500 mb-4">
-                  Reset filters to view all 6 launches in this category.
-                </p>
-                <button
-                  type="button"
-                  onClick={resetFilters}
-                  className="bg-[#172554] text-white text-xs font-semibold px-4 py-2 rounded-lg"
-                >
-                  Reset Filters
-                </button>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-                {vehicles.map((vehicle) => {
-                  const isChecked = compareIds.includes(vehicle.id);
-                  return (
-                    <div
-                      key={vehicle.id}
-                      className="bg-white rounded-xl border border-slate-200/90 hover:border-[#1e3a8a] shadow-2xs hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group"
-                    >
-                      <div className="p-3.5">
-                        {/* Top Badges Row */}
-                        <div className="flex items-center gap-1.5 mb-2.5">
-                          <span className="bg-[#0f172a] text-white text-[10px] font-bold px-2 py-0.5 rounded">
-                            {vehicle.badgeType}
-                          </span>
-                          <span className="bg-blue-50 text-[#1e3a8a] border border-blue-100 text-[10px] font-bold px-2 py-0.5 rounded">
-                            {vehicle.segment}
-                          </span>
-                        </div>
-
-                        {/* Vehicle Image */}
-                        <div className="h-32 bg-gradient-to-b from-slate-50 to-slate-100/80 rounded-lg flex items-center justify-center p-2 mb-3 overflow-hidden">
-                          <SafeImage
-                            src={vehicle.image}
-                            alt={vehicle.name}
-                            fallbackSrc={categorySvgFallback(activeCategory)}
-                            className="max-h-24 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-                          />
-                        </div>
-
-                        {/* Title, Price, Meta */}
-                        <h2 className="text-sm font-bold text-slate-900 truncate group-hover:text-[#1e3a8a] transition">
-                          {vehicle.name}
-                        </h2>
-                        <p className="text-sm font-bold text-red-600 mt-0.5">
-                          {vehicle.price}
-                        </p>
-                        <p className="text-[11px] text-slate-400 mt-1 truncate">
-                          {vehicle.variants} Variant{vehicle.variants > 1 ? "s" : ""} • Launched: {vehicle.launchDate}
-                        </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+              {vehicles.map((vehicle) => {
+                const isChecked = compareIds.includes(vehicle.id);
+                return (
+                  <div
+                    key={vehicle.id}
+                    className="bg-white rounded-2xl border border-slate-200 hover:border-[#1E7FB0] shadow-2xs hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group"
+                  >
+                    <div className="p-3.5">
+                      <div className="flex items-center gap-1.5 mb-2.5">
+                        <span
+                          className="text-white text-[10px] font-bold px-2 py-0.5 rounded"
+                          style={{ backgroundColor: THEME.navy }}
+                        >
+                          {vehicle.badgeType}
+                        </span>
+                        <span
+                          className="text-[10px] font-bold px-2 py-0.5 rounded"
+                          style={{
+                            backgroundColor: THEME.seaTint,
+                            color: THEME.seaDark,
+                          }}
+                        >
+                          {vehicle.segment}
+                        </span>
                       </div>
 
-                      {/* Card Footer: Compare + Red & Outline Buttons */}
-                      <div className="px-3.5 pb-3.5 pt-2 border-t border-slate-100">
-                        <label className="flex items-center gap-1.5 text-[11px] text-slate-600 font-medium mb-2.5 cursor-pointer select-none">
-                          <input
-                            type="checkbox"
-                            checked={isChecked}
-                            onChange={() => toggleCompare(vehicle.id)}
-                            className="rounded border-slate-300 text-[#1e3a8a] focus:ring-[#1e3a8a]"
-                          />
-                          <span>Compare</span>
-                        </label>
+                      <div className="h-36 sm:h-40 w-full rounded-xl mb-3 overflow-hidden border border-slate-200/70 bg-slate-100">
+                        <SafeImage
+                          src={vehicle.image}
+                          alt={vehicle.name}
+                          fallbackSrc={categorySvgFallback(activeCategory)}
+                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
 
-                        <div className="flex items-center gap-1.5">
-                          <button
-                            type="button"
-                            className="flex-1 bg-red-600 hover:bg-red-700 text-white text-[11px] font-semibold py-1.5 px-2 rounded transition text-center"
-                          >
-                            View Offers
-                          </button>
-                          <Link
-                            to="/vehicles/popular"
-                            className="flex-1 border border-slate-300 hover:border-[#1e3a8a] text-slate-700 hover:text-[#1e3a8a] text-[11px] font-semibold py-1.5 px-2 rounded transition text-center"
-                          >
-                            On-Road Price
-                          </Link>
-                        </div>
+                      <h2
+                        className="text-sm font-extrabold truncate group-hover:text-[#1E7FB0] transition"
+                        style={{ color: THEME.navy }}
+                      >
+                        {vehicle.name}
+                      </h2>
+                      <p
+                        className="text-sm font-extrabold mt-0.5"
+                        style={{ color: THEME.seaDark }}
+                      >
+                        {vehicle.price}
+                      </p>
+                      <p className="text-[11px] text-slate-400 mt-1 truncate">
+                        {vehicle.variants} Variant
+                        {vehicle.variants > 1 ? "s" : ""} • Launched:{" "}
+                        {vehicle.launchDate}
+                      </p>
+                    </div>
+
+                    <div className="px-3.5 pb-3.5 pt-2.5 border-t border-slate-100">
+                      <label className="flex items-center gap-1.5 text-[11px] text-slate-600 font-medium mb-2.5 cursor-pointer select-none">
+                        <input
+                          type="checkbox"
+                          checked={isChecked}
+                          onChange={() => toggleCompare(vehicle.id)}
+                          className="rounded border-slate-300"
+                          style={{ accentColor: THEME.sea }}
+                        />
+                        <span>Compare</span>
+                      </label>
+
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          className="flex-1 text-white text-[11px] font-bold py-1.5 px-2 rounded-lg transition text-center whitespace-nowrap shrink-0 hover:brightness-105"
+                          style={{ backgroundColor: THEME.sea }}
+                        >
+                          View Offers
+                        </button>
+                        <Link
+                          to="/vehicles/popular"
+                          className="flex-1 border border-slate-300 hover:border-[#1E7FB0] hover:bg-[#E6F3FA]/50 text-slate-700 hover:text-[#1E7FB0] text-[11px] font-bold py-1.5 px-2 rounded-lg transition text-center whitespace-nowrap shrink-0"
+                        >
+                          On-Road Price
+                        </Link>
                       </div>
                     </div>
-                  );
-                })}
-              </div>
-            )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
-          {/* RIGHT (4 cols): NAVY HEADER SIDEBAR CARDS */}
+          {/* RIGHT (4 cols): NAVY + SEA BLUE SIDEBAR CARDS */}
           <aside className="lg:col-span-4 space-y-5">
             {/* Popular Brands */}
-            <div className="bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden">
-              <div className="bg-[#172554] text-white px-4 py-2.5">
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+              <div
+                className="text-white px-4 py-3 flex items-center justify-between"
+                style={{ backgroundColor: THEME.navy }}
+              >
                 <h3 className="text-xs font-bold uppercase tracking-wider">
                   Popular Brands
                 </h3>
+                <span
+                  className="text-[10px] font-bold px-2 py-0.5 rounded-full"
+                  style={{ backgroundColor: "rgba(255,255,255,0.14)", color: "#E6F3FA" }}
+                >
+                  {activeCategory}
+                </span>
               </div>
               <div className="p-3.5">
                 <div className="grid grid-cols-3 gap-2">
@@ -817,7 +980,8 @@ export default function NewLaunches() {
                     <Link
                       key={brand.name}
                       to={`/vehicles?type=${activeCategory}&brand=${brand.name}`}
-                      className="border border-slate-200/80 hover:border-[#1e3a8a] rounded-lg p-2 flex flex-col items-center justify-center bg-slate-50/40 hover:bg-blue-50/40 transition"
+                      className="border border-slate-200 hover:border-[#1E7FB0] rounded-xl p-2 flex flex-col items-center justify-center hover:bg-[#E6F3FA]/50 transition"
+                      style={{ backgroundColor: THEME.softBg }}
                     >
                       <div className="w-9 h-7 flex items-center justify-center">
                         <SafeImage
@@ -827,7 +991,10 @@ export default function NewLaunches() {
                           className="max-h-full max-w-full object-contain"
                         />
                       </div>
-                      <span className="text-[10px] font-semibold text-slate-700 mt-1 truncate w-full text-center">
+                      <span
+                        className="text-[10px] font-bold mt-1 truncate w-full text-center"
+                        style={{ color: THEME.navy }}
+                      >
                         {brand.name}
                       </span>
                     </Link>
@@ -837,8 +1004,11 @@ export default function NewLaunches() {
             </div>
 
             {/* Trending Popular Vehicles */}
-            <div className="bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden">
-              <div className="bg-[#172554] text-white px-4 py-2.5">
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+              <div
+                className="text-white px-4 py-3"
+                style={{ backgroundColor: THEME.navy }}
+              >
                 <h3 className="text-xs font-bold uppercase tracking-wider">
                   Trending Popular {activeCategory}s
                 </h3>
@@ -849,7 +1019,10 @@ export default function NewLaunches() {
                     key={item.name}
                     className="py-2.5 first:pt-0 last:pb-0 flex items-center gap-3"
                   >
-                    <div className="w-16 h-11 bg-slate-100 rounded-md flex items-center justify-center p-1 shrink-0">
+                    <div
+                      className="w-16 h-11 rounded-lg flex items-center justify-center p-1 shrink-0 border border-slate-200/70"
+                      style={{ backgroundColor: THEME.softBg }}
+                    >
                       <SafeImage
                         src={item.image}
                         alt={item.name}
@@ -858,14 +1031,20 @@ export default function NewLaunches() {
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-bold text-slate-900 truncate">
+                      <p
+                        className="text-xs font-extrabold truncate"
+                        style={{ color: THEME.navy }}
+                      >
                         {item.name}
                       </p>
-                      <p className="text-xs font-bold text-red-600">
+                      <p
+                        className="text-xs font-bold"
+                        style={{ color: THEME.seaDark }}
+                      >
                         {item.price}
                       </p>
                       <p className="text-[10px] text-slate-500 flex items-center gap-1 mt-0.5">
-                        <FaStar className="text-amber-400" />
+                        <FaStar style={{ color: THEME.sea }} />
                         <span>{item.rating} rating</span>
                       </p>
                     </div>
@@ -874,11 +1053,14 @@ export default function NewLaunches() {
               </div>
             </div>
 
-            {/* Upcoming Launches */}
-            <div className="bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden">
-              <div className="bg-[#172554] text-white px-4 py-2.5">
+            {/* Upcoming Vehicles */}
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+              <div
+                className="text-white px-4 py-3"
+                style={{ backgroundColor: THEME.navy }}
+              >
                 <h3 className="text-xs font-bold uppercase tracking-wider">
-                  Upcoming Launches
+                  Upcoming {activeCategory}s
                 </h3>
               </div>
               <div className="p-3.5 divide-y divide-slate-100">
@@ -887,7 +1069,10 @@ export default function NewLaunches() {
                     key={item.name}
                     className="py-2.5 first:pt-0 last:pb-0 flex items-center gap-3"
                   >
-                    <div className="w-16 h-11 bg-slate-100 rounded-md flex items-center justify-center p-1 shrink-0">
+                    <div
+                      className="w-16 h-11 rounded-lg flex items-center justify-center p-1 shrink-0 border border-slate-200/70"
+                      style={{ backgroundColor: THEME.softBg }}
+                    >
                       <SafeImage
                         src={item.image}
                         alt={item.name}
@@ -896,13 +1081,19 @@ export default function NewLaunches() {
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-bold text-slate-900 truncate">
+                      <p
+                        className="text-xs font-extrabold truncate"
+                        style={{ color: THEME.navy }}
+                      >
                         {item.name}
                       </p>
-                      <p className="text-[11px] font-semibold text-red-600">
+                      <p
+                        className="text-xs font-bold"
+                        style={{ color: THEME.seaDark }}
+                      >
                         {item.price}
                       </p>
-                      <p className="text-[10px] text-slate-400 truncate">
+                      <p className="text-[10px] text-slate-400 truncate mt-0.5">
                         {item.meta}
                       </p>
                     </div>
@@ -913,15 +1104,19 @@ export default function NewLaunches() {
           </aside>
         </div>
 
-        {/* BOTTOM BUDGET FILTER + FAQs */}
-        <section className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200/90 shadow-2xs p-5">
-            <h3 className="text-sm font-bold text-[#0f172a] mb-3">
-              Find {activeCategory}s by Budget
+        {/* COLUMN LAYOUT: BUDGET + FAQs DROPDOWN (Same FAQ behavior: closed by default, opens on click) */}
+        <section className="mt-8 space-y-6">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+            <h3
+              className="text-base sm:text-lg font-extrabold mb-4"
+              style={{ color: THEME.navy }}
+            >
+              Find {CATEGORY_LABELS[activeCategory]} by Budget
             </h3>
-            <div className="flex flex-wrap gap-2">
+
+            <div className="flex flex-wrap gap-2.5">
               {budgetChips.map((chip) => {
-                const activeChip = selectedBudget === chip;
+                const isSelected = selectedBudget === chip;
                 return (
                   <button
                     type="button"
@@ -929,11 +1124,15 @@ export default function NewLaunches() {
                     onClick={() =>
                       setSelectedBudget((prev) => (prev === chip ? "" : chip))
                     }
-                    className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
-                      activeChip
-                        ? "bg-[#172554] text-white border-[#172554]"
-                        : "bg-slate-50 text-slate-700 border-slate-200 hover:border-[#1e3a8a]"
-                    }`}
+                    className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${isSelected
+                        ? "text-white border-transparent shadow-2xs"
+                        : "border-slate-200 hover:border-[#1E7FB0] hover:text-[#1E7FB0]"
+                      }`}
+                    style={
+                      isSelected
+                        ? { backgroundColor: THEME.sea }
+                        : { backgroundColor: THEME.softBg, color: THEME.navy }
+                    }
                   >
                     {chip}
                   </button>
@@ -942,37 +1141,50 @@ export default function NewLaunches() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200/90 shadow-2xs p-5">
-            <h3 className="text-sm font-bold text-[#0f172a] mb-3">
-              Frequently Asked Questions (FAQs)
-            </h3>
-            <div className="divide-y divide-slate-100">
-              {faqs.map((faq, idx) => {
-                const isOpen = expandedFaq === idx;
-                return (
-                  <div key={idx} className="py-2.5 first:pt-0 last:pb-0">
-                    <button
-                      type="button"
-                      onClick={() => setExpandedFaq(isOpen ? null : idx)}
-                      className="w-full flex items-center justify-between gap-3 text-left text-xs md:text-sm font-semibold text-slate-800 hover:text-[#1e3a8a]"
-                    >
-                      <span>{faq.q}</span>
-                      <FaChevronDown
-                        className={`text-[11px] text-slate-400 shrink-0 transition-transform ${
-                          isOpen ? "rotate-180 text-[#1e3a8a]" : ""
-                        }`}
-                      />
-                    </button>
-                    {isOpen && (
-                      <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
-                        {faq.a}
-                      </p>
-                    )}
-                  </div>
-                );
-              })}
+          {faqs.length > 0 && (
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+              <h3
+                className="text-base sm:text-lg font-extrabold mb-4"
+                style={{ color: THEME.navy }}
+              >
+                Frequently Asked Questions (FAQs)
+              </h3>
+
+              <div className="divide-y divide-slate-200 border-t border-b border-slate-200">
+                {faqs.map((faq, idx) => {
+                  const isOpen = expandedFaq === idx;
+                  return (
+                    <div key={idx} className="py-3.5">
+                      <button
+                        type="button"
+                        onClick={() => setExpandedFaq(isOpen ? null : idx)}
+                        aria-expanded={isOpen}
+                        className="w-full flex items-center justify-between gap-4 text-left"
+                      >
+                        <span
+                          className="text-xs sm:text-sm font-bold leading-snug transition-colors"
+                          style={{ color: isOpen ? THEME.sea : THEME.navy }}
+                        >
+                          {faq.q}
+                        </span>
+                        <FaChevronDown
+                          className={`text-xs shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : ""
+                            }`}
+                          style={{ color: isOpen ? THEME.sea : THEME.navy }}
+                        />
+                      </button>
+
+                      {isOpen && (
+                        <div className="mt-2.5 pr-6 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                          {faq.a}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          )}
         </section>
       </main>
 
