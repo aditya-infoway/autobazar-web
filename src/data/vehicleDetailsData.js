@@ -1,0 +1,836 @@
+// src/data/vehicleDetailsData.js
+
+const DEFAULT_VEHICLE_DETAIL = {
+  name: 'Kia Sonet',
+  brand: 'Kia',
+  price: '₹ 7.99 - 15.69 Lakh',
+  year: '2024',
+  rating: 4.4,
+  fuelType: 'Petrol',
+  transmission: 'Manual',
+  mileage: '18.4 kmpl',
+  engine: '1.2L Petrol',
+  seating: '5 Seater',
+  images: [
+    '/img/KIASONETT.jpg',
+    '/img/KIASONETT.jpg',
+    '/img/KIASONETT.jpg',
+  ],
+  features: [
+    '10.25-inch Dual Screen Display',
+    '6 Airbags Standard',
+    'ABS with EBD',
+    'Rear Parking Camera',
+    'LED Headlamps with DRLs',
+    'Alloy Wheels',
+  ],
+  variants: [
+    { name: 'HTE', price: '₹ 7.99 Lakh', features: ['6 Airbags', 'Manual AC'] },
+    { name: 'HTK', price: '₹ 8.79 Lakh', features: ['8-inch Touchscreen', 'Steering Controls'] },
+    { name: 'HTX', price: '₹ 10.99 Lakh', features: ['Electric Sunroof', 'Rear Camera'] },
+    { name: 'GTX+', price: '₹ 15.69 Lakh', features: ['ADAS', 'Ventilated Seats'] },
+  ],
+  specifications: {
+    'Engine & Transmission': {
+      'Engine Type': 'Smartstream G1.2',
+      Displacement: '1197 cc',
+      'Max Power': '82 bhp @ 6000 rpm',
+      'Max Torque': '115 Nm @ 4200 rpm',
+      Transmission: '5-Speed Manual',
+      'Fuel Type': 'Petrol',
+    },
+    'Dimensions & Weight': {
+      Length: '3995 mm',
+      Width: '1790 mm',
+      Height: '1642 mm',
+      Wheelbase: '2500 mm',
+      'Ground Clearance': '205 mm',
+      'Boot Space': '385 L',
+    },
+    'Fuel & Performance': {
+      Mileage: '18.4 kmpl',
+      'Fuel Tank Capacity': '45 L',
+      'Emission Norm': 'BS6 Phase 2',
+    },
+  },
+}
+
+export const VEHICLE_DETAILS_BY_SLUG = {
+  // ---------------- CARS ----------------
+  'hyundai-venue': {
+    name: 'Hyundai Venue',
+    brand: 'Hyundai',
+    price: '₹ 7.94 - 13.48 Lakh',
+    year: '2024',
+    rating: 4.4,
+    fuelType: 'Petrol',
+    transmission: 'Manual',
+    mileage: '18.2 kmpl',
+    engine: '1.2L Petrol',
+    seating: '5 Seater',
+    images: [
+      '/img/hyundaivenue.avif',
+      '/img/hyundaivenue.avif',
+      '/img/hyundaivenue.avif',
+    ],
+    features: [
+      'Electric Sunroof',
+      '8-inch HD Touchscreen',
+      '6 Airbags',
+      'Digital Instrument Cluster',
+      'Wireless Phone Charger',
+      'Rear Parking Camera',
+    ],
+    variants: [
+      { name: 'E', price: '₹ 7.94 Lakh', features: ['6 Airbags', 'Digital Cluster'] },
+      { name: 'S', price: '₹ 9.15 Lakh', features: ['Touchscreen', 'Rear AC Vents'] },
+      { name: 'SX', price: '₹ 11.20 Lakh', features: ['Electric Sunroof', 'LED Headlamps'] },
+      { name: 'SX(O)', price: '₹ 13.48 Lakh', features: ['ADAS', 'Powered Driver Seat'] },
+    ],
+    specifications: {
+      'Engine & Transmission': {
+        'Engine Type': '1.2L Kappa Petrol',
+        Displacement: '1197 cc',
+        'Max Power': '81.8 bhp @ 6000 rpm',
+        'Max Torque': '113.8 Nm @ 4000 rpm',
+        Transmission: '5-Speed Manual',
+        'Fuel Type': 'Petrol',
+      },
+      'Dimensions & Weight': {
+        Length: '3995 mm',
+        Width: '1770 mm',
+        Height: '1617 mm',
+        Wheelbase: '2500 mm',
+        'Ground Clearance': '195 mm',
+        'Boot Space': '350 L',
+      },
+      'Fuel & Performance': {
+        Mileage: '18.2 kmpl',
+        'Fuel Tank Capacity': '45 L',
+        'Emission Norm': 'BS6 Phase 2',
+      },
+    },
+  },
+
+  'tata-punch': {
+    name: 'Tata Punch',
+    brand: 'Tata',
+    price: '₹ 6.13 - 10.20 Lakh',
+    year: '2024',
+    rating: 4.3,
+    fuelType: 'Petrol',
+    transmission: 'Manual',
+    mileage: '18.97 kmpl',
+    engine: '1.2L Petrol',
+    seating: '5 Seater',
+    images: [
+      '/img/TATAPUNCHH.jpg',
+      '/img/TATAPUNCHH.jpg',
+      '/img/TATAPUNCHH.jpg',
+    ],
+    features: [
+      '5-Star Safety Architecture',
+      'Touchscreen Infotainment',
+      'Electric Sunroof',
+      'Auto Headlamps',
+      '90-Degree Opening Doors',
+      'Rear Parking Sensors',
+    ],
+    variants: [
+      { name: 'Pure', price: '₹ 6.13 Lakh', features: ['Dual Airbags', 'ABS with EBD'] },
+      { name: 'Adventure', price: '₹ 7.15 Lakh', features: ['Steering Controls', 'Central Locking'] },
+      { name: 'Accomplished', price: '₹ 8.65 Lakh', features: ['Touchscreen', 'Cruise Control'] },
+      { name: 'Creative+', price: '₹ 10.20 Lakh', features: ['Sunroof', 'Alloy Wheels'] },
+    ],
+    specifications: {
+      'Engine & Transmission': {
+        'Engine Type': '1.2L Revotron Petrol',
+        Displacement: '1199 cc',
+        'Max Power': '86.63 bhp @ 6000 rpm',
+        'Max Torque': '115 Nm @ 3250 rpm',
+        Transmission: '5-Speed Manual',
+        'Fuel Type': 'Petrol',
+      },
+      'Dimensions & Weight': {
+        Length: '3827 mm',
+        Width: '1742 mm',
+        Height: '1615 mm',
+        Wheelbase: '2445 mm',
+        'Ground Clearance': '187 mm',
+        'Boot Space': '366 L',
+      },
+      'Fuel & Performance': {
+        Mileage: '18.97 kmpl',
+        'Fuel Tank Capacity': '37 L',
+        'Emission Norm': 'BS6 Phase 2',
+      },
+    },
+  },
+
+  'mahindra-thar': {
+    name: 'Mahindra Thar',
+    brand: 'Mahindra',
+    price: '₹ 11.25 - 17.60 Lakh',
+    year: '2024',
+    rating: 4.6,
+    fuelType: 'Diesel',
+    transmission: 'Manual',
+    mileage: '15.2 kmpl',
+    engine: '2.0L Diesel',
+    seating: '4 Seater',
+    images: [
+      '/img/MAHINDRATHARR.jpg',
+      '/img/MAHINDRATHARR.jpg',
+      '/img/MAHINDRATHARR.jpg',
+    ],
+    features: [
+      '4x4 Off-Road Capability',
+      'Touchscreen with Adventure Statistics',
+      'Washable Interior',
+      'Cruise Control',
+      'LED DRLs & Fog Lamps',
+      'Alloy Wheels',
+    ],
+    variants: [
+      { name: 'AX Opt RWD', price: '₹ 11.25 Lakh', features: ['Hard Top', 'Roll Cage'] },
+      { name: 'LX RWD', price: '₹ 14.30 Lakh', features: ['Touchscreen', 'Cruise Control'] },
+      { name: 'LX 4WD Diesel', price: '₹ 16.45 Lakh', features: ['4x4 Shift-on-Fly', 'Alloy Wheels'] },
+      { name: 'LX 4WD Top', price: '₹ 17.60 Lakh', features: ['All Off-Road Tech', 'Premium Trim'] },
+    ],
+    specifications: {
+      'Engine & Transmission': {
+        'Engine Type': 'mHawk 130 / 2.0L Diesel',
+        Displacement: '2184 cc',
+        'Max Power': '130 bhp @ 3750 rpm',
+        'Max Torque': '300 Nm @ 1600-2800 rpm',
+        Transmission: '6-Speed Manual',
+        'Fuel Type': 'Diesel',
+      },
+      'Dimensions & Weight': {
+        Length: '3985 mm',
+        Width: '1855 mm',
+        Height: '1844 mm',
+        Wheelbase: '2450 mm',
+        'Ground Clearance': '226 mm',
+        'Seating Capacity': '4 Seater',
+      },
+      'Fuel & Performance': {
+        Mileage: '15.2 kmpl',
+        'Fuel Tank Capacity': '57 L',
+        'Emission Norm': 'BS6 Phase 2',
+      },
+    },
+  },
+
+  'maruti-suzuki-fronx': {
+    name: 'Maruti Suzuki Fronx',
+    brand: 'Maruti',
+    price: '₹ 7.51 - 13.04 Lakh',
+    year: '2024',
+    rating: 4.5,
+    fuelType: 'Petrol',
+    transmission: 'Manual',
+    mileage: '21.5 kmpl',
+    engine: '1.0L Petrol',
+    seating: '5 Seater',
+    images: [
+      '/img/MARUTISUKIFRONX.jpg',
+      '/img/fronxfrontangel.avif',
+      '/img/fronxsideangel.jpg',
+      '/img/fronxrearangel.jpg',
+    ],
+    features: [
+      '9-inch SmartPlay Pro+ Infotainment',
+      'Heads-Up Display (HUD)',
+      '360-Degree View Camera',
+      'Wireless Smartphone Charger',
+      'LED Headlamps',
+      'Alloy Wheels',
+    ],
+    variants: [
+      { name: 'Sigma', price: '₹ 7.51 Lakh', features: ['Dual Airbags', 'Rear Sensors'] },
+      { name: 'Delta', price: '₹ 8.46 Lakh', features: ['7-inch Touchscreen', 'Steering Controls'] },
+      { name: 'Zeta', price: '₹ 9.76 Lakh', features: ['Wireless Charger', 'Arkamyss Sound'] },
+      { name: 'Alpha', price: '₹ 13.04 Lakh', features: ['360 Camera', 'Heads-Up Display'] },
+    ],
+    specifications: {
+      'Engine & Transmission': {
+        'Engine Type': '1.0L Boosterjet Petrol',
+        Displacement: '998 cc',
+        'Max Power': '98.69 bhp @ 5500 rpm',
+        'Max Torque': '147.6 Nm @ 2000-4500 rpm',
+        Transmission: '5-Speed Manual',
+        'Fuel Type': 'Petrol',
+      },
+      'Dimensions & Weight': {
+        Length: '3995 mm',
+        Width: '1765 mm',
+        Height: '1550 mm',
+        Wheelbase: '2520 mm',
+        'Ground Clearance': '190 mm',
+        'Boot Space': '308 L',
+      },
+      'Fuel & Performance': {
+        Mileage: '21.5 kmpl',
+        'Fuel Tank Capacity': '37 L',
+        'Emission Norm': 'BS6 Phase 2',
+      },
+    },
+  },
+
+  'tata-nexon': {
+    name: 'Tata Nexon',
+    brand: 'Tata',
+    price: '₹ 8.15 - 15.80 Lakh',
+    year: '2024',
+    rating: 4.4,
+    fuelType: 'Petrol',
+    transmission: 'Manual',
+    mileage: '17.44 kmpl',
+    engine: '1.2L Petrol',
+    seating: '5 Seater',
+    images: [
+      '/img/tatanexon.jpg',
+      '/img/tatanexon.jpg',
+      '/img/tatanexon.jpg',
+    ],
+    features: [
+      '10.25-inch Touchscreen Display',
+      '6 Airbags',
+      'Ventilated Front Seats',
+      '360-Degree Surround Camera',
+      'Sequential LED DRLs',
+      'Alloy Wheels',
+    ],
+    variants: [
+      { name: 'Smart', price: '₹ 8.15 Lakh', features: ['6 Airbags', 'LED Headlamps'] },
+      { name: 'Pure', price: '₹ 9.60 Lakh', features: ['7-inch Touchscreen', 'Rear AC'] },
+      { name: 'Creative', price: '₹ 11.90 Lakh', features: ['10.25-inch Display', 'Push Start'] },
+      { name: 'Fearless+', price: '₹ 15.80 Lakh', features: ['Ventilated Seats', '360 Camera'] },
+    ],
+    specifications: {
+      'Engine & Transmission': {
+        'Engine Type': '1.2L Turbocharged Revotron',
+        Displacement: '1199 cc',
+        'Max Power': '118.27 bhp @ 5500 rpm',
+        'Max Torque': '170 Nm @ 1750-4000 rpm',
+        Transmission: '6-Speed Manual',
+        'Fuel Type': 'Petrol',
+      },
+      'Dimensions & Weight': {
+        Length: '3995 mm',
+        Width: '1804 mm',
+        Height: '1620 mm',
+        Wheelbase: '2498 mm',
+        'Ground Clearance': '208 mm',
+        'Boot Space': '382 L',
+      },
+      'Fuel & Performance': {
+        Mileage: '17.44 kmpl',
+        'Fuel Tank Capacity': '44 L',
+        'Emission Norm': 'BS6 Phase 2',
+      },
+    },
+  },
+
+  'mahindra-bolero': {
+    name: 'Mahindra Bolero',
+    brand: 'Mahindra',
+    price: '₹ 9.98 - 10.91 Lakh',
+    year: '2024',
+    rating: 4.2,
+    fuelType: 'Diesel',
+    transmission: 'Manual',
+    mileage: '16.5 kmpl',
+    engine: '1.5L Diesel',
+    seating: '7 Seater',
+    images: [
+      '/img/MAHINDRABOLERO.jpg',
+      '/img/MAHINDRABOLERO.jpg',
+      '/img/MAHINDRABOLERO.jpg',
+    ],
+    features: [
+      '7-Seater Utility Cabin',
+      'Digital Instrument Cluster',
+      'Dual Airbags',
+      'ABS with EBD',
+      'Power Steering',
+      'Rear Parking Sensors',
+    ],
+    variants: [
+      { name: 'B4', price: '₹ 9.98 Lakh', features: ['7 Seater', 'Power Steering'] },
+      { name: 'B6', price: '₹ 10.45 Lakh', features: ['Music System', 'Central Locking'] },
+      { name: 'B6 (O)', price: '₹ 10.91 Lakh', features: ['Driver Airbag', 'Static Bending Lamps'] },
+    ],
+    specifications: {
+      'Engine & Transmission': {
+        'Engine Type': 'mHawk75 1.5L Diesel',
+        Displacement: '1493 cc',
+        'Max Power': '74.9 bhp @ 3600 rpm',
+        'Max Torque': '210 Nm @ 1600-2200 rpm',
+        Transmission: '5-Speed Manual',
+        'Fuel Type': 'Diesel',
+      },
+      'Dimensions & Weight': {
+        Length: '3995 mm',
+        Width: '1745 mm',
+        Height: '1880 mm',
+        Wheelbase: '2680 mm',
+        'Ground Clearance': '180 mm',
+        'Seating Capacity': '7 Seater',
+      },
+      'Fuel & Performance': {
+        Mileage: '16.5 kmpl',
+        'Fuel Tank Capacity': '60 L',
+        'Emission Norm': 'BS6 Phase 2',
+      },
+    },
+  },
+
+  'maruti-suzuki-brezza': {
+    name: 'Maruti Suzuki Brezza',
+    brand: 'Maruti',
+    price: '₹ 8.34 - 14.14 Lakh',
+    year: '2024',
+    rating: 4.5,
+    fuelType: 'Petrol',
+    transmission: 'Manual',
+    mileage: '20.15 kmpl',
+    engine: '1.5L Petrol',
+    seating: '5 Seater',
+    images: [
+      '/img/brezza.webp',
+      '/img/brezza.webp',
+      '/img/brezza.webp',
+    ],
+    features: [
+      'Electric Sunroof',
+      '9-inch SmartPlay Pro+ Touchscreen',
+      'Heads-Up Display',
+      '6 Airbags',
+      '360-Degree Camera',
+      'Alloy Wheels',
+    ],
+    variants: [
+      { name: 'LXI', price: '₹ 8.34 Lakh', features: ['Dual Airbags', 'ESP'] },
+      { name: 'VXI', price: '₹ 9.70 Lakh', features: ['7-inch Touchscreen', 'Rear AC'] },
+      { name: 'ZXI', price: '₹ 11.14 Lakh', features: ['Sunroof', 'Push Start'] },
+      { name: 'ZXI+', price: '₹ 14.14 Lakh', features: ['360 Camera', 'HUD'] },
+    ],
+    specifications: {
+      'Engine & Transmission': {
+        'Engine Type': 'K15C Smart Hybrid Petrol',
+        Displacement: '1462 cc',
+        'Max Power': '101.65 bhp @ 6000 rpm',
+        'Max Torque': '136.8 Nm @ 4400 rpm',
+        Transmission: '5-Speed Manual',
+        'Fuel Type': 'Petrol',
+      },
+      'Dimensions & Weight': {
+        Length: '3995 mm',
+        Width: '1790 mm',
+        Height: '1685 mm',
+        Wheelbase: '2500 mm',
+        'Ground Clearance': '198 mm',
+        'Boot Space': '328 L',
+      },
+      'Fuel & Performance': {
+        Mileage: '20.15 kmpl',
+        'Fuel Tank Capacity': '48 L',
+        'Emission Norm': 'BS6 Phase 2',
+      },
+    },
+  },
+
+  'kia-sonet': DEFAULT_VEHICLE_DETAIL,
+
+  'hyundai-exter': {
+    name: 'Hyundai Exter',
+    brand: 'Hyundai',
+    price: '₹ 6.13 - 10.28 Lakh',
+    year: '2024',
+    rating: 4.3,
+    fuelType: 'Petrol',
+    transmission: 'Manual',
+    mileage: '19.2 kmpl',
+    engine: '1.2L Petrol',
+    seating: '5 Seater',
+    images: [
+      '/img/HYUNDAIEXTERR.jpg',
+      '/img/HYUNDAIEXTERR.jpg',
+      '/img/HYUNDAIEXTERR.jpg',
+    ],
+    features: [
+      'Voice-Enabled Electric Sunroof',
+      '8-inch Touchscreen Infotainment',
+      '6 Airbags Standard',
+      'Digital Cluster with MID',
+      'H-Shape LED DRLs',
+      'Rear AC Vents',
+    ],
+    variants: [
+      { name: 'EX', price: '₹ 6.13 Lakh', features: ['6 Airbags', 'Digital Cluster'] },
+      { name: 'S', price: '₹ 7.35 Lakh', features: ['8-inch Touchscreen', 'TPMS'] },
+      { name: 'SX', price: '₹ 8.65 Lakh', features: ['Electric Sunroof', 'Cruise Control'] },
+      { name: 'SX(O) Connect', price: '₹ 10.28 Lakh', features: ['Dashcam', 'Wireless Charger'] },
+    ],
+    specifications: {
+      'Engine & Transmission': {
+        'Engine Type': '1.2L Kappa Petrol',
+        Displacement: '1197 cc',
+        'Max Power': '81.8 bhp @ 6000 rpm',
+        'Max Torque': '113.8 Nm @ 4000 rpm',
+        Transmission: '5-Speed Manual',
+        'Fuel Type': 'Petrol',
+      },
+      'Dimensions & Weight': {
+        Length: '3815 mm',
+        Width: '1710 mm',
+        Height: '1631 mm',
+        Wheelbase: '2450 mm',
+        'Ground Clearance': '185 mm',
+        'Boot Space': '391 L',
+      },
+      'Fuel & Performance': {
+        Mileage: '19.2 kmpl',
+        'Fuel Tank Capacity': '37 L',
+        'Emission Norm': 'BS6 Phase 2',
+      },
+    },
+  },
+
+  'nissan-magnite': {
+    name: 'Nissan Magnite',
+    brand: 'Nissan',
+    price: '₹ 6.00 - 11.27 Lakh',
+    year: '2024',
+    rating: 4.2,
+    fuelType: 'Petrol',
+    transmission: 'Manual',
+    mileage: '20.35 kmpl',
+    engine: '1.0L Petrol',
+    seating: '5 Seater',
+    images: [
+      '/img/nissanmagnite.avif',
+      '/img/nissanmagnite.avif',
+      '/img/nissanmagnite.avif',
+    ],
+    features: [
+      '8-inch Touchscreen with Wireless CarPlay',
+      'Full Digital TFT Meter',
+      '360-Degree Around View Monitor',
+      'LED Projector Headlamps',
+      'Cruise Control',
+      'Diamond-Cut Alloy Wheels',
+    ],
+    variants: [
+      { name: 'Visia', price: '₹ 6.00 Lakh', features: ['Dual Airbags', '16-inch Wheels'] },
+      { name: 'Acenta', price: '₹ 7.25 Lakh', features: ['8-inch Touchscreen', 'Steering Controls'] },
+      { name: 'N-Connecta', price: '₹ 8.75 Lakh', features: ['Digital Cluster', 'Push Start'] },
+      { name: 'Tekna+', price: '₹ 11.27 Lakh', features: ['360 Camera', 'Cruise Control'] },
+    ],
+    specifications: {
+      'Engine & Transmission': {
+        'Engine Type': '1.0L B4D Petrol',
+        Displacement: '999 cc',
+        'Max Power': '71 bhp @ 6250 rpm',
+        'Max Torque': '96 Nm @ 3500 rpm',
+        Transmission: '5-Speed Manual',
+        'Fuel Type': 'Petrol',
+      },
+      'Dimensions & Weight': {
+        Length: '3994 mm',
+        Width: '1758 mm',
+        Height: '1572 mm',
+        Wheelbase: '2500 mm',
+        'Ground Clearance': '205 mm',
+        'Boot Space': '336 L',
+      },
+      'Fuel & Performance': {
+        Mileage: '20.35 kmpl',
+        'Fuel Tank Capacity': '40 L',
+        'Emission Norm': 'BS6 Phase 2',
+      },
+    },
+  },
+
+  // ---------------- BIKES ----------------
+  'hero-xtreme-125r': {
+    name: 'Hero Xtreme 125R',
+    brand: 'Hero',
+    price: '₹ 1,00,000 - 1,05,000',
+    year: '2024',
+    rating: 4.3,
+    fuelType: 'Petrol',
+    transmission: '5-speed Manual',
+    mileage: '66 kmpl',
+    engine: '124.7cc',
+    seating: '2 Seater',
+    images: [
+      '/img/heroxtream.avif',
+      '/img/heroxtream.avif',
+      '/img/heroxtream.avif',
+    ],
+    features: [
+      'Single-Channel ABS',
+      'Full LED Lighting Setup',
+      'Digital LCD Console',
+      'Sporty Split Seats',
+      'Front Telescopic Fork',
+      '7-Step Adjustable Monoshock',
+    ],
+    variants: [
+      { name: 'IBS', price: '₹ 95,000', features: ['IBS Braking', 'LED Headlamp'] },
+      { name: 'ABS', price: '₹ 1,00,000', features: ['Front Disc + ABS', 'Digital Cluster'] },
+      { name: 'ABS Special', price: '₹ 1,05,000', features: ['Dual-Tone Styling', 'ABS'] },
+    ],
+    specifications: {
+      'Engine & Transmission': {
+        'Engine Type': '124.7cc Air-Cooled 4-Stroke',
+        Displacement: '124.7 cc',
+        'Max Power': '11.4 bhp @ 8250 rpm',
+        'Max Torque': '10.5 Nm @ 6000 rpm',
+        Transmission: '5-Speed Manual',
+        'Fuel Type': 'Petrol',
+      },
+      'Dimensions & Weight': {
+        Kerb_Weight: '136 kg',
+        'Seat Height': '794 mm',
+        'Fuel Tank Capacity': '10 L',
+        'Seating Capacity': '2 Seater',
+      },
+      'Fuel & Performance': {
+        Mileage: '66 kmpl',
+        'Emission Norm': 'BS6 Phase 2',
+      },
+    },
+  },
+
+  'honda-shine': {
+    name: 'Honda Shine',
+    brand: 'Honda',
+    price: '₹ 85,000 - 95,000',
+    year: '2024',
+    rating: 4.5,
+    fuelType: 'Petrol',
+    transmission: '5-speed Manual',
+    mileage: '65 kmpl',
+    engine: '124cc',
+    seating: '2 Seater',
+    images: [
+      '/img/hondashine.avif',
+      '/img/hondashine.avif',
+      '/img/hondashine.avif',
+    ],
+    features: [
+      'ACG Silent Start',
+      'Combi Brake System (CBS)',
+      'Digital Meter with Mileage Indicator',
+      'Engine Start/Stop Switch',
+      'Chrome Muffler Cover',
+      'Comfortable Long Seat',
+    ],
+    variants: [
+      { name: 'Drum', price: '₹ 85,000', features: ['CBS', 'Silent Start'] },
+      { name: 'Disc', price: '₹ 90,000', features: ['Front Disc Brake', 'Digital Meter'] },
+      { name: 'Shine 125 Limited', price: '₹ 95,000', features: ['Special Graphics', 'Disc Brake'] },
+    ],
+    specifications: {
+      'Engine & Transmission': {
+        'Engine Type': '123.94cc PGM-FI',
+        Displacement: '123.94 cc',
+        'Max Power': '10.59 bhp @ 7500 rpm',
+        'Max Torque': '11 Nm @ 6000 rpm',
+        Transmission: '5-Speed Manual',
+        'Fuel Type': 'Petrol',
+      },
+      'Dimensions & Weight': {
+        'Kerb Weight': '114 kg',
+        'Seat Height': '791 mm',
+        'Fuel Tank Capacity': '10.5 L',
+        'Seating Capacity': '2 Seater',
+      },
+      'Fuel & Performance': {
+        Mileage: '65 kmpl',
+        'Emission Norm': 'BS6 Phase 2',
+      },
+    },
+  },
+
+  'bajaj-pulsar': {
+    name: 'Bajaj Pulsar',
+    brand: 'Bajaj',
+    price: '₹ 1,20,000 - 1,40,000',
+    year: '2024',
+    rating: 4.4,
+    fuelType: 'Petrol',
+    transmission: '5-speed Manual',
+    mileage: '50 kmpl',
+    engine: '150cc',
+    seating: '2 Seater',
+    images: [
+      '/img/pulser.avif',
+      '/img/pulser.avif',
+      '/img/pulser.avif',
+    ],
+    features: [
+      'Bluetooth Digital Console',
+      'Single-Channel ABS',
+      'Clip-On Handlebars',
+      'Nitrox Rear Shock Absorbers',
+      'Wolf-Eyed Headlamp',
+      'USB Charging Port',
+    ],
+    variants: [
+      { name: '150 Single Disc', price: '₹ 1,20,000', features: ['Single Disc', 'Digital Meter'] },
+      { name: '150 Twin Disc', price: '₹ 1,30,000', features: ['Front & Rear Disc', 'Split Seat'] },
+      { name: 'N160 ABS', price: '₹ 1,40,000', features: ['Dual-Channel ABS', 'USD Fork'] },
+    ],
+    specifications: {
+      'Engine & Transmission': {
+        'Engine Type': '149.5cc DTS-i',
+        Displacement: '149.5 cc',
+        'Max Power': '13.8 bhp @ 8500 rpm',
+        'Max Torque': '13.25 Nm @ 6500 rpm',
+        Transmission: '5-Speed Manual',
+        'Fuel Type': 'Petrol',
+      },
+      'Dimensions & Weight': {
+        'Kerb Weight': '148 kg',
+        'Seat Height': '785 mm',
+        'Fuel Tank Capacity': '15 L',
+        'Seating Capacity': '2 Seater',
+      },
+      'Fuel & Performance': {
+        Mileage: '50 kmpl',
+        'Emission Norm': 'BS6 Phase 2',
+      },
+    },
+  },
+
+  // ---------------- TRACTOR ----------------
+  'mahindra-575-di': {
+    name: 'Mahindra 575 DI',
+    brand: 'Mahindra',
+    price: '₹ 8.50 - 9.50 Lakh',
+    year: '2024',
+    rating: 4.5,
+    fuelType: 'Diesel',
+    transmission: 'Manual',
+    mileage: 'N/A',
+    engine: '45 HP',
+    seating: '1 Seater',
+    images: [
+      '/img/mahindratractor.webp',
+      '/img/mahindratractor.webp',
+      '/img/mahindratractor.webp',
+    ],
+    features: [
+      '45 HP High-Torque Engine',
+      'High Lifting Capacity Hydraulics',
+      'Oil Immersed Brakes',
+      'Power Steering Option',
+      'PTO Compatibility for Implements',
+      'Heavy-Duty Front Axle',
+    ],
+    variants: [
+      { name: '575 DI XP Plus', price: '₹ 8.50 Lakh', features: ['46 HP', 'High Backup Torque'] },
+      { name: '575 DI SP Plus', price: '₹ 9.00 Lakh', features: ['47 HP', '8F + 2R Gearbox'] },
+      { name: '575 DI Power Steering', price: '₹ 9.50 Lakh', features: ['Power Steering', 'Oil Brakes'] },
+    ],
+    specifications: {
+      'Engine & Transmission': {
+        'Engine Type': '4-Cylinder Diesel Engine',
+        'Max Power': '45 HP',
+        Transmission: '8 Forward + 2 Reverse',
+        'Fuel Type': 'Diesel',
+        'Seating Capacity': '1 Seater',
+      },
+      'Dimensions & Weight': {
+        'Lift Capacity': '1640 kg',
+        'Wheelbase': '1910 mm',
+        'Fuel Tank Capacity': '48 L',
+      },
+      'Fuel & Performance': {
+        Application: 'Farming & Haulage',
+        'Brake Type': 'Oil Immersed Brakes',
+      },
+    },
+  },
+
+  // ---------------- EV ----------------
+  'tata-nexon-ev': {
+    name: 'Tata Nexon EV',
+    brand: 'Tata',
+    price: '₹ 14.49 - 19.99 Lakh',
+    year: '2024',
+    rating: 4.4,
+    fuelType: 'Electric',
+    transmission: 'Automatic',
+    mileage: '312 km/charge',
+    engine: 'Electric',
+    seating: '5 Seater',
+    images: [
+      '/img/tatanexonev.avif',
+      '/img/tatanexonev.avif',
+      '/img/tatanexonev.avif',
+    ],
+    features: [
+      'Ziptron High-Voltage EV Tech',
+      'Fast Charging Support',
+      '12.3-inch Cinematic Touchscreen',
+      'Ventilated Front Seats',
+      '360-Degree Camera',
+      'Paddle Shifters for Regen',
+    ],
+    variants: [
+      { name: 'Creative+ MR', price: '₹ 14.49 Lakh', features: ['30 kWh Battery', 'LED Headlamps'] },
+      { name: 'Fearless LR', price: '₹ 16.99 Lakh', features: ['40.5 kWh Battery', 'Digital Cluster'] },
+      { name: 'Empowered+ LR', price: '₹ 19.99 Lakh', features: ['Sunroof', 'Ventilated Seats'] },
+    ],
+    specifications: {
+      'Powertrain & Battery': {
+        Motor: 'Permanent Magnet Synchronous',
+        'Max Power': '127 bhp (MR) / 142 bhp (LR)',
+        'Max Torque': '215 Nm',
+        Transmission: 'Automatic (Single Speed)',
+        'Fuel Type': 'Electric',
+      },
+      'Dimensions & Weight': {
+        Length: '3994 mm',
+        Width: '1804 mm',
+        Height: '1616 mm',
+        Wheelbase: '2498 mm',
+        'Seating Capacity': '5 Seater',
+      },
+      'Range & Charging': {
+        'Claimed Range': '312 - 465 km/charge',
+        'Charging Support': 'AC & DC Fast Charging',
+      },
+    },
+  },
+}
+
+export function getVehicleDetailBySlug(slug, fallbackName = 'Kia Sonet') {
+  const normalizedSlug = String(slug || '')
+    .toLowerCase()
+    .trim()
+    .replace(/^\/+|\/+$/g, '')
+
+  if (VEHICLE_DETAILS_BY_SLUG[normalizedSlug]) {
+    return VEHICLE_DETAILS_BY_SLUG[normalizedSlug]
+  }
+
+  const matchedByName = Object.values(VEHICLE_DETAILS_BY_SLUG).find(
+    (item) => item.name.toLowerCase() === String(fallbackName || '').toLowerCase().trim()
+  )
+
+  if (matchedByName) {
+    return matchedByName
+  }
+
+  return {
+    ...DEFAULT_VEHICLE_DETAIL,
+    name: fallbackName || DEFAULT_VEHICLE_DETAIL.name,
+  }
+}

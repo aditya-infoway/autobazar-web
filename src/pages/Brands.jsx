@@ -6,9 +6,9 @@ import { LOGO_IMAGE_FALLBACK } from '../utils/images'
 import Footer from '../components/Footer'
 import BrandSection from '../components/BrandSection'
 
-// Sea blue used on this page (change this one value to re-color the page)
-const SEA = '#1E7FB0'
-const SEA_TINT = '#E6F3FA'
+// Navy blue used on this page
+const NAVY = '#0F294A'
+const NAVY_TINT = '#E8EEF5'
 
 const Brands = () => {
   useEffect(() => {
@@ -37,7 +37,6 @@ const Brands = () => {
     { name: 'Ola Electric', category: 'EV', vehicles: 6 },
   ]
 
-  // Your own logo files in public/img (the same ones the Home page brand section uses)
   const brandLogos = {
     Bike: {
       Hero: '/img/hero.avif',
@@ -67,7 +66,7 @@ const Brands = () => {
     ...brand,
     logo:
       brandLogos[brand.category]?.[brand.name] ||
-      `https://ui-avatars.com/api/?name=${encodeURIComponent(brand.name)}&background=1E7FB0&color=fff&size=128`,
+      `https://ui-avatars.com/api/?name=${encodeURIComponent(brand.name)}&background=0F294A&color=fff&size=128`,
   }))
 
   const filteredBrands = brandsWithLogos.filter((brand) => {
@@ -82,8 +81,11 @@ const Brands = () => {
 
       <main className="container mx-auto px-4 py-6 md:py-10 max-w-[1400px]">
 
-        {/* Hero banner: picture with a sea blue cover, so the text is easy to read */}
-        <section className="relative overflow-hidden rounded-3xl shadow-md mb-8" style={{ backgroundColor: SEA }}>
+        {/* Navy blue banner */}
+        <section
+          className="relative overflow-hidden rounded-3xl shadow-md mb-8"
+          style={{ backgroundColor: NAVY }}
+        >
           <div className="absolute inset-0 z-0">
             <SafeImage
               src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=85"
@@ -94,7 +96,7 @@ const Brands = () => {
             <div
               className="absolute inset-0"
               style={{
-                background: `linear-gradient(to right, ${SEA} 0%, ${SEA}F2 38%, ${SEA}99 70%, ${SEA}55 100%)`,
+                background: `linear-gradient(to right, ${NAVY} 0%, ${NAVY}F2 38%, ${NAVY}99 70%, ${NAVY}55 100%)`,
               }}
             />
           </div>
@@ -117,11 +119,11 @@ const Brands = () => {
               <div className="grid grid-cols-3 gap-2 sm:gap-4 bg-white rounded-2xl p-4 min-w-[280px] sm:min-w-[380px] divide-x divide-slate-200 shadow-lg">
                 <div className="text-center">
                   <p className="text-[10px] sm:text-xs font-bold tracking-wider uppercase text-slate-500">Portfolios</p>
-                  <p className="mt-0.5 text-base sm:text-2xl font-display font-extrabold" style={{ color: SEA }}>{categories.length - 1}</p>
+                  <p className="mt-0.5 text-base sm:text-2xl font-display font-extrabold" style={{ color: NAVY }}>{categories.length - 1}</p>
                 </div>
                 <div className="text-center pl-2">
                   <p className="text-[10px] sm:text-xs font-bold tracking-wider uppercase text-slate-500">Partners</p>
-                  <p className="mt-0.5 text-base sm:text-2xl font-display font-extrabold" style={{ color: SEA }}>{brandsWithLogos.length}</p>
+                  <p className="mt-0.5 text-base sm:text-2xl font-display font-extrabold" style={{ color: NAVY }}>{brandsWithLogos.length}</p>
                 </div>
                 <div className="text-center pl-2">
                   <p className="text-[10px] sm:text-xs font-bold tracking-wider uppercase text-slate-500">Matches</p>
@@ -146,7 +148,7 @@ const Brands = () => {
                 placeholder="Search manufacturer or category..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 text-xs md:text-sm font-semibold text-slate-800 placeholder:text-slate-400 bg-white md:bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-4 focus:ring-[#1E7FB0]/10 focus:border-[#1E7FB0] transition-all"
+                className="w-full pl-10 pr-4 py-2.5 text-xs md:text-sm font-semibold text-slate-800 placeholder:text-slate-400 bg-white md:bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-4 focus:ring-[#0F294A]/10 focus:border-[#0F294A] transition-all"
               />
             </div>
 
@@ -163,9 +165,9 @@ const Brands = () => {
                       className={`shrink-0 rounded-xl px-4 py-2 text-xs font-bold border transition-all duration-200 ${
                         active
                           ? 'text-white border-transparent shadow-md'
-                          : 'bg-white text-slate-600 border-slate-200 hover:border-[#1E7FB0]/40 hover:bg-[#E6F3FA]'
+                          : 'bg-white text-slate-600 border-slate-200 hover:border-[#0F294A]/40 hover:bg-[#E8EEF5]'
                       }`}
-                      style={active ? { backgroundColor: SEA } : undefined}
+                      style={active ? { backgroundColor: NAVY } : undefined}
                     >
                       {category}
                     </button>
@@ -192,12 +194,12 @@ const Brands = () => {
                 <Link
                   key={index}
                   to={`/stores?type=${vehicleType}&brand=${encodeURIComponent(brand.name)}`}
-                  className="group bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col items-center text-center transition-all duration-300 hover:shadow-lg hover:border-[#1E7FB0]/40 hover:-translate-y-1"
+                  className="group bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col items-center text-center transition-all duration-300 hover:shadow-lg hover:border-[#0F294A]/40 hover:-translate-y-1"
                 >
                   {/* Category tag */}
                   <span
                     className="self-start text-[9px] font-extrabold uppercase tracking-wider rounded-md px-2 py-0.5 mb-3 sm:mb-4"
-                    style={{ color: SEA, backgroundColor: SEA_TINT }}
+                    style={{ color: NAVY, backgroundColor: NAVY_TINT }}
                   >
                     {brand.category}
                   </span>
@@ -205,7 +207,7 @@ const Brands = () => {
                   {/* Logo circle */}
                   <div
                     className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white p-3 flex items-center justify-center overflow-hidden ring-4 transition-all duration-300 group-hover:shadow-md"
-                    style={{ '--tw-ring-color': SEA_TINT }}
+                    style={{ '--tw-ring-color': NAVY_TINT }}
                   >
                     <SafeImage
                       src={brand.logo}
@@ -219,7 +221,7 @@ const Brands = () => {
                   <div className="mt-4 w-full min-w-0 flex-1">
                     <h3
                       className="text-sm md:text-base font-display font-extrabold truncate"
-                      style={{ color: SEA }}
+                      style={{ color: NAVY }}
                     >
                       {brand.name}
                     </h3>
@@ -231,7 +233,7 @@ const Brands = () => {
                   {/* Button */}
                   <span
                     className="mt-4 w-full rounded-lg py-2 text-[11px] md:text-xs font-bold text-white flex items-center justify-center gap-1 transition-all duration-300 group-hover:brightness-90"
-                    style={{ backgroundColor: SEA }}
+                    style={{ backgroundColor: NAVY }}
                   >
                     Browse Catalog
                     <svg className="w-3 h-3 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
@@ -251,9 +253,9 @@ const Brands = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              <p className="text-base font-bold" style={{ color: SEA }}>No brands found</p>
+              <p className="text-base font-bold" style={{ color: NAVY }}>No brands found</p>
               <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
-                We couldn't find brands matching your search. Change your search or reset the filters.
+                We couldn&apos;t find brands matching your search. Change your search or reset the filters.
               </p>
               <button
                 type="button"
@@ -262,7 +264,7 @@ const Brands = () => {
                   setSelectedCategory('All')
                 }}
                 className="mt-5 px-5 py-2.5 text-white rounded-xl font-bold text-xs hover:brightness-90 transition shadow-sm"
-                style={{ backgroundColor: SEA }}
+                style={{ backgroundColor: NAVY }}
               >
                 Reset Filters
               </button>

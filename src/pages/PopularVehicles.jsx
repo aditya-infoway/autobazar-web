@@ -54,7 +54,7 @@ const DATA = {
       baseExShowroomLakhs: 6.13,
       rating: 4.8,
       reviewCount: 324,
-      image: "/img/tata.avif",
+      image: "/img/TATAPUNCHH.jpg",
       mileage: "20.09 kmpl",
       engine: "1199 cc Petrol / CNG",
       chargingOrFuel: "Petrol / CNG",
@@ -165,23 +165,23 @@ const DATA = {
         {
           name: "Hyundai Exter",
           price: "₹6.13 – 10.28 Lakh",
-          image: "/img/hyundai.avif",
+          image: "/img/hyundaiexter.avif",
           tag: "Popular in segment",
         },
         {
           name: "Maruti Ignis",
           price: "₹5.99 – 8.16 Lakh",
-          image: "/img/maruti.avif",
+          image: "/img/MARUTIIGNICC.jpg",
           tag: "Compact hatchback",
         },
         {
           name: "Nissan Magnite",
           price: "₹6.00 – 11.02 Lakh",
-          image: "/img/mg.png",
+          image: "/img/nissanmagnite.avif",
           tag: "Spacious SUV",
         },
       ],
-      gallery: ["/img/tata.avif", "/img/kia.png", "/img/mg.png"],
+      gallery: ["/img/tatapunch.jpg", "/img/TATAPUNCHH.jpg", "/img/tatapunch.jpg"],
       faqs: [
         {
           q: "What is the on-road price of Tata Punch in New Delhi?",
@@ -206,7 +206,7 @@ const DATA = {
       baseExShowroomLakhs: 6.79,
       rating: 4.7,
       reviewCount: 410,
-      image: "/img/maruti.avif",
+      image: "/img/marutisuzukidesire.avif",
       mileage: "25.71 kmpl",
       engine: "1197 cc Petrol / CNG",
       chargingOrFuel: "Petrol / CNG",
@@ -282,17 +282,17 @@ const DATA = {
         {
           name: "Tata Punch",
           price: "₹6.13 – 10.20 Lakh",
-          image: "/img/tata.avif",
+          image: "/img/tatapunch.jpg",
           tag: "Micro SUV",
         },
         {
           name: "Hyundai Exter",
           price: "₹6.13 – 10.28 Lakh",
-          image: "/img/hyundai.avif",
+          image: "/img/hyundaiexter.avif",
           tag: "City SUV",
         },
       ],
-      gallery: ["/img/maruti.avif", "/img/tata.avif"],
+      gallery: ["/img/desire.webp", "/img/desire.webp"],
       faqs: [
         {
           q: "What is the mileage of Maruti Suzuki Dzire?",
@@ -309,7 +309,7 @@ const DATA = {
       baseExShowroomLakhs: 6.13,
       rating: 4.6,
       reviewCount: 265,
-      image: "/img/hyundai.avif",
+      image: "/img/hyundaiexter.avif",
       mileage: "19.4 kmpl",
       engine: "1197 cc Petrol / CNG",
       chargingOrFuel: "Petrol / CNG",
@@ -376,11 +376,11 @@ const DATA = {
         {
           name: "Tata Punch",
           price: "₹6.13 – 10.20 Lakh",
-          image: "/img/tata.avif",
+          image: "/img/tatapunch.jpg",
           tag: "5-Star Safety",
         },
       ],
-      gallery: ["/img/hyundai.avif", "/img/kia.png"],
+      gallery: ["/img/hyundaiexter.avif", "/img/hyundaiexter.avif"],
       faqs: [
         {
           q: "Does Hyundai Exter come with CNG?",
@@ -397,7 +397,7 @@ const DATA = {
       baseExShowroomLakhs: 10.9,
       rating: 4.7,
       reviewCount: 298,
-      image: "/img/kia.png",
+      image: "/img/kiasonet.webp",
       mileage: "17.7 kmpl",
       engine: "1.5L Petrol / Diesel",
       chargingOrFuel: "Petrol / Diesel",
@@ -464,11 +464,11 @@ const DATA = {
         {
           name: "MG Hector",
           price: "₹13.99 – 22.24 Lakh",
-          image: "/img/mg.png",
+          image: "/img/mghector.webp",
           tag: "Spacious SUV",
         },
       ],
-      gallery: ["/img/kia.png", "/img/hyundai.avif"],
+      gallery: ["/img/kiasonet.webp", "/img/kiasonet.webp"],
       faqs: [
         {
           q: "What engines are available in Kia Seltos?",
@@ -485,7 +485,7 @@ const DATA = {
       baseExShowroomLakhs: 13.99,
       rating: 4.5,
       reviewCount: 185,
-      image: "/img/mg.png",
+      image: "/img/mghector.webp",
       mileage: "13.79 kmpl",
       engine: "1.5L Turbo Petrol",
       chargingOrFuel: "Petrol",
@@ -552,11 +552,11 @@ const DATA = {
         {
           name: "Kia Seltos",
           price: "₹10.90 – 20.35 Lakh",
-          image: "/img/kia.png",
+          image: "/img/kiasonet.webp",
           tag: "Compact SUV",
         },
       ],
-      gallery: ["/img/mg.png", "/img/tata.avif"],
+      gallery: ["/img/mghector.webp", "/img/mghector.webp"],
       faqs: [
         {
           q: "Is MG Hector good for family road trips?",
@@ -573,7 +573,7 @@ const DATA = {
       baseExShowroomLakhs: 6.49,
       rating: 4.6,
       reviewCount: 312,
-      image: "/img/maruti.avif",
+      image: "/img/marutisuzukiswift.jpeg",
       mileage: "24.8 kmpl",
       engine: "1.2L Z-Series Petrol",
       chargingOrFuel: "Petrol / CNG",
@@ -640,11 +640,11 @@ const DATA = {
         {
           name: "Maruti Suzuki Dzire",
           price: "₹6.79 – 10.14 Lakh",
-          image: "/img/maruti.avif",
+          image: "/img/desire.webp",
           tag: "Compact Sedan",
         },
       ],
-      gallery: ["/img/maruti.avif", "/img/hyundai.avif"],
+      gallery: ["/img/marutisuzukiswift.jpeg", "/img/marutisuzukiswift.jpeg"],
       faqs: [
         {
           q: "What is the mileage of Maruti Suzuki Swift?",
@@ -663,7 +663,7 @@ const DATA = {
       baseExShowroomLakhs: 0.75,
       rating: 4.7,
       reviewCount: 540,
-      image: "/img/hero.avif",
+      image: "/img/herospelander.webp",
       mileage: "65 kmpl",
       engine: "97.2 cc",
       chargingOrFuel: "Petrol",
@@ -740,11 +740,11 @@ const DATA = {
         {
           name: "Honda Shine",
           price: "₹79,000 – 95,000",
-          image: "/img/honda.avif",
+          image: "/img/hondashine.avif",
           tag: "125cc commuter",
         },
       ],
-      gallery: ["/img/hero.avif", "/img/yamaha.avif", "/img/royal-enfield.avif"],
+      gallery: ["/img/herospelander.webp", "/img/herospelander.webp", "/img/herospelander.webp"],
       faqs: [
         {
           q: "What is the real-world mileage of Hero Splendor Plus?",
@@ -761,7 +761,7 @@ const DATA = {
       baseExShowroomLakhs: 0.79,
       rating: 4.7,
       reviewCount: 380,
-      image: "/img/honda.avif",
+      image: "/img/herospelander.webp",
       mileage: "55 kmpl",
       engine: "123.94 cc",
       chargingOrFuel: "Petrol",
@@ -828,11 +828,11 @@ const DATA = {
         {
           name: "Hero Splendor Plus",
           price: "₹75,000 – 90,000",
-          image: "/img/hero.avif",
+          image: "/img/herospelander.webp",
           tag: "Commuter King",
         },
       ],
-      gallery: ["/img/honda.avif", "/img/hero.avif"],
+      gallery: ["/img/hondashine.avif", "/img/hondashine.avif"],
       faqs: [
         {
           q: "Does Honda Shine 125 have a 5-speed gearbox?",
@@ -849,7 +849,7 @@ const DATA = {
       baseExShowroomLakhs: 1.93,
       rating: 4.8,
       reviewCount: 460,
-      image: "/img/royal-enfield.avif",
+      image: "/img/royalenfilled.avif",
       mileage: "35 kmpl",
       engine: "349 cc Air-Oil Cooled",
       chargingOrFuel: "Petrol",
@@ -907,11 +907,11 @@ const DATA = {
         {
           name: "Yamaha MT-15",
           price: "₹1.68 – 1.74 Lakh",
-          image: "/img/yamaha.avif",
+          image: "/img/yamahamt.avif",
           tag: "Streetfighter",
         },
       ],
-      gallery: ["/img/royal-enfield.avif", "/img/yamaha.avif"],
+      gallery: ["/img/royalenfilled.avif", "/img/royalenfilled.avif"],
       faqs: [
         {
           q: "What is the engine capacity of Royal Enfield Classic 350?",
@@ -928,7 +928,7 @@ const DATA = {
       baseExShowroomLakhs: 1.68,
       rating: 4.7,
       reviewCount: 230,
-      image: "/img/yamaha.avif",
+      image: "/img/yamahamt.avif",
       mileage: "48 kmpl",
       engine: "155 cc Liquid-Cooled",
       chargingOrFuel: "Petrol",
@@ -986,11 +986,11 @@ const DATA = {
         {
           name: "Hero Xtreme 200R",
           price: "₹1.35 – 1.45 Lakh",
-          image: "/img/hero.avif",
+          image: "/img/heroxtream.avif",
           tag: "Sports Commuter",
         },
       ],
-      gallery: ["/img/yamaha.avif", "/img/hero.avif"],
+      gallery: ["/img/yamahamt.avif", "/img/yamahamt.avif"],
       faqs: [
         {
           q: "Does Yamaha MT-15 have a 6-speed gearbox?",
@@ -1007,7 +1007,7 @@ const DATA = {
       baseExShowroomLakhs: 1.35,
       rating: 4.5,
       reviewCount: 155,
-      image: "/img/hero.avif",
+      image: "/img/heroxtream200.avif",
       mileage: "40 kmpl",
       engine: "199.6 cc",
       chargingOrFuel: "Petrol",
@@ -1065,11 +1065,11 @@ const DATA = {
         {
           name: "Honda Shine 125",
           price: "₹79,000 – 95,000",
-          image: "/img/honda.avif",
+          image: "/img/hondashine.avif",
           tag: "125cc Commuter",
         },
       ],
-      gallery: ["/img/hero.avif"],
+      gallery: ["/img/heroxteam200.avif"],
       faqs: [
         {
           q: "Is Hero Xtreme 200R good for daily office travel?",
@@ -1086,7 +1086,7 @@ const DATA = {
       baseExShowroomLakhs: 0.87,
       rating: 4.7,
       reviewCount: 290,
-      image: "/img/honda.avif",
+      image: "/img/herosp.avif",
       mileage: "60 kmpl",
       engine: "123.94 cc",
       chargingOrFuel: "Petrol",
@@ -1144,11 +1144,11 @@ const DATA = {
         {
           name: "Hero Splendor Plus",
           price: "₹75,000 – 90,000",
-          image: "/img/hero.avif",
+          image: "/img/herospelander.webp",
           tag: "Commuter",
         },
       ],
-      gallery: ["/img/honda.avif"],
+      gallery: ["/img/herosp.avif"],
       faqs: [
         {
           q: "What is the mileage of Honda SP 125?",
@@ -1167,7 +1167,7 @@ const DATA = {
       baseExShowroomLakhs: 8.5,
       rating: 4.6,
       reviewCount: 190,
-      image: "/img/Mahindra-Logo.png",
+      image: "/img/mahindratractor.webp",
       mileage: "Fuel Efficient",
       engine: "45 HP / 4-Cylinder",
       chargingOrFuel: "Diesel",
@@ -1222,7 +1222,7 @@ const DATA = {
         },
       ],
       similarVehicles: [],
-      gallery: ["/img/Mahindra-Logo.png"],
+      gallery: ["/img/mahindratractor.webp"],
       faqs: [
         {
           q: "Is Mahindra 575 DI suitable for farming as well as haulage?",
@@ -1239,7 +1239,7 @@ const DATA = {
       baseExShowroomLakhs: 11.5,
       rating: 4.7,
       reviewCount: 140,
-      image: "/img/Mahindra-Logo.png",
+      image: "/img/johndeertractor.webp",
       mileage: "Fuel Efficient",
       engine: "55 HP / 3-Cylinder Turbo",
       chargingOrFuel: "Diesel",
@@ -1294,7 +1294,7 @@ const DATA = {
         },
       ],
       similarVehicles: [],
-      gallery: ["/img/Mahindra-Logo.png"],
+      gallery: ["/img/johndeertractor.webp"],
       faqs: [
         {
           q: "What is the lifting capacity of John Deere 5310?",
@@ -1311,7 +1311,7 @@ const DATA = {
       baseExShowroomLakhs: 8.25,
       rating: 4.6,
       reviewCount: 175,
-      image: "/img/Mahindra-Logo.png",
+      image: "/img/swaraj744.jpg",
       mileage: "Fuel Efficient",
       engine: "48 HP / 3-Cylinder",
       chargingOrFuel: "Diesel",
@@ -1366,7 +1366,7 @@ const DATA = {
         },
       ],
       similarVehicles: [],
-      gallery: ["/img/Mahindra-Logo.png"],
+      gallery: ["/img/swaraj744.jpg"],
       faqs: [],
     },
     {
@@ -1378,7 +1378,7 @@ const DATA = {
       baseExShowroomLakhs: 8.5,
       rating: 4.5,
       reviewCount: 120,
-      image: "/img/Mahindra-Logo.png",
+      image: "/img/eicher480.webp",
       mileage: "Fuel Efficient",
       engine: "45 HP / 3-Cylinder",
       chargingOrFuel: "Diesel",
@@ -1431,7 +1431,7 @@ const DATA = {
         },
       ],
       similarVehicles: [],
-      gallery: ["/img/Mahindra-Logo.png"],
+      gallery: ["/img/eicher480.webp"],
       faqs: [],
     },
     {
@@ -1443,7 +1443,7 @@ const DATA = {
       baseExShowroomLakhs: 8.9,
       rating: 4.6,
       reviewCount: 110,
-      image: "/img/Mahindra-Logo.png",
+      image: "/img/sonalika.jpg",
       mileage: "Fuel Efficient",
       engine: "52 HP / 3-Cylinder",
       chargingOrFuel: "Diesel",
@@ -1496,7 +1496,7 @@ const DATA = {
         },
       ],
       similarVehicles: [],
-      gallery: ["/img/Mahindra-Logo.png"],
+      gallery: ["/img/sonalika.jpg"],
       faqs: [],
     },
     {
@@ -1508,7 +1508,7 @@ const DATA = {
       baseExShowroomLakhs: 7.4,
       rating: 4.6,
       reviewCount: 150,
-      image: "/img/Mahindra-Logo.png",
+      image: "/img/masseytractor.jpg",
       mileage: "Fuel Efficient",
       engine: "42 HP / 3-Cylinder",
       chargingOrFuel: "Diesel",
@@ -1561,7 +1561,7 @@ const DATA = {
         },
       ],
       similarVehicles: [],
-      gallery: ["/img/Mahindra-Logo.png"],
+      gallery: ["/img/masseytractor.jpg"],
       faqs: [],
     },
   ],
@@ -1575,7 +1575,7 @@ const DATA = {
       baseExShowroomLakhs: 14.49,
       rating: 4.6,
       reviewCount: 212,
-      image: "/img/tata.avif",
+      image: "/img/tatanexon.jpg",
       mileage: "312 km/charge",
       engine: "40.5 kWh Battery",
       chargingOrFuel: "56 min (DC Fast)",
@@ -1642,14 +1642,14 @@ const DATA = {
         {
           name: "MG Windsor EV",
           price: "₹13.50 – 15.50 Lakh",
-          image: "/img/mg.png",
+          image: "/img/mgwinder.webp",
           tag: "Lounge EV",
         },
       ],
       gallery: [
-        "/img/tata.avif",
-        "/img/ola-electric.avif",
-        "/img/ather-energy.avif",
+        "/img/TATANEXONEVV.jpg",
+        "/img/TATANEXONEVV.jpg",
+        "/img/TATANEXONEVV.jpg",
       ],
       faqs: [
         {
@@ -1667,7 +1667,7 @@ const DATA = {
       baseExShowroomLakhs: 13.5,
       rating: 4.7,
       reviewCount: 178,
-      image: "/img/mg.png",
+      image: "/img/mgwinderwebp",
       mileage: "331 km/charge",
       engine: "38 kWh Battery",
       chargingOrFuel: "55 min (DC Fast)",
@@ -1723,11 +1723,11 @@ const DATA = {
         {
           name: "Tata Nexon.ev",
           price: "₹14.49 – 19.99 Lakh",
-          image: "/img/tata.avif",
+          image: "/img/tatanexon.jpg",
           tag: "Electric SUV",
         },
       ],
-      gallery: ["/img/mg.png", "/img/tata.avif"],
+      gallery: ["/img/mgwinder.webp", "/img/mgwinder.webp"],
       faqs: [],
     },
     {
@@ -1739,7 +1739,7 @@ const DATA = {
       baseExShowroomLakhs: 15.99,
       rating: 4.7,
       reviewCount: 132,
-      image: "/img/maruti.avif",
+      image: "/img/EVITARA.jpg",
       mileage: "500 km/charge",
       engine: "49 / 61 kWh Battery",
       chargingOrFuel: "DC Fast Charge",
@@ -1792,7 +1792,7 @@ const DATA = {
         },
       ],
       similarVehicles: [],
-      gallery: ["/img/maruti.avif"],
+      gallery: ["/img/EVITARA.jpg"],
       faqs: [],
     },
     {
@@ -1804,7 +1804,7 @@ const DATA = {
       baseExShowroomLakhs: 1.26,
       rating: 4.7,
       reviewCount: 340,
-      image: "/img/ather-energy.avif",
+      image: "/img/ather450.jpg",
       mileage: "150 km/charge",
       engine: "3.7 kWh Battery",
       chargingOrFuel: "Fast Charge",
@@ -1857,7 +1857,7 @@ const DATA = {
         },
       ],
       similarVehicles: [],
-      gallery: ["/img/ather-energy.avif", "/img/ola-electric.avif"],
+      gallery: ["/img/ather450.jpg", "/img/ahter450.jpg"],
       faqs: [],
     },
     {
@@ -1869,7 +1869,7 @@ const DATA = {
       baseExShowroomLakhs: 1.15,
       rating: 4.4,
       reviewCount: 280,
-      image: "/img/ola-electric.avif",
+      image: "/img/ola.jpg",
       mileage: "195 km/charge",
       engine: "4 kWh Battery",
       chargingOrFuel: "Home Charger",
@@ -1922,7 +1922,7 @@ const DATA = {
         },
       ],
       similarVehicles: [],
-      gallery: ["/img/ola-electric.avif", "/img/ather-energy.avif"],
+      gallery: ["/img/ola.jpg", "/img/ola.jpg"],
       faqs: [],
     },
     {
@@ -1934,7 +1934,7 @@ const DATA = {
       baseExShowroomLakhs: 17.99,
       rating: 4.7,
       reviewCount: 164,
-      image: "/img/hyundai.avif",
+      image: "/img/CRETAEV.jpg",
       mileage: "473 km/charge",
       engine: "51.4 kWh Battery",
       chargingOrFuel: "58 min (DC Fast)",
@@ -1987,7 +1987,7 @@ const DATA = {
         },
       ],
       similarVehicles: [],
-      gallery: ["/img/hyundai.avif", "/img/tata.avif"],
+      gallery: ["/img/CREATAEV.jpg", "/img/CREATAEV.jpg"],
       faqs: [],
     },
   ],
@@ -2112,8 +2112,8 @@ export default function PopularVehicles() {
     variantFilter === "All"
       ? vehicle.versions || []
       : (vehicle.versions || []).filter((v) =>
-          (v.tags || []).includes(variantFilter)
-        );
+        (v.tags || []).includes(variantFilter)
+      );
 
   const maxLoanSlider = Math.max(
     1,
@@ -2124,56 +2124,74 @@ export default function PopularVehicles() {
     <div className="bg-white min-h-screen text-[#0f172a]">
       <Header />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-        {/* GREY BREADCRUMB */}
-        {/* <nav aria-label="Breadcrumb" className="mb-6 rounded-lg bg-slate-100 px-4 py-3 text-sm text-slate-600">
-          <span className="font-medium">Home</span>
-          <span className="mx-2 text-slate-400">/</span>
-          <span className="font-semibold text-slate-700">Popular Vehicles</span>
-        </nav> */}
+      <main className="container mx-auto px-4 py-6 md:py-10 max-w-[1400px]">
 
-        {/* PAGE HEADING */}
-        <div className="mb-6">
-          <h1 className="text-2xl md:text-3xl font-bold text-[#0f172a] tracking-tight">
-            Popular {activeLabel} in India
-          </h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Explore India&apos;s most popular {activeLabel.toLowerCase()},
-            compare prices, specs, and on-road calculations.
-          </p>
-        </div>
 
-        {/* CATEGORY FILTER PILLS (NAVY BLUE) */}
-        <div className="flex items-center gap-2.5 mb-4 overflow-x-auto pb-1">
-          {CATEGORIES.map((cat) => {
-            const Icon =
-              cat === "Car"
-                ? FaCarSide
-                : cat === "Bike"
-                ? FaMotorcycle
-                : cat === "Tractor"
-                ? FaTractor
-                : FaBolt;
-            const isSelected = active === cat;
-            return (
-              <button
-                type="button"
-                key={cat}
-                onClick={() => setActive(cat)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold border transition-all whitespace-nowrap ${
-                  isSelected
-                    ? "bg-[#172554] text-white border-[#172554] shadow-sm"
-                    : "bg-[#172554]/5 text-[#0f172a] border-[#1E7FB0]/30 hover:bg-[#172554] hover:text-white hover:border-[#172554]"
-                }`}
+        {/* PAGE HEADING & CATEGORY FILTER PILLS */}
+        <section
+          className="mb-6 rounded-2xl p-5 sm:p-6 border border-[#0F294A] shadow-sm text-white"
+          style={{
+            background:
+              "linear-gradient(125deg, #091B33 0%, #0F294A 55%, #1E7FB0 100%)",
+          }}
+        >
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span
+                className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1.5"
+                style={{ backgroundColor: "rgba(255,255,255,0.16)", color: "#E6F3FA" }}
               >
-                <Icon className="text-sm" />
-                <span>
-                  {cat === "EV" ? "Electric (EVs)" : CATEGORY_LABELS[cat]}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+                Auto Bazar • Popular Picks
+              </span>
+              <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white">
+                Popular {activeLabel} in India
+              </h1>
+              <p className="mt-1 text-xs md:text-sm text-sky-100">
+                Explore India&apos;s most popular {activeLabel.toLowerCase()}, compare
+                prices, specs, and on-road calculations.
+              </p>
+            </div>
+
+            <div
+              className="self-start md:self-auto px-3.5 py-2 rounded-xl border border-white/15 text-xs font-bold"
+              style={{ backgroundColor: "rgba(255,255,255,0.10)" }}
+            >
+              {active === "EV" ? "Electric (EVs)" : CATEGORY_LABELS[active]}
+            </div>
+          </div>
+
+          {/* CATEGORY FILTER PILLS */}
+          <div className="flex items-center gap-2.5 mt-5 pt-4 border-t border-white/15 overflow-x-auto pb-1">
+            {CATEGORIES.map((cat) => {
+              const Icon =
+                cat === "Car"
+                  ? FaCarSide
+                  : cat === "Bike"
+                    ? FaMotorcycle
+                    : cat === "Tractor"
+                      ? FaTractor
+                      : FaBolt;
+              const isSelected = active === cat;
+              return (
+                <button
+                  type="button"
+                  key={cat}
+                  onClick={() => setActive(cat)}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs md:text-sm font-bold border transition-all whitespace-nowrap ${isSelected
+                    ? "bg-white border-white shadow-xs"
+                    : "bg-white/10 text-white border-white/20 hover:bg-white/20"
+                    }`}
+                  style={isSelected ? { color: "#0F294A" } : undefined}
+                >
+                  <Icon className="text-xs" />
+                  <span>
+                    {cat === "EV" ? "Electric (EVs)" : CATEGORY_LABELS[cat]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
 
         {/* 6 MODELS SWITCHER STRIP FOR ACTIVE CATEGORY (NAVY BLUE) */}
         <div className="flex items-center gap-2 mb-7 overflow-x-auto pb-1">
@@ -2184,11 +2202,10 @@ export default function PopularVehicles() {
                 type="button"
                 key={item.id}
                 onClick={() => setSelectedModelIdx(idx)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition whitespace-nowrap ${
-                  activeModel
-                    ? "bg-[#172554] text-white border-[#172554]"
-                    : "bg-[#172554]/5 text-[#1E7FB0] border-[#1E7FB0]/30 hover:bg-[#172554] hover:text-white hover:border-[#172554]"
-                }`}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition whitespace-nowrap ${activeModel
+                  ? "bg-[#172554] text-white border-[#172554]"
+                  : "bg-[#172554]/5 text-[#1E7FB0] border-[#1E7FB0]/30 hover:bg-[#172554] hover:text-white hover:border-[#172554]"
+                  }`}
               >
                 {item.name}
               </button>
@@ -2225,11 +2242,10 @@ export default function PopularVehicles() {
                     type="button"
                     key={idx}
                     onClick={() => setActiveImageIdx(idx)}
-                    className={`w-6 h-4 rounded overflow-hidden border transition ${
-                      activeImageIdx === idx
-                        ? "border-[#172554] ring-2 ring-[#1E7FB0]/30"
-                        : "border-slate-300 opacity-60 hover:opacity-100"
-                    }`}
+                    className={`w-6 h-4 rounded overflow-hidden border transition ${activeImageIdx === idx
+                      ? "border-[#172554] ring-2 ring-[#1E7FB0]/30"
+                      : "border-slate-300 opacity-60 hover:opacity-100"
+                      }`}
                     title={`View ${idx + 1}`}
                   >
                     <SafeImage
@@ -2322,11 +2338,10 @@ export default function PopularVehicles() {
                         key={color}
                         onClick={() => setSelectedColor(color)}
                         title={color}
-                        className={`w-5 h-5 rounded-full border transition ${
-                          selectedColor === color
-                            ? "ring-2 ring-offset-1 ring-[#0f172a] border-white scale-110"
-                            : "border-slate-300"
-                        }`}
+                        className={`w-5 h-5 rounded-full border transition ${selectedColor === color
+                          ? "ring-2 ring-offset-1 ring-[#0f172a] border-white scale-110"
+                          : "border-slate-300"
+                          }`}
                         style={{
                           backgroundColor: COLOR_HEX[color] || "#94a3b8",
                         }}
@@ -2544,36 +2559,58 @@ export default function PopularVehicles() {
 
         {/* TABBED DETAILS SECTION */}
         <section className="mt-8">
-          <div className="flex gap-6 border-b border-slate-200 overflow-x-auto">
-            {DETAIL_TABS.map((tab) => (
-              <button
-                type="button"
-                key={tab.id}
-                onClick={() => setActiveDetailTab(tab.id)}
-                className={`pb-3 text-sm font-semibold border-b-2 transition whitespace-nowrap ${
-                  activeDetailTab === tab.id
-                    ? "border-[#1E7FB0] text-[#1E7FB0]"
-                    : "border-transparent text-slate-500 hover:text-slate-800"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+          {/* Pill Tabs matching Navy + Sea Blue theme */}
+          <div className="bg-white rounded-2xl border border-slate-200 p-2 flex gap-2 overflow-x-auto shadow-xs">
+            {DETAIL_TABS.map((tab) => {
+              const isTabActive = activeDetailTab === tab.id;
+              return (
+                <button
+                  type="button"
+                  key={tab.id}
+                  onClick={() => setActiveDetailTab(tab.id)}
+                  className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 whitespace-nowrap ${isTabActive
+                    ? "text-white shadow-xs"
+                    : "text-slate-600 hover:bg-[#E6F3FA] hover:text-[#1E7FB0]"
+                    }`}
+                  style={isTabActive ? { backgroundColor: "#1E7FB0" } : undefined}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
           </div>
 
+          {/* 1. SPECS TAB */}
           {activeDetailTab === "specs" && (
-            <div className="mt-5 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
-              <h3 className="text-base font-bold text-[#0f172a] mb-4">
-                Key Specifications of {vehicle.name}
-              </h3>
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <div className="mt-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+              <div className="mb-5">
+                <span
+                  className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1"
+                  style={{ backgroundColor: "#E6F3FA", color: "#1E7FB0" }}
+                >
+                  Technical Sheet
+                </span>
+                <h3
+                  className="text-base sm:text-lg font-extrabold"
+                  style={{ color: "#0F294A" }}
+                >
+                  Key Specifications of {vehicle.name}
+                </h3>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
                 {(vehicle.keySpecs || []).map((spec) => (
                   <div
                     key={spec.label}
-                    className="border border-slate-100 bg-slate-50/70 rounded-xl px-4 py-3"
+                    className="rounded-xl border border-slate-200 bg-[#F4F9FD]/70 hover:border-[#1E7FB0] hover:bg-[#E6F3FA]/50 transition-all duration-200 px-4 py-3.5"
                   >
-                    <p className="text-xs text-slate-500">{spec.label}</p>
-                    <p className="font-bold text-slate-900 mt-0.5">
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                      {spec.label}
+                    </p>
+                    <p
+                      className="text-sm sm:text-base font-extrabold mt-1"
+                      style={{ color: "#0F294A" }}
+                    >
                       {spec.value}
                     </p>
                   </div>
@@ -2582,65 +2619,93 @@ export default function PopularVehicles() {
             </div>
           )}
 
+          {/* 2. VARIANTS TAB */}
           {activeDetailTab === "variants" && (
-            <div className="mt-5 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <h3 className="text-base font-bold text-[#0f172a]">
-                  {vehicle.name} Variants &amp; Price List
-                </h3>
+            <div className="mt-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                  <span
+                    className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1"
+                    style={{ backgroundColor: "#E6F3FA", color: "#1E7FB0" }}
+                  >
+                    Available Trims
+                  </span>
+                  <h3
+                    className="text-base sm:text-lg font-extrabold"
+                    style={{ color: "#0F294A" }}
+                  >
+                    {vehicle.name} Variants &amp; Price List
+                  </h3>
+                </div>
+
                 <div className="flex flex-wrap gap-2">
-                  {versionFilters.map((tag) => (
-                    <button
-                      type="button"
-                      key={tag}
-                      onClick={() => setVariantFilter(tag)}
-                      className={`px-3 py-1 rounded-full text-xs font-semibold border transition ${
-                        variantFilter === tag
-                          ? "bg-[#172554] text-white border-[#172554]"
-                          : "bg-slate-50 text-slate-600 border-slate-200 hover:border-[#172554]"
-                      }`}
-                    >
-                      {tag}
-                    </button>
-                  ))}
+                  {versionFilters.map((tag) => {
+                    const isFilterActive = variantFilter === tag;
+                    return (
+                      <button
+                        type="button"
+                        key={tag}
+                        onClick={() => setVariantFilter(tag)}
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all ${isFilterActive
+                          ? "text-white border-transparent shadow-2xs"
+                          : "bg-[#F4F9FD] text-slate-700 border-slate-200 hover:border-[#1E7FB0] hover:text-[#1E7FB0]"
+                          }`}
+                        style={isFilterActive ? { backgroundColor: "#0F294A" } : undefined}
+                      >
+                        {tag}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-sm">
+              <div className="overflow-x-auto rounded-xl border border-slate-200/80">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
                   <thead>
-                    <tr className="border-b border-slate-200 text-xs text-slate-500 uppercase">
-                      <th className="py-3 px-3">Variant</th>
-                      <th className="py-3 px-3">Fuel &amp; Transmission</th>
-                      <th className="py-3 px-3">Mileage / Range</th>
-                      <th className="py-3 px-3">Ex-Showroom Price</th>
-                      <th className="py-3 px-3 text-right">Action</th>
+                    <tr
+                      className="border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider"
+                      style={{ backgroundColor: "#F4F9FD", color: "#0F294A" }}
+                    >
+                      <th className="py-3 px-4">Variant</th>
+                      <th className="py-3 px-4">Fuel &amp; Transmission</th>
+                      <th className="py-3 px-4">Mileage / Range</th>
+                      <th className="py-3 px-4">Ex-Showroom Price</th>
+                      <th className="py-3 px-4 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 bg-white">
                     {filteredVersions.map((ver) => (
-                      <tr key={ver.name} className="hover:bg-slate-50/80">
-                        <td className="py-3.5 px-3 font-semibold text-slate-900">
-                          {ver.name}
-                          {ver.tags?.[0] && (
-                            <span className="ml-2 text-[11px] bg-slate-100 text-[#0f172a] px-2 py-0.5 rounded font-semibold">
-                              {ver.tags[0]}
-                            </span>
-                          )}
+                      <tr
+                        key={ver.name}
+                        className="hover:bg-[#E6F3FA]/40 transition-colors"
+                      >
+                        <td className="py-3.5 px-4 font-bold" style={{ color: "#0F294A" }}>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span>{ver.name}</span>
+                            {ver.tags?.[0] && (
+                              <span
+                                className="text-[10px] font-bold px-2 py-0.5 rounded-full"
+                                style={{ backgroundColor: "#E6F3FA", color: "#1E7FB0" }}
+                              >
+                                {ver.tags[0]}
+                              </span>
+                            )}
+                          </div>
                         </td>
-                        <td className="py-3.5 px-3 text-slate-600">
+                        <td className="py-3.5 px-4 text-slate-600">
                           {ver.fuel} • {ver.transmission}
                         </td>
-                        <td className="py-3.5 px-3 text-slate-600">
+                        <td className="py-3.5 px-4 text-slate-600 font-medium">
                           {ver.mileage}
                         </td>
-                        <td className="py-3.5 px-3 font-bold text-slate-900">
+                        <td className="py-3.5 px-4 font-extrabold" style={{ color: "#0F294A" }}>
                           {ver.price}
                         </td>
-                        <td className="py-3.5 px-3 text-right">
+                        <td className="py-3.5 px-4 text-right">
                           <button
                             type="button"
-                            className="text-xs font-semibold text-red-600 hover:underline"
+                            className="px-3 py-1.5 rounded-lg text-xs font-bold text-white hover:brightness-95 transition"
+                            style={{ backgroundColor: "#1E7FB0" }}
                           >
                             Get Offers
                           </button>
@@ -2653,38 +2718,55 @@ export default function PopularVehicles() {
             </div>
           )}
 
+          {/* 3. REVIEWS TAB */}
           {activeDetailTab === "reviews" && (
-            <div className="mt-5 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
-              <div className="grid md:grid-cols-3 gap-6 items-center pb-6 border-b border-slate-100">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-4xl font-extrabold text-[#0f172a]">
+            <div className="mt-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+              <div className="grid md:grid-cols-3 gap-6 items-center pb-6 border-b border-slate-200/80">
+                <div
+                  className="p-4 rounded-2xl border"
+                  style={{ backgroundColor: "#F4F9FD", borderColor: "#CBE3F3" }}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className="text-4xl font-extrabold"
+                      style={{ color: "#0F294A" }}
+                    >
                       {vehicle.userReviewSummary?.rating}
                     </span>
-                    <FaStar className="text-amber-400 text-2xl" />
+                    <span
+                      className="w-9 h-9 rounded-xl flex items-center justify-center text-white"
+                      style={{ backgroundColor: "#1E7FB0" }}
+                    >
+                      <FaStar className="text-base" />
+                    </span>
                   </div>
-                  <p className="text-xs text-slate-500 mt-1">
-                    Based on {vehicle.userReviewSummary?.count} verified owners •{" "}
-                    {vehicle.userReviewSummary?.recommendPercent}% recommend
+                  <p className="text-xs font-semibold text-slate-600 mt-2">
+                    Based on {vehicle.userReviewSummary?.count} verified owners
                   </p>
+                  <span
+                    className="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full mt-2"
+                    style={{ backgroundColor: "#E6F3FA", color: "#1E7FB0" }}
+                  >
+                    {vehicle.userReviewSummary?.recommendPercent}% recommend
+                  </span>
                 </div>
 
-                <div className="md:col-span-2 space-y-1.5">
+                <div className="md:col-span-2 space-y-2">
                   {(vehicle.userReviewSummary?.breakdown || []).map((row) => (
-                    <div
-                      key={row.label}
-                      className="flex items-center gap-3 text-xs"
-                    >
-                      <span className="w-12 text-slate-600 font-medium">
+                    <div key={row.label} className="flex items-center gap-3 text-xs">
+                      <span className="w-12 font-semibold text-slate-600">
                         {row.label}
                       </span>
-                      <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+                      <div className="flex-1 h-2.5 bg-slate-100 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-[#1E7FB0] rounded-full"
-                          style={{ width: `${row.percent}%` }}
+                          className="h-full rounded-full transition-all duration-300"
+                          style={{
+                            width: `${row.percent}%`,
+                            backgroundColor: "#1E7FB0",
+                          }}
                         />
                       </div>
-                      <span className="w-9 text-right text-slate-500">
+                      <span className="w-10 text-right font-bold text-slate-600">
                         {row.percent}%
                       </span>
                     </div>
@@ -2697,20 +2779,26 @@ export default function PopularVehicles() {
                   {vehicle.reviews.map((rev) => (
                     <div
                       key={rev.id}
-                      className="p-4 rounded-xl border border-slate-100 bg-slate-50/50"
+                      className="p-4 rounded-xl border border-slate-200 bg-[#F4F9FD]/60 hover:border-[#1E7FB0] transition-colors"
                     >
-                      <div className="flex justify-between items-center mb-1">
-                        <span className="font-bold text-sm text-slate-900">
+                      <div className="flex justify-between items-center gap-2 mb-1.5">
+                        <span
+                          className="font-bold text-xs sm:text-sm"
+                          style={{ color: "#0F294A" }}
+                        >
                           {rev.title}
                         </span>
-                        <span className="text-xs bg-emerald-100 text-emerald-700 font-bold px-2 py-0.5 rounded">
+                        <span
+                          className="text-xs font-bold px-2.5 py-0.5 rounded-full text-white shrink-0"
+                          style={{ backgroundColor: "#1E7FB0" }}
+                        >
                           {rev.rating} ★
                         </span>
                       </div>
                       <p className="text-xs text-slate-600 leading-relaxed">
                         {rev.comment}
                       </p>
-                      <p className="text-[11px] text-slate-400 mt-2">
+                      <p className="text-[11px] text-slate-400 mt-2.5">
                         {rev.user} • {rev.date}
                       </p>
                     </div>
@@ -2724,50 +2812,85 @@ export default function PopularVehicles() {
             </div>
           )}
 
+          {/* 4. VERDICT TAB */}
           {activeDetailTab === "verdict" && (
             <div className="mt-5 space-y-4">
-              <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 grid md:grid-cols-2 gap-6">
-                <div>
-                  <h4 className="text-sm font-bold text-[#0f172a] mb-2">
+              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 grid md:grid-cols-2 gap-6">
+                <div
+                  className="p-4 rounded-xl border"
+                  style={{ backgroundColor: "#F4F9FD", borderColor: "#CBE3F3" }}
+                >
+                  <span
+                    className="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1.5"
+                    style={{ backgroundColor: "#E6F3FA", color: "#1E7FB0" }}
+                  >
+                    2026 Highlights
+                  </span>
+                  <h4
+                    className="text-sm font-extrabold mb-1.5"
+                    style={{ color: "#0F294A" }}
+                  >
                     Latest Update
                   </h4>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     {vehicle.latestUpdate}
                   </p>
                 </div>
-                <div>
-                  <h4 className="text-sm font-bold text-[#0f172a] mb-2">
+
+                <div
+                  className="p-4 rounded-xl border"
+                  style={{ backgroundColor: "#F4F9FD", borderColor: "#CBE3F3" }}
+                >
+                  <span
+                    className="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1.5"
+                    style={{ backgroundColor: "#E6F3FA", color: "#1E7FB0" }}
+                  >
+                    Road Test Note
+                  </span>
+                  <h4
+                    className="text-sm font-extrabold mb-1.5"
+                    style={{ color: "#0F294A" }}
+                  >
                     Expert Review Summary
                   </h4>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     {vehicle.expertSummary}
                   </p>
                 </div>
               </div>
 
               <div className="grid md:grid-cols-2 gap-4">
-                <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
-                  <h4 className="font-bold text-emerald-700 mb-3 flex items-center gap-2 text-sm">
-                    <FaCheckCircle /> Pros
+                <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                  <h4
+                    className="font-extrabold mb-3 flex items-center gap-2 text-sm"
+                    style={{ color: "#0F294A" }}
+                  >
+                    <FaCheckCircle style={{ color: "#1E7FB0" }} /> Pros
                   </h4>
-                  <ul className="space-y-2 text-sm text-slate-700">
+                  <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700">
                     {vehicle.pros.map((p, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <FaCheckCircle className="text-emerald-500 mt-1 shrink-0" />
+                      <li key={i} className="flex items-start gap-2.5">
+                        <FaCheckCircle
+                          className="mt-0.5 shrink-0"
+                          style={{ color: "#1E7FB0" }}
+                        />
                         <span>{p}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm">
-                  <h4 className="font-bold text-red-600 mb-3 flex items-center gap-2 text-sm">
-                    <FaTimesCircle /> Cons
+                <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                  <h4
+                    className="font-extrabold mb-3 flex items-center gap-2 text-sm"
+                    style={{ color: "#0F294A" }}
+                  >
+                    <FaTimesCircle className="text-slate-400" /> Cons
                   </h4>
-                  <ul className="space-y-2 text-sm text-slate-700">
+                  <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700">
                     {vehicle.cons.map((c, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <FaTimesCircle className="text-red-500 mt-1 shrink-0" />
+                      <li key={i} className="flex items-start gap-2.5">
+                        <FaTimesCircle className="text-slate-400 mt-0.5 shrink-0" />
                         <span>{c}</span>
                       </li>
                     ))}
@@ -2777,73 +2900,132 @@ export default function PopularVehicles() {
             </div>
           )}
         </section>
-
         {/* NAVY KEY HIGHLIGHTS BANNER + COMPACT VARIANTS PREVIEW */}
         <section className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-6 bg-white text-slate-900 p-6 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
-            <h3 className="text-base font-bold text-[#1E7FB0] mb-4">
-              Key Highlights
-            </h3>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+          {/* Left: Navy Blue Key Highlights Banner */}
+          <div
+            className="lg:col-span-6 text-white p-6 rounded-2xl shadow-md flex flex-col justify-between relative overflow-hidden"
+            style={{
+              background: "linear-gradient(135deg, #0F294A 0%, #163E6C 60%, #1E7FB0 100%)",
+            }}
+          >
+            <div className="flex items-center justify-between gap-2 mb-5">
               <div>
-                <FaStar className="mx-auto text-amber-400 text-lg mb-1" />
-                <div className="text-base font-bold">
+                <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/15 text-sky-200 mb-1">
+                  Quick Snapshot
+                </span>
+                <h3 className="text-base sm:text-lg font-extrabold text-white">
+                  Key Highlights
+                </h3>
+              </div>
+              <span className="text-[11px] font-semibold text-sky-200 bg-white/10 px-3 py-1 rounded-full border border-white/15">
+                {vehicle.brand}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+              <div className="rounded-xl bg-white/10 border border-white/15 p-3 backdrop-blur-xs hover:bg-white/15 transition-colors">
+                <div className="w-8 h-8 mx-auto mb-2 rounded-lg bg-[#1E7FB0]/40 flex items-center justify-center">
+                  <FaStar className="text-sky-300 text-sm" />
+                </div>
+                <div className="text-sm sm:text-base font-extrabold text-white">
                   {vehicle.rating.toFixed(1)} / 5
                 </div>
-                <div className="text-[11px] text-slate-500">
+                <div className="text-[11px] text-sky-200/90 mt-0.5">
                   {vehicle.reviewCount}+ Owners
                 </div>
               </div>
-              <div>
-                <FaShieldAlt className="mx-auto text-emerald-400 text-lg mb-1" />
-                <div className="text-base font-bold">5-Star Rated</div>
-                <div className="text-[11px] text-slate-500">Safety Build</div>
+
+              <div className="rounded-xl bg-white/10 border border-white/15 p-3 backdrop-blur-xs hover:bg-white/15 transition-colors">
+                <div className="w-8 h-8 mx-auto mb-2 rounded-lg bg-[#1E7FB0]/40 flex items-center justify-center">
+                  <FaShieldAlt className="text-sky-300 text-sm" />
+                </div>
+                <div className="text-sm sm:text-base font-extrabold text-white">
+                  5-Star Rated
+                </div>
+                <div className="text-[11px] text-sky-200/90 mt-0.5">
+                  Safety Build
+                </div>
               </div>
-              <div>
-                <FaBolt className="mx-auto text-amber-300 text-lg mb-1" />
-                <div className="text-base font-bold">
+
+              <div className="rounded-xl bg-white/10 border border-white/15 p-3 backdrop-blur-xs hover:bg-white/15 transition-colors">
+                <div className="w-8 h-8 mx-auto mb-2 rounded-lg bg-[#1E7FB0]/40 flex items-center justify-center">
+                  <FaBolt className="text-sky-300 text-sm" />
+                </div>
+                <div className="text-sm sm:text-base font-extrabold text-white">
                   {vehicle.mileage.split(" ")[0]}
                 </div>
-                <div className="text-[11px] text-slate-500">
+                <div className="text-[11px] text-sky-200/90 mt-0.5">
                   {active === "EV" ? "Range / Charge" : "Claimed Mileage"}
                 </div>
               </div>
-              <div>
-                <FaGasPump className="mx-auto text-amber-300 text-lg mb-1" />
-                <div className="text-base font-bold">
+
+              <div className="rounded-xl bg-white/10 border border-white/15 p-3 backdrop-blur-xs hover:bg-white/15 transition-colors">
+                <div className="w-8 h-8 mx-auto mb-2 rounded-lg bg-[#1E7FB0]/40 flex items-center justify-center">
+                  <FaGasPump className="text-sky-300 text-sm" />
+                </div>
+                <div className="text-sm sm:text-base font-extrabold text-white">
                   {vehicle.price.split("–")[0].trim()}
                 </div>
-                <div className="text-[11px] text-slate-500">
+                <div className="text-[11px] text-sky-200/90 mt-0.5">
                   Starting Price
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5">
-            <div className="flex justify-between items-center mb-3">
-              <h3 className="text-base font-bold text-[#0f172a]">Variants</h3>
+          {/* Right: Compact Variants Preview Card */}
+          <div className="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
+            <div className="flex justify-between items-center mb-4">
+              <div>
+                <span
+                  className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1"
+                  style={{ backgroundColor: "#E6F3FA", color: "#1E7FB0" }}
+                >
+                  Trim Lineup
+                </span>
+                <h3
+                  className="text-base sm:text-lg font-extrabold"
+                  style={{ color: "#0F294A" }}
+                >
+                  Variants
+                </h3>
+              </div>
+
               <button
                 type="button"
                 onClick={() => setActiveDetailTab("variants")}
-                className="text-xs font-semibold text-[#0f172a] hover:underline"
+                className="text-xs font-bold px-3 py-1.5 rounded-lg transition-colors hover:bg-[#1E7FB0] hover:text-white"
+                style={{ backgroundColor: "#E6F3FA", color: "#1E7FB0" }}
               >
                 Compare All ({vehicle.versions?.length || 0})
               </button>
             </div>
-            <div className="divide-y divide-slate-100 text-xs">
+
+            <div className="space-y-2.5 text-xs">
               {(vehicle.versions || []).slice(0, 3).map((ver) => (
                 <div
                   key={ver.name}
-                  className="py-2.5 flex items-center justify-between gap-2"
+                  onClick={() => setActiveDetailTab("variants")}
+                  className="p-3 rounded-xl border border-slate-200/90 bg-[#F4F9FD]/60 hover:border-[#1E7FB0] hover:bg-[#E6F3FA]/60 transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer group"
                 >
-                  <div>
-                    <p className="font-bold text-slate-800">{ver.name}</p>
-                    <p className="text-slate-400">
+                  <div className="min-w-0">
+                    <p
+                      className="font-extrabold text-sm group-hover:text-[#1E7FB0] transition-colors truncate"
+                      style={{ color: "#0F294A" }}
+                    >
+                      {ver.name}
+                    </p>
+                    <p className="text-[11px] text-slate-500 mt-0.5">
                       {ver.transmission} • {ver.mileage}
                     </p>
                   </div>
-                  <span className="font-bold text-slate-900">{ver.price}</span>
+                  <span
+                    className="font-extrabold text-xs sm:text-sm px-2.5 py-1 rounded-lg bg-white border border-slate-200 shrink-0"
+                    style={{ color: "#1E7FB0" }}
+                  >
+                    {ver.price}
+                  </span>
                 </div>
               ))}
             </div>
@@ -2852,34 +3034,45 @@ export default function PopularVehicles() {
 
         {/* SIMILAR VEHICLES */}
         {hasRelated && (
-          <section className="mt-8 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold text-[#0f172a]">
-                Similar {activeLabel} to Consider
-              </h3>
+          <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div>
+                <span
+                  className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1"
+                  style={{ backgroundColor: "#E6F3FA", color: "#1E7FB0" }}
+                >
+                  Recommended Alternatives
+                </span>
+                <h3
+                  className="text-lg sm:text-xl font-extrabold font-display"
+                  style={{ color: "#0F294A" }}
+                >
+                  Similar {activeLabel} to Consider
+                </h3>
+              </div>
+
               {relatedVehicles.length > 1 && (
-                <div className="flex gap-2">
+                <div className="flex items-center gap-2">
                   <button
                     type="button"
+                    aria-label="Previous similar vehicle"
                     onClick={() =>
                       setRelatedIndex(
                         (prev) =>
-                          (prev - 1 + relatedVehicles.length) %
-                          relatedVehicles.length
+                          (prev - 1 + relatedVehicles.length) % relatedVehicles.length
                       )
                     }
-                    className="p-2 rounded-full border border-slate-200 hover:bg-slate-50"
+                    className="w-9 h-9 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-700 hover:border-[#1E7FB0] hover:bg-[#1E7FB0] hover:text-white transition-all duration-200 shadow-2xs"
                   >
                     <FaChevronLeft className="text-xs" />
                   </button>
                   <button
                     type="button"
+                    aria-label="Next similar vehicle"
                     onClick={() =>
-                      setRelatedIndex(
-                        (prev) => (prev + 1) % relatedVehicles.length
-                      )
+                      setRelatedIndex((prev) => (prev + 1) % relatedVehicles.length)
                     }
-                    className="p-2 rounded-full border border-slate-200 hover:bg-slate-50"
+                    className="w-9 h-9 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-700 hover:border-[#1E7FB0] hover:bg-[#1E7FB0] hover:text-white transition-all duration-200 shadow-2xs"
                   >
                     <FaChevronRight className="text-xs" />
                   </button>
@@ -2887,65 +3080,104 @@ export default function PopularVehicles() {
               )}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
               {relatedVehicles.map((item, idx) => (
                 <div
                   key={item.name}
-                  className={`rounded-xl border p-4 transition ${
-                    idx === relatedIndex
-                      ? "border-[#172554] bg-slate-50"
-                      : "border-slate-200/80 bg-white"
-                  }`}
+                  onClick={() => setRelatedIndex(idx)}
+                  className="group relative rounded-2xl border border-slate-200 hover:border-[#1E7FB0] bg-white p-4 transition-all duration-300 ease-out cursor-pointer hover:-translate-y-1 hover:shadow-md overflow-hidden"
                 >
-                  <div className="h-32 bg-slate-50 rounded-lg flex items-center justify-center p-2 mb-3">
+                  {/* Sabhi cards par uniform top line */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-1 transition-all duration-300 group-hover:h-1.5"
+                    style={{
+                      background: "linear-gradient(90deg, #0F294A 0%, #1E7FB0 100%)",
+                    }}
+                  />
+
+                  <div className="h-32 bg-transparent flex items-center justify-center p-2 mb-3.5">
                     <SafeImage
                       src={item.image}
                       alt={item.name}
-                      className="max-h-24 w-auto object-contain"
+                      className="max-h-28 w-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
-                  <span className="text-[11px] font-semibold text-[#0f172a] bg-slate-100 px-2 py-0.5 rounded">
-                    {item.tag}
-                  </span>
-                  <h4 className="font-bold text-slate-900 mt-1.5">
+
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className="text-[10px] font-bold px-2.5 py-0.5 rounded-full"
+                      style={{ backgroundColor: "#E6F3FA", color: "#1E7FB0" }}
+                    >
+                      {item.tag}
+                    </span>
+                  </div>
+
+                  <h4
+                    className="font-extrabold text-sm sm:text-base mt-2 group-hover:text-[#1E7FB0] transition-colors line-clamp-1"
+                    style={{ color: "#0F294A" }}
+                  >
                     {item.name}
                   </h4>
-                  <p className="text-sm font-semibold text-red-600 mt-0.5">
-                    {item.price}
-                  </p>
+
+                  <div className="mt-2 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                    <p
+                      className="text-sm font-extrabold"
+                      style={{ color: "#1E7FB0" }}
+                    >
+                      {item.price}
+                    </p>
+                    <span
+                      className="inline-flex items-center gap-1 text-[11px] font-bold group-hover:translate-x-0.5 transition-transform"
+                      style={{ color: "#0F294A" }}
+                    >
+                      View <FaChevronRight className="text-[9px]" />
+                    </span>
+                  </div>
                 </div>
               ))}
             </div>
           </section>
         )}
-
-        {/* FAQs ACCORDION */}
+        {/* FAQs DROPDOWN */}
         {vehicle.faqs && vehicle.faqs.length > 0 && (
-          <section className="mt-8 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
-            <h3 className="text-lg font-bold text-[#0f172a] mb-4">
+          <section className="mt-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+            <h3
+              className="text-lg sm:text-xl font-extrabold mb-4"
+              style={{ color: "#0F294A" }}
+            >
               Frequently Asked Questions about {vehicle.name}
             </h3>
-            <div className="divide-y divide-slate-100">
+
+            <div className="divide-y divide-slate-200 border-t border-b border-slate-200">
               {vehicle.faqs.map((faq, idx) => {
                 const isOpen = openFaqIndex === idx;
                 return (
-                  <div key={idx} className="py-3.5 first:pt-0 last:pb-0">
+                  <div key={idx} className="py-3.5">
                     <button
                       type="button"
                       onClick={() => setOpenFaqIndex(isOpen ? -1 : idx)}
-                      className="w-full flex items-center justify-between text-left font-semibold text-sm text-slate-900"
+                      aria-expanded={isOpen}
+                      className="w-full flex items-center justify-between gap-4 text-left transition-colors group"
                     >
-                      <span>{faq.q}</span>
+                      <span
+                        className="text-xs sm:text-sm font-bold leading-snug transition-colors"
+                        style={{ color: isOpen ? "#1E7FB0" : "#0F294A" }}
+                      >
+                        {faq.q}
+                      </span>
+
                       <FaChevronDown
-                        className={`text-xs text-slate-400 transition-transform ${
-                          isOpen ? "rotate-180 text-[#0f172a]" : ""
-                        }`}
+                        className={`text-xs shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : ""
+                          }`}
+                        style={{ color: isOpen ? "#1E7FB0" : "#0F294A" }}
                       />
                     </button>
+
                     {isOpen && (
-                      <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                      <div className="mt-2.5 pr-6 text-xs sm:text-sm text-slate-600 leading-relaxed">
                         {faq.a}
-                      </p>
+                      </div>
                     )}
                   </div>
                 );
@@ -2953,6 +3185,8 @@ export default function PopularVehicles() {
             </div>
           </section>
         )}
+
+
       </main>
 
       <Footer />

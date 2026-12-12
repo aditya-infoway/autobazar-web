@@ -139,10 +139,10 @@ const ServiceCenters = () => {
   const allBrands = [
     { name: 'Maruti', category: 'Car', logo: '/img/maruti.avif' },
     { name: 'Tata', category: 'Car', logo: '/img/tata.avif' },
-    { name: 'Kia', category: 'Car', logo: '/img/kia.png' },
+    { name: 'Kia', category: 'Car', logo: '/img/kia.jpg' },
     { name: 'Toyota', category: 'Car', logo: '/img/toyota.avif' },
     { name: 'Hyundai', category: 'Car', logo: '/img/hyundai.avif' },
-    { name: 'Mahindra', category: 'Car', logo: '/img/Mahindra-Logo.png' },
+    { name: 'Mahindra', category: 'Car', logo: '/img/mahindra.webp' },
     { name: 'Honda', category: 'Car', logo: '/img/honda.avif' },
     { name: 'MG', category: 'Car', logo: '/img/mg.png' },
     { name: 'Hero', category: 'Bike', logo: '/img/hero.avif' },
