@@ -1,6 +1,6 @@
 // src/pages/VehicleDetail.jsx
 import { useState, useEffect, useMemo } from 'react'
-import { useParams, Link, useNavigate } from 'react-router-dom'
+import { useParams, useLocation, Link, useNavigate } from 'react-router-dom'
 import {
   FaHeart,
   FaShareAlt,
@@ -51,6 +51,7 @@ const COLOR_OPTIONS = [
 
 const VehicleDetail = () => {
   const { id, category } = useParams()
+  const location = useLocation()
   const navigate = useNavigate()
   const { cityId, priceMultiplier } = useCity()
   const { addView } = useRecentlyViewed()
@@ -93,17 +94,59 @@ const VehicleDetail = () => {
     ? id.split('-').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
     : ''
 
-  const vehicleData = useMemo(
-    () => getVehicleDetailBySlug(id, vehicleName),
-    [id, vehicleName]
-  )
+  const compareVehicle = location.state?.vehicleFromCompare
+
+  const vehicleData = useMemo(() => {
+    const base = getVehicleDetailBySlug(id, vehicleName)
+    if (!compareVehicle) return base
+
+    const formattedPrice =
+      typeof compareVehicle.price === 'number'
+        ? `₹ ${(compareVehicle.price / 100000).toFixed(2)} Lakh`
+        : compareVehicle.price || base.price
+
+    const compareImg = compareVehicle.image
+    const mergedImages = compareImg
+      ? [compareImg, ...(base.images || []).filter((img) => img !== compareImg)]
+      : base.images
+
+    return {
+      ...base,
+      name: `${compareVehicle.brand || ''} ${compareVehicle.name || base.name}`.trim(),
+      brand: compareVehicle.brand || base.brand,
+      price: formattedPrice,
+      rating: compareVehicle.rating || base.rating,
+      fuelType: compareVehicle.fuel || base.fuelType,
+      transmission: compareVehicle.transmission || base.transmission,
+      mileage: compareVehicle.mileage
+        ? `${compareVehicle.mileage} kmpl`
+        : compareVehicle.range
+          ? `${compareVehicle.range} km`
+          : base.mileage,
+      seating: compareVehicle.seating
+        ? `${compareVehicle.seating} Seater`
+        : base.seating,
+      images: mergedImages,
+      variants:
+        base.variants && base.variants.length > 0
+          ? [
+            {
+              ...base.variants[0],
+              name: `${compareVehicle.name} Standard`,
+              price: formattedPrice,
+            },
+            ...base.variants.slice(1),
+          ]
+          : base.variants,
+    }
+  }, [id, vehicleName, compareVehicle])
 
   useEffect(() => {
     setSelectedImage(0)
     setSelectedVariant(0)
   }, [id])
 
-  
+
   const variantObj = vehicleData.variants[selectedVariant] || vehicleData.variants[0]
   const variantPriceStr = variantObj?.price
 
@@ -189,19 +232,19 @@ const VehicleDetail = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] pb-14">
+    <div className="min-h-screen bg-[#FFFFFF] pb-14 overflow-x-hidden max-w-full">
       <Header />
 
-      <main className="container mx-auto px-4 md:px-6 py-5 md:py-8 max-w-[1400px]">
+     <main className="container mx-auto px-4 md:px-6 pt-2 pb-6 md:py-4 max-w-[1400px]">
         {/* Sticky Location Selector */}
-        <div className="sticky sticky-below-header z-30 -mx-4 px-4 md:px-0 mb-5 bg-[#F4F6FA]/95 backdrop-blur border-b border-gray-200/80 md:static md:border-0 md:bg-transparent md:mx-0">
+       <div className="sticky sticky-below-header z-30 px-3 md:px-0 mb-2 bg-[#F4F6FA]/95 backdrop-blur border-b border-gray-200/80 md:static md:border-0 md:bg-transparent">
           <LocationSelector />
         </div>
 
         {/* Modern Hero Title Header (No Breadcrumb) */}
         <div
           id="section-overview"
-          className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white border border-gray-200/80 rounded-2xl p-4 md:p-6 mb-5 shadow-sm"
+          className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white border border-gray-200/80 rounded-2xl p-4 md:p-5 mb-3 shadow-sm"
         >
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
@@ -257,7 +300,7 @@ const VehicleDetail = () => {
         </div>
 
         {/* Sub-Navigation Jump Tabs */}
-        <div className="bg-white border border-gray-200/80 rounded-xl px-4 md:px-6 mb-6 shadow-sm overflow-x-auto scrollbar-hide">
+        <div className="bg-white border border-gray-200/80 rounded-xl px-4 md:px-6 mb-3.5 shadow-sm overflow-x-auto scrollbar-hide">
           <div className="flex items-center gap-7 min-w-max">
             {jumpTabs.map((tab) => {
               const isActive = activeTab === tab.id
@@ -477,19 +520,24 @@ const VehicleDetail = () => {
               </div>
             </div>
 
+
             {/* Variants Selector */}
-            <div id="section-variants" className="rounded-2xl bg-white border border-gray-200/80 shadow-sm p-5 md:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <div>
+
+            <div
+              id="section-variants"
+              className="w-full max-w-full rounded-2xl bg-white border border-gray-200/80 shadow-sm p-4 sm:p-5 md:p-6 overflow-hidden"
+            >
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <div className="min-w-0">
                   <h2 className="text-lg font-display font-extrabold text-gray-900">Select Variant</h2>
-                  <p className="text-xs text-gray-500">Choose a trim to update estimated EMI & offers</p>
+                  <p className="text-xs text-gray-500">Choose a trim to update estimated EMI &amp; offers</p>
                 </div>
-                <span className="text-xs font-bold text-primary-blue bg-blue-50 px-3 py-1 rounded-full">
+                <span className="shrink-0 text-xs font-bold text-primary-blue bg-blue-50 px-3 py-1 rounded-full">
                   {vehicleData.variants.length} Variants
                 </span>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
                 {vehicleData.variants.map((variant, index) => {
                   const active = selectedVariant === index
                   return (
@@ -497,24 +545,28 @@ const VehicleDetail = () => {
                       key={variant.name}
                       type="button"
                       onClick={() => setSelectedVariant(index)}
-                      className={`text-left p-4 rounded-xl border-2 transition-all ${active
-                        ? 'border-primary-blue bg-blue-50/40 shadow-sm'
-                        : 'border-gray-200/80 hover:border-gray-300 bg-white'
+                      className={`w-full min-w-0 text-left p-3.5 sm:p-4 rounded-xl border-2 transition-all overflow-hidden ${active
+                          ? 'border-primary-blue bg-blue-50/40 shadow-sm'
+                          : 'border-gray-200/80 hover:border-gray-300 bg-white'
                         }`}
                     >
-                      <div className="flex justify-between items-start gap-3">
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
+                      <div className="flex items-start justify-between gap-2 w-full min-w-0">
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-2 flex-wrap">
                             <h3 className="font-extrabold text-sm text-gray-900">{variant.name}</h3>
                             {active && (
-                              <span className="px-2 py-0.5 rounded bg-primary-blue text-white text-[10px] font-bold">
+                              <span className="shrink-0 px-2 py-0.5 rounded bg-primary-blue text-white text-[10px] font-bold">
                                 Selected
                               </span>
                             )}
                           </div>
-                          <p className="text-xs text-gray-500 mt-1 truncate">{variant.features.join(' • ')}</p>
+                          <p className="text-xs text-gray-500 mt-1 break-words">
+                            {variant.features.join(' • ')}
+                          </p>
                         </div>
-                        <p className="text-sm font-extrabold text-primary-red whitespace-nowrap">{variant.price}</p>
+                        <p className="text-xs sm:text-sm font-extrabold text-primary-red shrink-0 text-right">
+                          {variant.price}
+                        </p>
                       </div>
                     </button>
                   )
@@ -618,7 +670,7 @@ const VehicleDetail = () => {
             </div>
 
             {/* Interactive EMI Calculator */}
-            {/* Interactive EMI Calculator */}
+
             <div
               id="section-emi"
               className="rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden"
@@ -662,7 +714,7 @@ const VehicleDetail = () => {
                 </div>
               </div>
             </div>
-          
+
           </div>
 
           {/* Right Column: Deep-Navy Summary Card */}

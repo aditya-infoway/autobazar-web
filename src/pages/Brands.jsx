@@ -79,7 +79,7 @@ const Brands = () => {
     <div className="min-h-screen bg-white pb-12">
       <Header />
 
-      <main className="container mx-auto px-4 py-6 md:py-10 max-w-[1400px]">
+      <main className="container mx-auto px-4 py-6 max-w-[1400px]">
 
         {/* Navy blue banner */}
         <section
