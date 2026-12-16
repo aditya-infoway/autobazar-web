@@ -144,7 +144,7 @@ const AutomobileByBrands = () => {
               key={tab}
               type="button"
               onClick={() => handleTabChange(tab)}
-              className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all duration-300 touch-manipulation sm:rounded-none sm:px-6 sm:py-2 sm:text-body-lg ${
+              className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] sm:px-4 sm:py-2.5 sm:text-sm font-semibold transition-all duration-300 touch-manipulation sm:rounded-none sm:px-6 sm:py-2 sm:text-body-lg ${
                 activeTab === tab
                   ? 'bg-primary-blue text-white shadow-md max-sm:!border-b-0 tab-active sm:bg-transparent sm:text-primary-blue sm:shadow-none'
                   : 'bg-gray-100 text-gray-600 ring-1 ring-gray-200/80 sm:ring-0 sm:bg-transparent hover:text-primary-blue'
@@ -161,7 +161,7 @@ const AutomobileByBrands = () => {
           <button
             type="button"
             onClick={handlePrev}
-            className="flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-600 shadow-sm hover:border-primary-blue hover:bg-primary-blue hover:text-white transition-all duration-300"
+            className="flex h-6 w-6 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-600 shadow-sm hover:border-primary-blue hover:bg-primary-blue hover:text-white transition-all duration-300"
           >
             <FaChevronLeft className="text-[10px] sm:text-xs" />
           </button>

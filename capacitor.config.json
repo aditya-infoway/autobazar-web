@@ -1,6 +1,6 @@
 {
   "appId": "com.autobazar.app",
-  "appName": "Auto Bazar",
+  "appName": "AutoBazar",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"

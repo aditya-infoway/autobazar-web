@@ -67,7 +67,6 @@ const EXPLORE_CATEGORIES = [
   },
 ]
 
-// Renders the category photo with a placeholder fallback
 const CategoryImage = ({ src, alt, Icon }) => {
   const [imgFailed, setImgFailed] = useState(false)
   return (
@@ -88,8 +87,6 @@ const CategoryImage = ({ src, alt, Icon }) => {
   )
 }
 
-// Updated CategoryCard per requested design:
-
 const CategoryCard = ({ label, icon: Icon, image, path, accent, onSelect }) => (
   <div className="flex flex-col gap-2.5">
     <button
@@ -99,13 +96,11 @@ const CategoryCard = ({ label, icon: Icon, image, path, accent, onSelect }) => (
     >
       <CategoryImage src={image} alt={label} Icon={Icon} />
 
-      {/* Icon placed in the top right, sitting over the curve */}
       <div className={`absolute top-0 right-0 p-3 rounded-bl-3xl ${accent}`}>
         <Icon className="text-white text-base" />
       </div>
     </button>
 
-    {/* Category name now sits below the box */}
     <span className="text-center text-slate-900 font-extrabold text-sm tracking-wide">
       {label}
     </span>
@@ -202,8 +197,8 @@ export default function MobileActionDock() {
 
   return (
     <>
-      <div className="fixed bottom-0 left-0 right-0 z-[65] lg:hidden px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        <div className="max-w-lg mx-auto rounded-full bg-gradient-to-r from-primary-red to-primary-red-end border border-gray-200/90 shadow-[0_8px_32px_rgba(15,23,42,0.14)] px-1.5 py-1.5">
+      <div className="fixed bottom-0 left-0 right-0 z-[65] lg:hidden px-3 pb-1">
+        <div className="max-w-lg mx-auto rounded-full bg-gradient-to-r from-primary-red to-primary-red-end border border-gray-200/90 shadow-[0_8px_32px_rgba(15,23,42,0.14)] px-1.5 py-2">
           <div className="flex items-center justify-between">
             {NAV_ITEMS.map((item) => {
               const { key, label, icon: Icon, path, sheet } = item
@@ -216,7 +211,7 @@ export default function MobileActionDock() {
                   key={key}
                   type="button"
                   onClick={() => handleTabClick(item)}
-                  className={`flex-1 flex flex-col items-center justify-center gap-0.5 rounded-full py-2 min-h-[52px] transition-all duration-200 touch-manipulation active:scale-[0.95] ${active
+                  className={`flex-1 flex flex-col items-center justify-center gap-0.5 rounded-full py-1.5 min-h-[46px] transition-all duration-200 touch-manipulation active:scale-[0.95] ${active
                     ? 'bg-gradient-to-r from-[#fff] to-[#fff] text-primary-red shadow-md'
                     : 'text-white'
                     }`}
@@ -263,9 +258,12 @@ export default function MobileActionDock() {
 
             <div className="overflow-y-auto px-5 pb-2">
               <div className="grid grid-cols-2 gap-x-4 gap-y-6">
-                {EXPLORE_CATEGORIES.map((category) => (
-                  <CategoryCard key={category.key} {...category} onSelect={goToCategory} />
-                ))}
+                {EXPLORE_CATEGORIES.map((category) => {
+                  const { key, ...cardProps } = category
+                  return (
+                    <CategoryCard key={key} {...cardProps} onSelect={goToCategory} />
+                  )
+                })}
               </div>
             </div>
 
@@ -338,7 +336,6 @@ export default function MobileActionDock() {
                     onClick={onClick}
                     className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-gray-100 bg-gray-50/70 py-5 px-3 active:scale-[0.97] transition-all"
                   >
-
                     <div className="w-11 h-11 rounded-full flex items-center justify-center shadow-sm bg-gradient-to-r from-primary-blue to-primary-blue-end">
                       <Icon className="text-white text-base" />
                     </div>
@@ -346,7 +343,6 @@ export default function MobileActionDock() {
                     <span className="text-xs font-bold text-center leading-tight text-slate-700">
                       {label}
                     </span>
-
                   </button>
                 ))}
               </div>

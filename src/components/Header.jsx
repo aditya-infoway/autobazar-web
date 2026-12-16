@@ -143,9 +143,9 @@ function SiteBreadcrumb() {
 
   return (
     <div className="border-b border-slate-200/80 bg-slate-50/90">
-      <nav
+     <nav
         aria-label="Breadcrumb"
-        className="container mx-auto flex flex-wrap items-center gap-1.5 px-4 py-2.5 text-xs text-slate-500 sm:text-[13px]"
+        className="container mx-auto flex flex-wrap items-center gap-1.5 px-4 py-0.5 text-xs text-slate-500 sm:py-1 sm:text-[13px]"
       >
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1
@@ -186,7 +186,7 @@ const MobileLink = ({ to, icon: Icon, label, desc, onClick }) => (
   <Link
     to={to}
     onClick={onClick}
-    className="group flex min-h-12 items-center gap-3 rounded-xl px-2 py-1.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+    className="group flex min-h-11 items-center gap-3 rounded-xl px-2 py-1.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
   >
     <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-blue-50 text-primary-blue transition-colors group-hover:bg-primary-blue group-hover:text-white">
       <Icon className="text-sm" />
@@ -292,8 +292,9 @@ const Header = () => {
   return (
     <>
       <header className="app-header fixed left-0 right-0 top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
-        {/* Dark top bar (hidden on phones to save space) */}
-        <div className="hidden h-8 bg-[#060f1e] text-blue-100 sm:block">
+
+        {/* Dark top bar */}
+        <div className="flex h-8 bg-[#060f1e] text-blue-100">
           <div className="mx-auto grid h-full w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-4 text-[11px] font-medium lg:grid-cols-[1fr_auto_1fr] lg:gap-4 lg:text-xs">
             <div className="flex min-w-0 items-center gap-3">
               <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
@@ -314,15 +315,15 @@ const Header = () => {
           </div>
         </div>
 
-        <div className="container mx-auto px-4">
-          <div className="flex h-[72px] items-center justify-between gap-2 md:h-20 lg:gap-3">
-            <Link to="/" className="group flex shrink-0 items-center space-x-2">
+        <div className="container mx-auto px-5 sm:px-6">
+          <div className="flex h-16 items-center justify-between gap-2 md:h-20 lg:gap-3">
+            <Link to="/" className="group flex shrink-0 items-center">
               <SafeImage
                 src="/logo-dark.png"
                 alt="Auto Bazar"
                 fallbackSrc={LOGO_IMAGE_FALLBACK}
                 loading="eager"
-                className="h-8 w-auto transition-transform duration-300 group-hover:scale-105 md:h-10"
+                className="h-10 w-auto transition-transform duration-300 group-hover:scale-105 md:h-10"
               />
             </Link>
 
@@ -506,20 +507,20 @@ const Header = () => {
               </div>
             </div>
 
-            {/* Mobile: location trigger and menu button */}
+            {/* Mobile: location icon only and toggle button */}
             <div className="ml-auto flex items-center gap-1.5 lg:hidden">
               <button
                 type="button"
                 onClick={() => setLocationOpen(true)}
-                className="flex max-w-[120px] items-center gap-1.5 rounded-lg px-2.5 py-2 text-slate-800 transition-colors hover:bg-blue-50"
+                className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 bg-white text-primary-blue transition-colors hover:bg-blue-50"
                 aria-label="Select location"
+                title={selectedCity}
               >
-                <FaMapMarkerAlt className="shrink-0 text-primary-blue" />
-                <span className="truncate text-xs font-semibold">{selectedCity}</span>
+                <FaMapMarkerAlt className="text-sm" />
               </button>
 
               <button
-                className="menu-toggle relative z-[60] grid h-11 w-11 place-items-center rounded-xl border border-slate-200 bg-white text-xl text-slate-700 transition hover:bg-blue-50 hover:text-primary-blue"
+                className="menu-toggle relative z-[60] grid h-9 w-9 place-items-center rounded-lg border border-slate-200 bg-white text-lg text-slate-700 transition hover:bg-blue-50 hover:text-primary-blue"
                 onClick={(e) => {
                   e.stopPropagation()
                   setIsMenuOpen(!isMenuOpen)
@@ -535,8 +536,9 @@ const Header = () => {
       </header>
 
       {/* Spacers: one for the main bar, one for the top bar (sm and up) */}
-      <div className="app-header-spacer" aria-hidden="true" />
-      <div className="hidden h-8 sm:block" aria-hidden="true" />
+      
+      <div className="app-header-spacer h-24 md:h-28" aria-hidden="true" />
+      <div className="hidden  sm:block" aria-hidden="true" />
 
       {/* Global Breadcrumb Bar (All pages except Home, Admin, SignIn) */}
       <SiteBreadcrumb />
@@ -555,7 +557,7 @@ const Header = () => {
       >
         <div className="flex h-full flex-col">
           <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 sm:px-5">
-            <Link to="/" className="flex items-center space-x-2" onClick={handleLinkClick}>
+            <Link to="/" className="flex items-center" onClick={handleLinkClick}>
               <SafeImage
                 src="/logo-dark.png"
                 alt="Auto Bazar"
@@ -566,15 +568,15 @@ const Header = () => {
             </Link>
             <button
               onClick={() => setIsMenuOpen(false)}
-              className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-200 text-slate-700 transition hover:bg-blue-50 hover:text-primary-blue"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-slate-200 text-slate-700 transition hover:bg-blue-50 hover:text-primary-blue"
               aria-label="Close menu"
             >
-              <FaTimes className="text-lg" />
+              <FaTimes className="text-base" />
             </button>
           </div>
 
           <nav aria-label="Mobile navigation" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5">
-            <p className="mb-2 text-base font-extrabold text-[#060f1e]">Explore Auto Bazar</p>
+            <p className="mb-2 text-sm font-extrabold text-[#060f1e]">Explore Auto Bazar</p>
 
             <div className="grid gap-1">
               <MobileLink to="/" icon={FaHome} label="Home" onClick={handleLinkClick} />
@@ -612,9 +614,9 @@ const Header = () => {
                     navigate('/account')
                     handleLinkClick()
                   }}
-                  className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white text-sm font-bold text-slate-800 transition hover:bg-blue-50"
+                  className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white text-xs font-bold text-slate-800 transition hover:bg-blue-50"
                 >
-                  <FaUserCircle className="text-base" /> Profile
+                  <FaUserCircle className="text-sm" /> Profile
                 </button>
                 <button
                   type="button"
@@ -622,9 +624,9 @@ const Header = () => {
                     openVendorRegistration()
                     handleLinkClick()
                   }}
-                  className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-primary-blue/30 bg-white text-sm font-bold text-primary-blue transition hover:bg-blue-50"
+                  className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-primary-blue/30 bg-white text-xs font-bold text-primary-blue transition hover:bg-blue-50"
                 >
-                  <FaStore className="text-base" /> Vendor Registration
+                  <FaStore className="text-sm" /> Vendor Registration
                 </button>
                 <button
                   type="button"
@@ -632,9 +634,9 @@ const Header = () => {
                     logout()
                     handleLinkClick()
                   }}
-                  className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white text-sm font-bold text-slate-800 transition hover:bg-gray-50"
+                  className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white text-xs font-bold text-slate-800 transition hover:bg-gray-50"
                 >
-                  <FaSignOutAlt className="text-base" /> Logout
+                  <FaSignOutAlt className="text-sm" /> Logout
                 </button>
               </>
             ) : (
@@ -645,9 +647,9 @@ const Header = () => {
                     openAuth()
                     handleLinkClick()
                   }}
-                  className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary-blue text-sm font-bold text-white shadow-md transition hover:brightness-110"
+                  className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-primary-blue text-xs font-bold text-white shadow-md transition hover:brightness-110"
                 >
-                  <FaUserCircle className="text-base" />
+                  <FaUserCircle className="text-sm" />
                   Sign in
                 </button>
                 <button
@@ -656,9 +658,9 @@ const Header = () => {
                     openAuthAsVendor()
                     handleLinkClick()
                   }}
-                  className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-primary-blue/30 bg-white text-sm font-bold text-primary-blue transition hover:bg-blue-50"
+                  className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-primary-blue/30 bg-white text-xs font-bold text-primary-blue transition hover:bg-blue-50"
                 >
-                  <FaStore className="text-base" />
+                  <FaStore className="text-sm" />
                   Vendor Registration
                 </button>
               </>

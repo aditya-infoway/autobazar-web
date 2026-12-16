@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Capacitor } from '@capacitor/core'
 import SafeImage from './ui/SafeImage'
 import { LOGO_IMAGE_FALLBACK } from '../utils/images'
 import {
@@ -14,8 +13,6 @@ import {
   FaChevronRight,
 } from 'react-icons/fa'
 
-// Your picture for the empty space next to "Find Your Perfect Vehicle".
-// It looks for footer.png in these places, in order, and uses the first one that exists.
 const SECTION_IMAGES = ['/img/footer.png', '/img/vehicles/footer.png', '/footer.png']
 
 function SectionImage() {
@@ -23,7 +20,7 @@ function SectionImage() {
   if (index >= SECTION_IMAGES.length) return null
 
   return (
-    <div className="h-56 sm:h-72 lg:h-[30rem]">
+    <div className="h-44 sm:h-72 lg:h-[30rem]">
       <img
         src={SECTION_IMAGES[index]}
         alt="Cars, bikes, EVs and tractors on Auto Bazar"
@@ -36,36 +33,34 @@ function SectionImage() {
 }
 
 const Footer = () => {
-  if (Capacitor.isNativePlatform()) return null
-
   return (
     <>
       {/* Find Your Perfect Vehicle Section */}
-      <section className="bg-[#EFF6FF] py-12 md:py-14">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
+      <section className="bg-[#EFF6FF] py-7 sm:py-12 md:py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="grid items-center gap-6 sm:gap-10 lg:grid-cols-2 lg:gap-12">
             <div>
-              <Link to="/" className="flex items-center space-x-2 mb-4">
+              <Link to="/" className="mb-3 flex items-center space-x-2 sm:mb-4">
                 <SafeImage
                   src="/logo.png"
                   alt="Auto Bazar"
                   fallbackSrc={LOGO_IMAGE_FALLBACK}
                   loading="eager"
-                  className="h-12 md:h-14 w-auto"
+                  className="h-9 w-auto sm:h-12 md:h-14"
                 />
               </Link>
 
-              <h2 className="font-poppins font-extrabold leading-tight text-4xl md:text-7xl text-[#003399]">
+              <h2 className="font-poppins text-lg font-extrabold leading-tight text-[#003399] sm:text-4xl md:text-7xl">
                 Find Your
                 <br />
                 Perfect Vehicle
               </h2>
 
-              <p className="mt-6 text-xl font-semibold text-primary-red">
+              <p className="mt-2.5 text-xs font-semibold text-primary-red sm:mt-6 sm:text-xl">
                 Cars • Bikes • EVs • Tractors
               </p>
 
-              <p className="mt-6 max-w-2xl text-lg text-slate-600 leading-7">
+              <p className="mt-2.5 max-w-2xl text-[11px] leading-relaxed text-slate-600 sm:mt-6 sm:text-lg sm:leading-7">
                 Trusted by thousands across India. Compare brands,
                 discover the best deals, and connect with verified
                 dealers—all in one place.
@@ -73,50 +68,61 @@ const Footer = () => {
 
               <button
                 type="button"
-                className="mt-10 bg-primary-red flex gap-2 items-center hover:bg-red-700 text-white px-8 py-4 rounded-xl font-semibold transition"
+                className="mt-5 flex items-center gap-1.5 rounded-lg bg-primary-red px-4 py-2 text-xs font-semibold text-white transition hover:bg-red-700 sm:mt-10 sm:gap-2 sm:rounded-xl sm:px-8 sm:py-4 sm:text-base"
               >
-                Explore Vehicles <FaChevronRight size={14} />
+                Explore Vehicles <FaChevronRight className="text-[10px] sm:text-sm" />
               </button>
             </div>
 
-            {/* Picture on the right (below the text on phones and tablets; collapses cleanly if missing) */}
             <SectionImage />
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-gray-300 pb-20 lg:pb-0">
-        <div className="container mx-auto px-6 py-8 md:py-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-6 md:mb-8">
-
+      <footer className="bg-gray-900 pb-0 text-gray-300 lg:pb-0">
+        <div className="container mx-auto px-4 py-6 sm:px-6 sm:py-8 md:py-12">
+          {/* 2 columns per row on phone, 4 columns on desktop */}
+          <div className="mb-5 grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-6 md:mb-8 md:gap-8 lg:grid-cols-4">
             {/* Company Info */}
-            <div className="md:col-span-2 lg:col-span-1">
-              <Link to="/" className="flex items-center space-x-2 mb-4">
+            <div>
+              <Link to="/" className="mb-2.5 flex items-center space-x-2 sm:mb-4">
                 <SafeImage
                   src="/logo.png"
                   alt="Auto Bazar"
                   fallbackSrc={LOGO_IMAGE_FALLBACK}
                   loading="eager"
-                  className="h-12 md:h-14 w-auto"
+                  className="h-8 w-auto sm:h-12 md:h-14"
                 />
               </Link>
 
-              <p className="text-body mb-4">
+              <p className="mb-3 text-[10px] leading-relaxed text-gray-400 sm:mb-4 sm:text-sm">
                 Your trusted partner for finding the perfect vehicle. Explore the best deals on two-wheelers, cars, tractors, and electric vehicles.
               </p>
 
-              <div className="flex space-x-4">
-                <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-blue transition-colors">
+              <div className="flex space-x-2 sm:space-x-4">
+                <a
+                  href="#"
+                  className="flex h-7 w-7 items-center justify-center rounded-full bg-gray-800 text-xs transition-colors hover:bg-primary-blue sm:h-10 sm:w-10 sm:text-base"
+                >
                   <FaFacebook />
                 </a>
-                <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-blue transition-colors">
+                <a
+                  href="#"
+                  className="flex h-7 w-7 items-center justify-center rounded-full bg-gray-800 text-xs transition-colors hover:bg-primary-blue sm:h-10 sm:w-10 sm:text-base"
+                >
                   <FaTwitter />
                 </a>
-                <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-blue transition-colors">
+                <a
+                  href="#"
+                  className="flex h-7 w-7 items-center justify-center rounded-full bg-gray-800 text-xs transition-colors hover:bg-primary-blue sm:h-10 sm:w-10 sm:text-base"
+                >
                   <FaInstagram />
                 </a>
-                <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-blue transition-colors">
+                <a
+                  href="#"
+                  className="flex h-7 w-7 items-center justify-center rounded-full bg-gray-800 text-xs transition-colors hover:bg-primary-blue sm:h-10 sm:w-10 sm:text-base"
+                >
                   <FaLinkedin />
                 </a>
               </div>
@@ -124,71 +130,139 @@ const Footer = () => {
 
             {/* Quick Links */}
             <div>
-              <h3 className="text-h3-lg text-white mb-4 font-display">Quick Links</h3>
-              <ul className="space-y-2">
-                <li><Link to="/" className="text-body hover:text-primary-blue transition-colors">Home</Link></li>
-                <li><Link to="/brands" className="text-body hover:text-primary-blue transition-colors">Brands</Link></li>
-                <li><Link to="/categories" className="text-body hover:text-primary-blue transition-colors">Categories</Link></li>
-                <li><Link to="/service-centers" className="text-body hover:text-primary-blue transition-colors">Service Centers</Link></li>
-                <li><Link to="/contact" className="text-body hover:text-primary-blue transition-colors">Contact Us</Link></li>
-                <li><Link to="/about" className="text-body hover:text-primary-blue transition-colors">About Us</Link></li>
-                <li><Link to="/privacy" className="text-body hover:text-primary-blue transition-colors">Privacy Policy</Link></li>
-                <li><Link to="/terms" className="text-body hover:text-primary-blue transition-colors">Terms & Conditions</Link></li>
+              <h3 className="font-display mb-2.5 text-xs font-bold text-white sm:mb-4 sm:text-base">
+                Quick Links
+              </h3>
+              <ul className="space-y-1.5 sm:space-y-2">
+                <li>
+                  <Link to="/" className="text-[10px] transition-colors hover:text-primary-blue sm:text-sm">
+                    Home
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/brands" className="text-[10px] transition-colors hover:text-primary-blue sm:text-sm">
+                    Brands
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/categories" className="text-[10px] transition-colors hover:text-primary-blue sm:text-sm">
+                    Categories
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/service-centers" className="text-[10px] transition-colors hover:text-primary-blue sm:text-sm">
+                    Service Centers
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/contact" className="text-[10px] transition-colors hover:text-primary-blue sm:text-sm">
+                    Contact Us
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/about" className="text-[10px] transition-colors hover:text-primary-blue sm:text-sm">
+                    About Us
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/privacy" className="text-[10px] transition-colors hover:text-primary-blue sm:text-sm">
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/terms" className="text-[10px] transition-colors hover:text-primary-blue sm:text-sm">
+                    Terms & Conditions
+                  </Link>
+                </li>
               </ul>
             </div>
 
             {/* Categories */}
             <div>
-              <h3 className="text-h3-lg text-white mb-4 font-display">Categories</h3>
-              <ul className="space-y-2">
-                <li><Link to="/vehicles?type=Bike" className="text-body hover:text-primary-blue transition-colors">Bike</Link></li>
-                <li><Link to="/vehicles?type=Car" className="text-body hover:text-primary-blue transition-colors">Car</Link></li>
-                <li><Link to="/vehicles?type=Tractor" className="text-body hover:text-primary-blue transition-colors">Tractor</Link></li>
-                <li><Link to="/vehicles?type=EV" className="text-body hover:text-primary-blue transition-colors">EV</Link></li>
-                <li><Link to="/categories" className="text-body hover:text-primary-blue transition-colors">Used Vehicles</Link></li>
-                <li><Link to="/vehicles" className="text-body hover:text-primary-blue transition-colors">Compare Vehicles</Link></li>
+              <h3 className="font-display mb-2.5 text-xs font-bold text-white sm:mb-4 sm:text-base">
+                Categories
+              </h3>
+              <ul className="space-y-1.5 sm:space-y-2">
+                <li>
+                  <Link to="/vehicles?type=Bike" className="text-[10px] transition-colors hover:text-primary-blue sm:text-sm">
+                    Bike
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/vehicles?type=Car" className="text-[10px] transition-colors hover:text-primary-blue sm:text-sm">
+                    Car
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/vehicles?type=Tractor" className="text-[10px] transition-colors hover:text-primary-blue sm:text-sm">
+                    Tractor
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/vehicles?type=EV" className="text-[10px] transition-colors hover:text-primary-blue sm:text-sm">
+                    EV
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/categories" className="text-[10px] transition-colors hover:text-primary-blue sm:text-sm">
+                    Used Vehicles
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/vehicles" className="text-[10px] transition-colors hover:text-primary-blue sm:text-sm">
+                    Compare Vehicles
+                  </Link>
+                </li>
               </ul>
             </div>
 
             {/* Contact Info */}
             <div>
-              <h3 className="text-h3-lg text-white mb-4 font-display">Contact Us</h3>
-              <ul className="space-y-3">
-                <li className="flex items-start space-x-3">
-                  <FaPhone className="text-primary-blue mt-1 transform rotate-90" />
+              <h3 className="font-display mb-2.5 text-xs font-bold text-white sm:mb-4 sm:text-base">
+                Contact Us
+              </h3>
+              <ul className="space-y-2 sm:space-y-3">
+                <li className="flex items-start space-x-2 sm:space-x-3">
+                  <FaPhone className="mt-0.5 shrink-0 rotate-90 text-[10px] text-primary-blue sm:mt-1 sm:text-sm" />
                   <div className="flex flex-col">
-                    <span className="text-body">+91 90815 40775</span>
-                    <span className="text-body">+91 70691 37473</span>
+                    <span className="text-[10px] sm:text-sm">+91 90815 40775</span>
+                    <span className="text-[10px] sm:text-sm">+91 70691 37473</span>
                   </div>
                 </li>
 
-                <li className="flex items-start space-x-3">
-                  <FaEnvelope className="text-primary-blue mt-1" />
-                  <div className="flex flex-col">
-                    <span className="text-body">autobazar1@gmail.com</span>
-                    <span className="text-body">Support@autobazar.com</span>
+                <li className="flex items-start space-x-2 sm:space-x-3">
+                  <FaEnvelope className="mt-0.5 shrink-0 text-[10px] text-primary-blue sm:mt-1 sm:text-sm" />
+                  <div className="flex min-w-0 flex-col break-all">
+                    <span className="text-[10px] sm:text-sm">autobazar1@gmail.com</span>
+                    <span className="text-[10px] sm:text-sm">Support@autobazar.com</span>
                   </div>
                 </li>
 
-                <li className="flex items-start space-x-3">
-                  <FaMapMarkerAlt className="text-primary-blue mt-1" />
-                  <span className="text-body">Gujarat, India</span>
+                <li className="flex items-start space-x-2 sm:space-x-3">
+                  <FaMapMarkerAlt className="mt-0.5 shrink-0 text-[10px] text-primary-blue sm:mt-1 sm:text-sm" />
+                  <span className="text-[10px] sm:text-sm">Gujarat, India</span>
                 </li>
               </ul>
             </div>
           </div>
 
           {/* Bottom Bar */}
-          <div className="border-t border-gray-800 pt-8 mt-8">
-            <div className="flex flex-col md:flex-row justify-between items-center">
-              <p className="text-body mb-4 md:mb-0">
+          <div className="mt-5 border-t border-gray-800 pt-4 sm:mt-8 sm:pt-8">
+            <div className="flex flex-col items-center justify-between gap-2 md:flex-row">
+              <p className="text-[10px] text-gray-400 sm:text-sm">
                 © 2026 Auto Bazar. All rights reserved.
               </p>
 
-              <div className="flex space-x-6">
-                <Link to="/privacy" className="text-body hover:text-primary-blue transition-colors">Privacy</Link>
-                <Link to="/terms" className="text-body hover:text-primary-blue transition-colors">Terms</Link>
-                <Link to="/sitemap" className="text-body hover:text-primary-blue transition-colors">Sitemap</Link>
+              <div className="flex space-x-4 sm:space-x-6">
+                <Link to="/privacy" className="text-[10px] transition-colors hover:text-primary-blue sm:text-sm">
+                  Privacy
+                </Link>
+                <Link to="/terms" className="text-[10px] transition-colors hover:text-primary-blue sm:text-sm">
+                  Terms
+                </Link>
+                <Link to="/sitemap" className="text-[10px] transition-colors hover:text-primary-blue sm:text-sm">
+                  Sitemap
+                </Link>
               </div>
             </div>
           </div>

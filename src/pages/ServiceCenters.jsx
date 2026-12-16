@@ -307,44 +307,43 @@ const ServiceCenters = () => {
   }
 
   return (
-    <div className="min-h-screen bg-white text-slate-800">
+    <div className="min-h-screen bg-white text-slate-800 overflow-x-hidden max-w-full">
       <Header />
 
       <div className="container mx-auto px-4 pt-6">
         {/* Hero banner */}
-        <section className="relative w-full h-[340px] md:h-[460px] rounded-3xl overflow-hidden shadow-md bg-[#9BBBD4]">
-          <div className="absolute inset-0">
-            <SafeImage
-              src="/img/serviceimage.webp"
-              fallbackSrc="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1600&h=800&fit=crop&q=80"
-              alt="Service Centers"
-              loading="eager"
-              className="h-full w-full object-cover object-[70%_center]"
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background: `linear-gradient(to right, rgba(15, 23, 42, 0.82) 0%, rgba(30, 127, 176, 0.52) 48%, rgba(30, 127, 176, 0.08) 100%)`,
-              }}
-            />
-          </div>
+        <section className="relative w-full h-[300px] sm:h-[340px] md:h-[460px] rounded-3xl overflow-hidden shadow-md bg-[#9BBBD4]">
+  <div className="absolute inset-0">
+    <SafeImage
+      src="/img/serviceimage.webp"
+      fallbackSrc="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1600&h=800&fit=crop&q=80"
+      alt="Service Centers"
+      loading="eager"
+      className="h-full w-full object-cover object-center"
+    />
+    <div
+      className="absolute inset-0"
+      style={{
+        background: `linear-gradient(to right, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.62) 55%, rgba(30, 127, 176, 0.22) 100%)`,
+      }}
+    />
+  </div>
 
-          <div className="relative z-10 px-6 md:px-12 h-full flex items-center">
-            <div className="w-full max-w-xl">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-[10px] sm:text-xs font-bold tracking-[0.15em] text-white ring-1 ring-white/40">
-                <FaTools className="text-[10px]" />
-                SERVICE CENTERS
-              </span>
-              <h1 className="mt-3 text-2xl md:text-4xl font-extrabold text-white font-display leading-tight">
-                Helping you connect to the right service centers
-              </h1>
-              <p className="text-xs md:text-sm text-white/90 mt-2 hidden sm:block">
-                Locate verified workshops, dynamic servicing, and certified vehicle mechanics near you.
-              </p>
-            </div>
-          </div>
-        </section>
-
+  <div className="relative z-10 px-5 sm:px-6 md:px-12 h-full flex items-center">
+    <div className="w-full max-w-xl">
+      <span className="inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-[10px] sm:text-xs font-bold tracking-[0.15em] text-white ring-1 ring-white/40">
+        <FaTools className="text-[10px]" />
+        SERVICE CENTERS
+      </span>
+      <h1 className="mt-3 text-xl sm:text-2xl md:text-4xl font-extrabold text-white font-display leading-tight">
+        Helping you connect to the right service centers
+      </h1>
+      <p className="text-xs md:text-sm text-white/90 mt-2 hidden sm:block">
+        Locate verified workshops, dynamic servicing, and certified vehicle mechanics near you.
+      </p>
+    </div>
+  </div>
+</section>
         {/* Search form */}
         <section className={`${card} relative z-20 mt-6 mx-2 md:mx-8 p-5 md:p-6 shadow-lg`}>
           <form onSubmit={(e) => { e.preventDefault(); handleSearch(); }} className="flex flex-col md:flex-row gap-4">

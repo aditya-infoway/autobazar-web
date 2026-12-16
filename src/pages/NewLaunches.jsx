@@ -728,7 +728,7 @@ export default function NewLaunches() {
     >
       <Header />
 
-      <main className="container mx-auto px-4 py-6 md:py-10 max-w-[1400px]">
+      <main className="container mx-auto px-4 py-6  max-w-[1400px]">
         {/* TOP HEADER BANNER & CATEGORY PILLS */}
         <section
           className="mb-6 rounded-2xl p-5 sm:p-6 border border-[#0F294A] shadow-sm text-white"

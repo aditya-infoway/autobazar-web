@@ -2124,7 +2124,7 @@ export default function PopularVehicles() {
     <div className="bg-white min-h-screen text-[#0f172a]">
       <Header />
 
-      <main className="container mx-auto px-4 py-6 md:py-10 max-w-[1400px]">
+      <main className="container mx-auto px-4 py-6 max-w-[1400px]">
 
 
         {/* PAGE HEADING & CATEGORY FILTER PILLS */}

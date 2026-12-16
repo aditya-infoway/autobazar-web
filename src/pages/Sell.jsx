@@ -222,7 +222,7 @@ export default function Sell() {
     >
       <Header />
 
-      <main className="container mx-auto max-w-6xl px-4 py-6 md:py-10">
+      <main className="container mx-auto max-w-6xl px-4 py-6 ">
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
           {/* Navy Banner (left) */}
           <section

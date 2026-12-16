@@ -25,11 +25,11 @@ import SafeImage from '../components/ui/SafeImage'
 import StoreDetailHeader from '../components/StoreDetailHeader'
 import { getStoreById } from '../data/storeData'
 
-// Navy blue used on this page
-const NAVY = '#0B1739'
-const NAVY_MID = '#102354'
+const DARK_NAVY = '#071430'
+const DARK_NAVY_DEEP = '#040B1C'
+const DARK_NAVY_ACCENT = '#102A5C'
+const SOFT_ICE = '#EEF3FA'
 
-// Brand logos (the same files your "Automobile by Brands" section uses).
 const BRAND_LOGOS = {
   Bike: {
     Hero: '/img/hero.avif',
@@ -60,8 +60,6 @@ const BRAND_LOGOS = {
 
 const getBrandLogo = (type, name) => (BRAND_LOGOS[type] || BRAND_LOGOS.Tractor)[name]
 
-// Shows a brand logo. A brand with no file listed above (for example Nissan, Skoda) is looked up
-// as /img/<brand-name>.webp / .avif / .png / .jpg / .jpeg. If nothing is found, its first letter shows.
 const LOGO_GUESS_EXTS = ['webp', 'avif', 'png', 'jpg', 'jpeg']
 
 function BrandLogo({ logo, name }) {
@@ -75,7 +73,11 @@ function BrandLogo({ logo, name }) {
   }, [logo, name])
 
   if (index >= candidates.length) {
-    return <span className="text-sm font-extrabold" style={{ color: NAVY }}>{name.charAt(0)}</span>
+    return (
+      <span className="text-sm font-extrabold" style={{ color: DARK_NAVY }}>
+        {name.charAt(0)}
+      </span>
+    )
   }
 
   return (
@@ -89,13 +91,11 @@ function BrandLogo({ logo, name }) {
   )
 }
 
-// Previous / Next button of the brand slider
 const brandNavBtn =
   'grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/25 sm:h-10 sm:w-10'
 
-// Look of the small filter buttons (selected = navy)
-const chipOn = 'text-white border-transparent'
-const chipOff = 'bg-white text-slate-600 border-slate-200 hover:border-[#0B1739]/40'
+const chipOn = 'text-white border-transparent shadow-2xs'
+const chipOff = 'bg-white text-slate-600 border-slate-200 hover:border-[#071430]/40'
 
 const VehicleList = () => {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -132,7 +132,6 @@ const VehicleList = () => {
     if (budget) setSelectedBudget(budget)
     if (brand) setSelectedBrand(brand)
   }, [budget, brand])
-
 
   const vehicleData = {
     Car: [
@@ -358,9 +357,15 @@ const VehicleList = () => {
   const sortedVehicles = [...cityFilteredVehicles].sort((a, b) => {
     switch (sortBy) {
       case 'price-low':
-        return parseFloat(a.price.split(' ')[0].replace(/[₹,]/g, '')) - parseFloat(b.price.split(' ')[0].replace(/[₹,]/g, ''))
+        return (
+          parseFloat(a.price.split(' ')[0].replace(/[₹,]/g, '')) -
+          parseFloat(b.price.split(' ')[0].replace(/[₹,]/g, ''))
+        )
       case 'price-high':
-        return parseFloat(b.price.split(' ')[0].replace(/[₹,]/g, '')) - parseFloat(a.price.split(' ')[0].replace(/[₹,]/g, ''))
+        return (
+          parseFloat(b.price.split(' ')[0].replace(/[₹,]/g, '')) -
+          parseFloat(a.price.split(' ')[0].replace(/[₹,]/g, ''))
+        )
       case 'rating':
         return b.rating - a.rating
       default:
@@ -368,29 +373,31 @@ const VehicleList = () => {
     }
   })
 
-  const bodyTypes = vehicleType === 'Car'
-    ? ['SUV', 'Hatchback', 'Sedan', 'MUV', 'Coupe', 'Convertible']
-    : vehicleType === 'Bike'
-      ? ['Sports', 'Cruiser', 'Commuter', 'Adventure']
-      : []
+  const bodyTypes =
+    vehicleType === 'Car'
+      ? ['SUV', 'Hatchback', 'Sedan', 'MUV', 'Coupe', 'Convertible']
+      : vehicleType === 'Bike'
+        ? ['Sports', 'Cruiser', 'Commuter', 'Adventure']
+        : []
 
   const fuelTypes = ['Petrol', 'Diesel', 'Electric', 'CNG', 'Hybrid']
   const transmissions = ['Manual', 'Automatic']
   const seatingOptions = ['2 Seater', '4 Seater', '5 Seater', '6 Seater', '7 Seater', '8 Seater']
   const mileageOptions = ['Under 10 kmpl', '10-15 kmpl', '15-20 kmpl', '20-25 kmpl', 'Above 25 kmpl']
-  const budgetOptions = vehicleType === 'Car'
-    ? ['Under 5 Lakh', '5-10 Lakh', '10-15 Lakh', '15-20 Lakh', '20-30 Lakh', '30-50 Lakh', 'Above 50 Lakh']
-    : vehicleType === 'Bike'
-      ? ['Under ₹50K', '₹50K - ₹1 Lakh', '₹1-2 Lakh', '₹2-3 Lakh', 'Above ₹3 Lakh']
-      : ['Under ₹5 Lakh', '₹5-8 Lakh', '₹8-12 Lakh', '₹12-18 Lakh', 'Above ₹18 Lakh']
+  const budgetOptions =
+    vehicleType === 'Car'
+      ? ['Under 5 Lakh', '5-10 Lakh', '10-15 Lakh', '15-20 Lakh', '20-30 Lakh', '30-50 Lakh', 'Above 50 Lakh']
+      : vehicleType === 'Bike'
+        ? ['Under ₹50K', '₹50K - ₹1 Lakh', '₹1-2 Lakh', '₹2-3 Lakh', 'Above ₹3 Lakh']
+        : ['Under ₹5 Lakh', '₹5-8 Lakh', '₹8-12 Lakh', '₹12-18 Lakh', 'Above ₹18 Lakh']
 
-  const brands = vehicleType === 'Car'
-    ? ['Maruti', 'Hyundai', 'Tata', 'Mahindra', 'Toyota', 'Honda', 'Kia', 'MG', 'Nissan', 'Skoda']
-    : vehicleType === 'Bike'
-      ? ['Hero', 'Honda', 'Bajaj', 'TVS', 'Yamaha', 'Royal Enfield']
-      : ['Mahindra', 'John Deere', 'Sonalika']
+  const brands =
+    vehicleType === 'Car'
+      ? ['Maruti', 'Hyundai', 'Tata', 'Mahindra', 'Toyota', 'Honda', 'Kia', 'MG', 'Nissan', 'Skoda']
+      : vehicleType === 'Bike'
+        ? ['Hero', 'Honda', 'Bajaj', 'TVS', 'Yamaha', 'Royal Enfield']
+        : ['Mahindra', 'John Deere', 'Sonalika']
 
-  // ---- Brand logo slider: moves one logo at a time, with Previous / Next on both sides ----
   const brandsRef = useRef(null)
   const brandTouchStartX = useRef(null)
   const [brandIndex, setBrandIndex] = useState(0)
@@ -398,14 +405,12 @@ const VehicleList = () => {
   const [brandVisible, setBrandVisible] = useState(1)
   const [isPaused, setIsPaused] = useState(false)
 
-  // The last position where the row still fills the slider (no empty space at the end)
   const maxBrandIndex = Math.max(0, brands.length - brandVisible)
 
   useEffect(() => {
     setBrandIndex(0)
   }, [vehicleType])
 
-  // direction: 1 = next logo, -1 = previous logo. Loops around at both ends.
   const moveBrandSlider = useCallback(
     (direction) => {
       setBrandIndex((prev) => {
@@ -432,7 +437,6 @@ const VehicleList = () => {
     moveBrandSlider(distance < 0 ? 1 : -1)
   }
 
-  // Measure one logo card (width + gap) and how many fit in the slider
   const updateBrandMetrics = useCallback(() => {
     const viewport = brandsRef.current
     if (!viewport) return
@@ -452,7 +456,6 @@ const VehicleList = () => {
     return () => window.removeEventListener('resize', updateBrandMetrics)
   }, [updateBrandMetrics, vehicleType, brands.length])
 
-  // Auto-slide one logo every 3.2 seconds (stops while the mouse or a finger is on the slider)
   useEffect(() => {
     if (isPaused || brands.length <= brandVisible) return
     const id = window.setInterval(() => moveBrandSlider(1), 3200)
@@ -460,10 +463,20 @@ const VehicleList = () => {
   }, [isPaused, brands.length, brandVisible, moveBrandSlider])
 
   const features = [
-    'Sunroof', 'Cruise Control', 'Ventilated Seats', 'Wireless Charger',
-    '360 Degree Camera', 'ADAS', 'Airbags', 'ABS',
-    'Power Steering', 'Power Windows', 'Touchscreen Display', 'Alloy Wheels',
-    'Fog Lights', 'Rear Parking Sensors',
+    'Sunroof',
+    'Cruise Control',
+    'Ventilated Seats',
+    'Wireless Charger',
+    '360 Degree Camera',
+    'ADAS',
+    'Airbags',
+    'ABS',
+    'Power Steering',
+    'Power Windows',
+    'Touchscreen Display',
+    'Alloy Wheels',
+    'Fog Lights',
+    'Rear Parking Sensors',
   ]
 
   const toggleFeature = (feature) => {
@@ -525,48 +538,57 @@ const VehicleList = () => {
     })),
   ].filter(Boolean)
 
-  // One small filter group title
   const groupTitle = 'text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2'
 
   return (
-    <div className="min-h-screen bg-[#F4F6FA]">
+    <div className="min-h-screen bg-[#F2F5F9] text-slate-900">
       <Header />
 
       <main className="container mx-auto px-4 md:px-6 py-5 md:py-8 max-w-[1400px]">
         {/* Location Bar */}
-        <div className="sticky sticky-below-header z-30 -mx-4 px-4 md:px-0 mb-5 bg-[#F4F6FA]/95 backdrop-blur border-b border-slate-200 md:static md:border-0 md:bg-transparent md:mx-0">
+        <div className="sticky sticky-below-header z-30 -mx-4 px-4 md:px-0 mb-5 bg-[#F2F5F9]/95 backdrop-blur border-b border-slate-200 md:static md:border-0 md:bg-transparent md:mx-0">
           <LocationSelector />
         </div>
 
-        {/* Navy banner with the brand logo slider */}
+        {/* Dark Navy Banner with Brand Logo Slider */}
         <section
-          className="relative overflow-hidden rounded-xl text-white p-5 md:p-8 mb-6 shadow-md"
-          style={{ background: `linear-gradient(135deg, ${NAVY} 0%, ${NAVY_MID} 100%)` }}
+          className="relative overflow-hidden rounded-2xl text-white px-6 py-10 sm:px-10 sm:py-14 lg:py-16 mb-6 shadow-md"
+          style={{
+            background: `radial-gradient(circle at 88% 18%, ${DARK_NAVY_ACCENT} 0%, ${DARK_NAVY} 52%, ${DARK_NAVY_DEEP} 100%)`,
+          }}
         >
-          <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/5" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/5"
+          />
 
           <div className="relative mb-6">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-[10px] sm:text-xs font-bold tracking-wider uppercase text-white">
-                {selectedStore ? `${selectedStore.brand} at ${selectedStore.city}` : `${vehicleType} Marketplace`}
+            <div className="flex flex-wrap items-center gap-2 mb-2.5">
+              <span className="px-3 py-1 rounded-md bg-white/10 border border-white/15 text-[10px] sm:text-xs font-bold tracking-wider uppercase text-blue-100">
+                {selectedStore
+                  ? `${selectedStore.brand} at ${selectedStore.city}`
+                  : `${vehicleType} Marketplace`}
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] sm:text-xs font-semibold text-blue-100">
+              <span className="px-2.5 py-1 rounded-md bg-white/10 text-[10px] sm:text-xs font-semibold text-blue-100">
                 {sortedVehicles.length} Available
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-extrabold tracking-tight">
+
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-extrabold tracking-tight text-white">
               {selectedStore
                 ? `Products at ${selectedStore.area}`
                 : `${getCategoryTitle()} ${budget ? `Under ${budget}` : 'in India'}`}
             </h1>
-            <p className="text-xs sm:text-sm md:text-base text-blue-100/85 mt-1.5 max-w-2xl">
+
+            <p className="text-xs sm:text-sm md:text-base text-slate-200/90 mt-2 max-w-2xl leading-relaxed">
               {selectedStore
-                ? `Browse ${sortedVehicles.length} ${getCategoryTitle().toLowerCase()} available at this ${vehicleType === 'Tractor' ? 'dealer' : 'showroom'}.`
+                ? `Browse ${sortedVehicles.length} ${getCategoryTitle().toLowerCase()} available at this ${vehicleType === 'Tractor' ? 'dealer' : 'showroom'
+                }.`
                 : `Explore ${sortedVehicles.length} verified ${getCategoryTitle().toLowerCase()} with city-wise pricing, specs, and instant dealer offers.`}
             </p>
           </div>
 
-          {/* Previous button | logo slider | Next button (buttons are vertically centered) */}
+          {/* Brand Logo Slider */}
           <div className="relative flex items-center gap-2 sm:gap-3">
             <button
               type="button"
@@ -611,16 +633,18 @@ const VehicleList = () => {
                         params.set('type', vehicleType)
                         setSearchParams(params, { replace: true })
                       }}
-                      className={`flex-shrink-0 w-[104px] sm:w-36 rounded-lg p-2.5 text-center border transition-all duration-200 ${isActive
-                          ? 'bg-white border-white shadow-lg'
-                          : 'bg-white/10 text-white border-white/15 hover:bg-white/20'
+                      className={`flex-shrink-0 w-[104px] sm:w-36 rounded-xl p-2.5 text-center border transition-all duration-200 ${isActive
+                        ? 'bg-white border-white shadow-lg'
+                        : 'bg-white/10 text-white border-white/15 hover:bg-white/20'
                         }`}
-                      style={isActive ? { color: NAVY } : undefined}
+                      style={isActive ? { color: DARK_NAVY } : undefined}
                     >
-                      <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white flex items-center justify-center mx-auto mb-1.5 p-2 shadow-sm overflow-hidden">
+                      <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white flex items-center justify-center mx-auto mb-1.5 p-2 shadow-xs overflow-hidden">
                         <BrandLogo logo={getBrandLogo(vehicleType, brandName)} name={brandName} />
                       </div>
-                      <span className="block text-[11px] sm:text-xs font-bold truncate">{brandName}</span>
+                      <span className="block text-[11px] sm:text-xs font-bold truncate">
+                        {brandName}
+                      </span>
                     </button>
                   )
                 })}
@@ -639,23 +663,26 @@ const VehicleList = () => {
         </section>
 
         {filteredVehicles.length > cityFilteredVehicles.length && (
-          <p className="text-xs sm:text-sm bg-white border border-slate-200 rounded-lg px-4 py-3 mb-5" style={{ color: NAVY }}>
+          <p
+            className="text-xs sm:text-sm bg-white border border-slate-200 rounded-xl px-4 py-3 mb-5 font-medium"
+            style={{ color: DARK_NAVY }}
+          >
             Some listings are hidden for {cityId} (availability). Change city above to see the full catalogue.
           </p>
         )}
 
         {selectedStore && <StoreDetailHeader store={selectedStore} />}
 
-        {/* Phones only: a small bar to open the filters (the sort and chips are inside the filters now) */}
-        <div className="md:hidden mb-4 flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3">
+        {/* Mobile Filter Bar */}
+        <div className="md:hidden mb-4 flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-2xs">
           <span className="text-xs font-extrabold text-slate-900">
             {sortedVehicles.length} {getCategoryTitle()} found
           </span>
           <button
             type="button"
             onClick={() => setShowFilters(!showFilters)}
-            className="relative flex items-center gap-1.5 px-3.5 py-2 text-white rounded-lg font-bold text-xs shadow-sm"
-            style={{ backgroundColor: NAVY }}
+            className="relative flex items-center gap-1.5 px-3.5 py-2 text-white rounded-lg font-bold text-xs shadow-xs"
+            style={{ backgroundColor: DARK_NAVY }}
           >
             <FaFilter className="text-[10px]" />
             <span>Filters</span>
@@ -675,15 +702,17 @@ const VehicleList = () => {
             />
           )}
 
-          {/* Left Filter Sidebar (sort, count and chosen filters are at the top) */}
+          {/* Left Filter Sidebar */}
           <aside
-            className={`${showFilters ? 'block fixed left-0 top-0 bottom-0 z-[45]' : 'hidden'} md:block md:sticky md:top-24 w-full max-w-[20rem] sm:w-[22rem] md:w-72 flex-shrink-0 self-start`}
+            className={`${showFilters ? 'block fixed left-0 top-0 bottom-0 z-[45]' : 'hidden'
+              } md:block md:sticky md:top-24 w-full max-w-[20rem] sm:w-[22rem] md:w-72 flex-shrink-0 self-start`}
           >
-            <div className="bg-white h-full md:h-auto rounded-none md:rounded-xl shadow-sm p-4 max-h-screen md:max-h-[calc(100vh-7rem)] overflow-y-auto border border-slate-200">
-              {/* Filters title on a navy bar */}
+            <div className="bg-white h-full md:h-auto rounded-none md:rounded-2xl shadow-xs p-4 max-h-screen md:max-h-[calc(100vh-7rem)] overflow-y-auto border border-slate-200/90">
               <div
-                className="flex justify-between items-center mb-4 rounded-lg px-4 py-3 text-white"
-                style={{ backgroundColor: NAVY }}
+                className="flex justify-between items-center mb-4 rounded-xl px-4 py-3 text-white"
+                style={{
+                  background: `linear-gradient(135deg, ${DARK_NAVY_DEEP} 0%, ${DARK_NAVY} 100%)`,
+                }}
               >
                 <div>
                   <h3 className="text-base font-display font-extrabold text-white">Filters</h3>
@@ -707,7 +736,7 @@ const VehicleList = () => {
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
-                    className="w-full pl-3 pr-8 py-2 border border-slate-200 rounded-lg bg-white text-xs font-semibold text-slate-800 focus:border-[#0B1739] focus:outline-none appearance-none"
+                    className="w-full pl-3 pr-8 py-2 border border-slate-200 rounded-lg bg-slate-50 focus:bg-white text-xs font-semibold text-slate-800 focus:border-[#071430] focus:outline-none appearance-none"
                   >
                     <option value="popularity">Popularity</option>
                     <option value="price-low">Price: Low to High</option>
@@ -720,9 +749,11 @@ const VehicleList = () => {
 
               {/* Chosen filters */}
               {activeChips.length > 0 && (
-                <div className="mb-4 rounded-lg border border-slate-200 bg-slate-50 p-2.5">
+                <div className="mb-4 rounded-xl border border-slate-200 bg-slate-50 p-2.5">
                   <div className="flex items-center justify-between mb-2">
-                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Chosen</h4>
+                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                      Chosen
+                    </h4>
                     <button
                       type="button"
                       onClick={clearAllFilters}
@@ -738,7 +769,7 @@ const VehicleList = () => {
                         type="button"
                         onClick={chip.clear}
                         className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-white text-[11px] font-bold transition hover:opacity-90"
-                        style={{ backgroundColor: NAVY }}
+                        style={{ backgroundColor: DARK_NAVY }}
                       >
                         <span>{chip.label}</span>
                         <FaTimes className="text-[9px]" />
@@ -765,7 +796,7 @@ const VehicleList = () => {
                       <span
                         className={`inline-block px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-all ${selectedBudget === option ? chipOn : chipOff
                           }`}
-                        style={selectedBudget === option ? { backgroundColor: NAVY } : undefined}
+                        style={selectedBudget === option ? { backgroundColor: DARK_NAVY } : undefined}
                       >
                         {option}
                       </span>
@@ -792,7 +823,9 @@ const VehicleList = () => {
                         <span
                           className={`block w-full px-1 py-1.5 rounded-md text-[11px] font-semibold text-center border transition-all ${selectedBodyType === type ? chipOn : chipOff
                             }`}
-                          style={selectedBodyType === type ? { backgroundColor: NAVY } : undefined}
+                          style={
+                            selectedBodyType === type ? { backgroundColor: DARK_NAVY } : undefined
+                          }
                         >
                           {type}
                         </span>
@@ -817,7 +850,9 @@ const VehicleList = () => {
                       <span
                         className={`inline-block px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-all ${selectedFuelType === type ? chipOn : chipOff
                           }`}
-                        style={selectedFuelType === type ? { backgroundColor: NAVY } : undefined}
+                        style={
+                          selectedFuelType === type ? { backgroundColor: DARK_NAVY } : undefined
+                        }
                       >
                         {type}
                       </span>
@@ -841,7 +876,9 @@ const VehicleList = () => {
                       <span
                         className={`inline-block px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-all ${selectedTransmission === trans ? chipOn : chipOff
                           }`}
-                        style={selectedTransmission === trans ? { backgroundColor: NAVY } : undefined}
+                        style={
+                          selectedTransmission === trans ? { backgroundColor: DARK_NAVY } : undefined
+                        }
                       >
                         {trans}
                       </span>
@@ -860,7 +897,7 @@ const VehicleList = () => {
                         type="checkbox"
                         checked={selectedFeatures.includes(feature)}
                         onChange={() => toggleFeature(feature)}
-                        className="w-3.5 h-3.5 rounded accent-[#0B1739]"
+                        className="w-3.5 h-3.5 rounded accent-[#071430]"
                       />
                       <span className="text-xs text-slate-600">{feature}</span>
                     </label>
@@ -885,7 +922,7 @@ const VehicleList = () => {
                       <span
                         className={`inline-block px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-all ${selectedMileage === option ? chipOn : chipOff
                           }`}
-                        style={selectedMileage === option ? { backgroundColor: NAVY } : undefined}
+                        style={selectedMileage === option ? { backgroundColor: DARK_NAVY } : undefined}
                       >
                         {option}
                       </span>
@@ -911,7 +948,9 @@ const VehicleList = () => {
                       <span
                         className={`block w-full px-1 py-1.5 rounded-md text-[11px] font-semibold text-center border transition-all ${selectedSeating === seating ? chipOn : chipOff
                           }`}
-                        style={selectedSeating === seating ? { backgroundColor: NAVY } : undefined}
+                        style={
+                          selectedSeating === seating ? { backgroundColor: DARK_NAVY } : undefined
+                        }
                       >
                         {seating}
                       </span>
@@ -920,7 +959,7 @@ const VehicleList = () => {
                 </div>
               </div>
 
-              {/* Brand (with logos) */}
+              {/* Brand */}
               <div className="mb-5">
                 <h4 className={groupTitle}>Brand</h4>
                 <div className="space-y-1 max-h-44 overflow-y-auto pr-1">
@@ -930,7 +969,7 @@ const VehicleList = () => {
                         type="checkbox"
                         checked={selectedBrand === brandName}
                         onChange={(e) => setSelectedBrand(e.target.checked ? brandName : '')}
-                        className="w-3.5 h-3.5 rounded accent-[#0B1739]"
+                        className="w-3.5 h-3.5 rounded accent-[#071430]"
                       />
                       <span className="w-6 h-6 rounded-full bg-white border border-slate-200 flex items-center justify-center p-0.5 overflow-hidden shrink-0">
                         <BrandLogo logo={getBrandLogo(vehicleType, brandName)} name={brandName} />
@@ -944,8 +983,8 @@ const VehicleList = () => {
               <button
                 type="button"
                 onClick={clearAllFilters}
-                className="w-full bg-white py-2.5 px-4 rounded-lg font-bold text-xs border border-slate-200 transition-all hover:bg-slate-50"
-                style={{ color: NAVY }}
+                className="w-full bg-white py-2.5 px-4 rounded-xl font-bold text-xs border border-slate-200 transition-all hover:bg-slate-50"
+                style={{ color: DARK_NAVY }}
               >
                 Reset Filters
               </button>
@@ -956,14 +995,18 @@ const VehicleList = () => {
           <div className="flex-1 min-w-0">
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
               {sortedVehicles.length === 0 ? (
-                <div className="col-span-full bg-white rounded-xl shadow-sm p-8 md:p-14 text-center border border-slate-200">
-                  <p className="text-lg font-bold text-slate-900 mb-1">No vehicles match your filters</p>
-                  <p className="text-xs md:text-sm text-slate-500 mb-5">Try widening your budget or clearing a few filters.</p>
+                <div className="col-span-full bg-white rounded-2xl shadow-xs p-8 md:p-14 text-center border border-slate-200">
+                  <p className="text-lg font-bold text-slate-900 mb-1">
+                    No vehicles match your filters
+                  </p>
+                  <p className="text-xs md:text-sm text-slate-500 mb-5">
+                    Try widening your budget or clearing a few filters.
+                  </p>
                   <button
                     type="button"
                     onClick={clearAllFilters}
-                    className="px-6 py-2.5 text-white rounded-lg font-bold text-xs md:text-sm"
-                    style={{ backgroundColor: NAVY }}
+                    className="px-6 py-2.5 text-white rounded-xl font-bold text-xs md:text-sm"
+                    style={{ backgroundColor: DARK_NAVY }}
                   >
                     Reset Filters
                   </button>
@@ -980,7 +1023,7 @@ const VehicleList = () => {
                   return (
                     <article
                       key={vehicle.id}
-                      className="bg-white rounded-lg shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden group border border-slate-200 hover:border-[#0B1739]/40 flex flex-col h-full"
+                      className="bg-white rounded-2xl shadow-xs hover:shadow-md transition-all duration-300 overflow-hidden group border border-slate-200/90 hover:border-[#071430]/40 flex flex-col h-full"
                     >
                       {/* Picture with rating, fuel type and wishlist */}
                       <div className="relative bg-slate-100 aspect-[16/10] overflow-hidden">
@@ -992,15 +1035,17 @@ const VehicleList = () => {
                           />
                         </Link>
 
-                        <div className="absolute top-2 left-2 flex items-center gap-1 bg-white/95 rounded-md px-2 py-0.5 shadow-sm">
-                          <FaStar className="text-yellow-400 text-[9px]" />
-                          <span className="text-[10px] font-bold text-slate-900">{vehicle.rating}</span>
+                        <div className="absolute top-2 left-2 flex items-center gap-1 bg-white/95 rounded-lg px-2 py-0.5 shadow-2xs">
+                          <FaStar className="text-amber-400 text-[9px]" />
+                          <span className="text-[10px] font-bold text-slate-900">
+                            {vehicle.rating}
+                          </span>
                         </div>
 
                         <div className="absolute top-2 right-2 flex items-center gap-1.5">
                           <span
-                            className="rounded-md px-2 py-0.5 text-[9px] font-bold text-white uppercase tracking-wide"
-                            style={{ backgroundColor: `${NAVY}D9` }}
+                            className="rounded-lg px-2 py-0.5 text-[9px] font-bold text-white uppercase tracking-wide"
+                            style={{ backgroundColor: DARK_NAVY }}
                           >
                             {vehicle.fuelType}
                           </span>
@@ -1020,7 +1065,9 @@ const VehicleList = () => {
                               })
                             }
                             aria-label="Wishlist"
-                            className={`w-7 h-7 rounded-md flex items-center justify-center shadow-sm transition-colors ${wishlisted ? 'bg-red-100 text-red-600' : 'bg-white/95 text-slate-600 hover:text-red-600'
+                            className={`w-7 h-7 rounded-lg flex items-center justify-center shadow-2xs transition-colors ${wishlisted
+                              ? 'bg-red-100 text-red-600'
+                              : 'bg-white/95 text-slate-600 hover:text-red-600'
                               }`}
                           >
                             <FaHeart className="text-[11px]" />
@@ -1029,54 +1076,94 @@ const VehicleList = () => {
                       </div>
 
                       {/* Card Body */}
-                      <div className="flex flex-col flex-1 p-3 md:p-4">
+                      <div className="flex flex-col flex-1 p-3.5 md:p-4">
                         <Link to={detailTo}>
                           <h3 className="text-xs sm:text-sm md:text-base font-display font-extrabold text-slate-900 group-hover:underline truncate">
                             {vehicle.name}
                           </h3>
                         </Link>
 
-                        {/* Brand logo and brand name under the vehicle name */}
                         <div className="mt-1 mb-1.5 flex items-center gap-1.5">
                           <span className="w-5 h-5 rounded-full bg-white border border-slate-200 flex items-center justify-center p-0.5 overflow-hidden shrink-0">
-                            <BrandLogo logo={getBrandLogo(vehicleType, vehicle.brand)} name={vehicle.brand} />
+                            <BrandLogo
+                              logo={getBrandLogo(vehicleType, vehicle.brand)}
+                              name={vehicle.brand}
+                            />
                           </span>
-                          <span className="text-[10px] md:text-xs text-slate-500 font-medium">{vehicle.brand}</span>
+                          <span className="text-[10px] md:text-xs text-slate-500 font-medium">
+                            {vehicle.brand}
+                          </span>
                         </div>
 
-                        <p className="text-sm md:text-lg font-extrabold mb-3" style={{ color: NAVY }}>
+                        <p
+                          className="text-sm md:text-lg font-extrabold mb-3"
+                          style={{ color: DARK_NAVY }}
+                        >
                           {displayPrice}
                         </p>
 
                         {/* 2x2 key specs */}
                         <div className="grid grid-cols-2 gap-1.5 mb-3.5">
-                          <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-100 rounded-md px-2 py-1.5 min-w-0">
-                            <FaTachometerAlt className="text-[10px] flex-shrink-0" style={{ color: NAVY }} />
-                            <span className="text-[10px] md:text-[11px] font-bold text-slate-700 truncate">{vehicle.mileage}</span>
+                          <div
+                            className="flex items-center gap-1.5 border border-slate-100 rounded-lg px-2 py-1.5 min-w-0"
+                            style={{ backgroundColor: SOFT_ICE }}
+                          >
+                            <FaTachometerAlt
+                              className="text-[10px] flex-shrink-0"
+                              style={{ color: DARK_NAVY }}
+                            />
+                            <span className="text-[10px] md:text-[11px] font-bold text-slate-700 truncate">
+                              {vehicle.mileage}
+                            </span>
                           </div>
-                          <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-100 rounded-md px-2 py-1.5 min-w-0">
-                            <FaGasPump className="text-[10px] flex-shrink-0" style={{ color: NAVY }} />
-                            <span className="text-[10px] md:text-[11px] font-bold text-slate-700 truncate">{vehicle.engine}</span>
+                          <div
+                            className="flex items-center gap-1.5 border border-slate-100 rounded-lg px-2 py-1.5 min-w-0"
+                            style={{ backgroundColor: SOFT_ICE }}
+                          >
+                            <FaGasPump
+                              className="text-[10px] flex-shrink-0"
+                              style={{ color: DARK_NAVY }}
+                            />
+                            <span className="text-[10px] md:text-[11px] font-bold text-slate-700 truncate">
+                              {vehicle.engine}
+                            </span>
                           </div>
-                          <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-100 rounded-md px-2 py-1.5 min-w-0">
-                            <FaCogs className="text-[10px] flex-shrink-0" style={{ color: NAVY }} />
-                            <span className="text-[10px] md:text-[11px] font-bold text-slate-700 truncate">{vehicle.transmission}</span>
+                          <div
+                            className="flex items-center gap-1.5 border border-slate-100 rounded-lg px-2 py-1.5 min-w-0"
+                            style={{ backgroundColor: SOFT_ICE }}
+                          >
+                            <FaCogs
+                              className="text-[10px] flex-shrink-0"
+                              style={{ color: DARK_NAVY }}
+                            />
+                            <span className="text-[10px] md:text-[11px] font-bold text-slate-700 truncate">
+                              {vehicle.transmission}
+                            </span>
                           </div>
-                          <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-100 rounded-md px-2 py-1.5 min-w-0">
-                            <FaUserFriends className="text-[10px] flex-shrink-0" style={{ color: NAVY }} />
-                            <span className="text-[10px] md:text-[11px] font-bold text-slate-700 truncate">{vehicle.seating}</span>
+                          <div
+                            className="flex items-center gap-1.5 border border-slate-100 rounded-lg px-2 py-1.5 min-w-0"
+                            style={{ backgroundColor: SOFT_ICE }}
+                          >
+                            <FaUserFriends
+                              className="text-[10px] flex-shrink-0"
+                              style={{ color: DARK_NAVY }}
+                            />
+                            <span className="text-[10px] md:text-[11px] font-bold text-slate-700 truncate">
+                              {vehicle.seating}
+                            </span>
                           </div>
                         </div>
 
                         {/* Actions */}
-                        <div className="mt-auto flex flex-col sm:flex-row gap-1.5 pt-2.5 border-t border-slate-100">
+                        <div className="mt-auto flex w-full flex-col sm:flex-row gap-1.5 pt-2.5 border-t border-slate-100">
                           <Link
                             to={detailTo}
-                            className="flex-1 inline-flex justify-center items-center text-white py-2 px-3 rounded-md font-bold text-[11px] md:text-xs transition hover:opacity-90"
-                            style={{ backgroundColor: NAVY }}
+                            className="flex-1 min-w-0 inline-flex justify-center items-center whitespace-nowrap text-white py-2 px-2.5 rounded-xl font-bold text-[11px] md:text-xs transition hover:opacity-95"
+                            style={{ backgroundColor: DARK_NAVY }}
                           >
                             View Offers
                           </Link>
+
                           {catalogKey && (
                             <button
                               type="button"
@@ -1084,10 +1171,10 @@ const VehicleList = () => {
                                 if (!inList && canAdd) add(catalogKey)
                                 window.location.href = '/compare'
                               }}
-                              className="inline-flex justify-center items-center gap-1 border border-slate-200 py-2 px-3 rounded-md font-bold text-[11px] md:text-xs hover:bg-slate-50 transition-colors"
-                              style={{ color: NAVY }}
+                              className="flex-1 min-w-0 inline-flex justify-center items-center gap-1 whitespace-nowrap border border-slate-200 py-2 px-2.5 rounded-xl font-bold text-[11px] md:text-xs hover:bg-slate-50 transition-colors"
+                              style={{ color: DARK_NAVY }}
                             >
-                              <FaBalanceScale className="text-[10px]" />
+                              <FaBalanceScale className="text-[10px] shrink-0" />
                               <span>{inList ? 'Added' : 'Compare'}</span>
                             </button>
                           )}
@@ -1106,8 +1193,8 @@ const VehicleList = () => {
                   type="button"
                   onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
                   disabled={currentPage === 1}
-                  className="px-4 py-2 border border-slate-200 bg-white rounded-lg disabled:opacity-40 hover:bg-slate-50 transition-all font-bold text-xs md:text-sm"
-                  style={{ color: NAVY }}
+                  className="px-4 py-2 border border-slate-200 bg-white rounded-xl disabled:opacity-40 hover:bg-slate-50 transition-all font-bold text-xs md:text-sm"
+                  style={{ color: DARK_NAVY }}
                 >
                   Prev
                 </button>
@@ -1116,11 +1203,15 @@ const VehicleList = () => {
                     key={page}
                     type="button"
                     onClick={() => setCurrentPage(page)}
-                    className={`w-10 h-10 rounded-lg transition-all font-bold text-xs md:text-sm ${currentPage === page
-                        ? 'text-white shadow-sm'
-                        : 'border border-slate-200 bg-white hover:bg-slate-50'
+                    className={`w-10 h-10 rounded-xl transition-all font-bold text-xs md:text-sm ${currentPage === page
+                      ? 'text-white shadow-xs'
+                      : 'border border-slate-200 bg-white hover:bg-slate-50'
                       }`}
-                    style={currentPage === page ? { backgroundColor: NAVY } : { color: NAVY }}
+                    style={
+                      currentPage === page
+                        ? { backgroundColor: DARK_NAVY }
+                        : { color: DARK_NAVY }
+                    }
                   >
                     {page}
                   </button>
@@ -1129,8 +1220,8 @@ const VehicleList = () => {
                   type="button"
                   onClick={() => setCurrentPage((prev) => prev + 1)}
                   disabled={currentPage === 3}
-                  className="px-4 py-2 border border-slate-200 bg-white rounded-lg disabled:opacity-40 hover:bg-slate-50 transition-all font-bold text-xs md:text-sm"
-                  style={{ color: NAVY }}
+                  className="px-4 py-2 border border-slate-200 bg-white rounded-xl disabled:opacity-40 hover:bg-slate-50 transition-all font-bold text-xs md:text-sm"
+                  style={{ color: DARK_NAVY }}
                 >
                   Next
                 </button>
