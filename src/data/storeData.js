@@ -31,10 +31,10 @@ const AREAS = {
 }
 
 const BRANDS_BY_CATEGORY = {
-  Bike: ['Hero', 'Honda', 'Bajaj', 'TVS'],
-  Car: ['Maruti', 'Hyundai', 'Tata', 'Mahindra', 'Toyota'],
-  Tractor: ['Mahindra', 'John Deere', 'Sonalika'],
-  EV: ['Ather', 'Ola Electric'],
+  Bike: ['Hero', 'Honda', 'Bajaj', 'TVS', 'Yamaha', 'Royal Enfield'],
+  Car: ['Maruti', 'Hyundai', 'Tata', 'Mahindra', 'Toyota', 'Skoda'],
+  Tractor: ['Mahindra', 'John Deere', 'Sonalika', 'Escorts'],
+  EV: ['Ather', 'Ola Electric', 'MG', 'Tata'],
 }
 
 export const BRAND_LOGOS = {
@@ -42,15 +42,20 @@ export const BRAND_LOGOS = {
   Honda: 'https://logos-world.net/wp-content/uploads/2020/05/Honda-Logo.png',
   Bajaj: 'https://logos-world.net/wp-content/uploads/2020/11/Bajaj-Logo.png',
   TVS: 'https://logos-world.net/wp-content/uploads/2020/11/TVS-Logo.png',
+  Yamaha: 'https://logos-world.net/wp-content/uploads/2020/05/Yamaha-Logo.png',
+  'Royal Enfield': 'https://logos-world.net/wp-content/uploads/2020/11/Royal-Enfield-Logo.png',
   Maruti: 'https://logos-world.net/wp-content/uploads/2020/11/Maruti-Suzuki-Logo.png',
   Hyundai: 'https://logos-world.net/wp-content/uploads/2020/05/Hyundai-Logo.png',
   Tata: 'https://logos-world.net/wp-content/uploads/2020/11/Tata-Logo.png',
   Mahindra: 'https://logos-world.net/wp-content/uploads/2020/11/Mahindra-Logo.png',
   Toyota: 'https://logos-world.net/wp-content/uploads/2020/05/Toyota-Logo.png',
+  Skoda: 'https://logos-world.net/wp-content/uploads/2020/05/Skoda-Logo.png',
   'John Deere': 'https://logos-world.net/wp-content/uploads/2020/11/John-Deere-Logo.png',
   Sonalika: 'https://logos-world.net/wp-content/uploads/2020/11/Sonalika-Logo.png',
+  Escorts: 'https://logos-world.net/wp-content/uploads/2020/11/Escorts-Logo.png',
   Ather: 'https://logos-world.net/wp-content/uploads/2020/11/Ather-Logo.png',
   'Ola Electric': 'https://logos-world.net/wp-content/uploads/2020/11/Ola-Logo.png',
+  MG: 'https://logos-world.net/wp-content/uploads/2020/11/MG-Logo.png',
 }
 
 const SHOWROOM_IMAGES = {
@@ -66,6 +71,8 @@ const STORE_TYPE_LABEL = {
   Tractor: 'Dealer',
   EV: 'Experience Center',
 }
+
+const PRIMARY_CITIES = ['Ahmedabad', 'Surat', 'Mumbai', 'Delhi', 'Bangalore', 'Pune', 'Vadodara', 'Rajkot']
 
 function slugify(text) {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
@@ -143,20 +150,25 @@ function buildStore(brand, category, city, area, index) {
   }
 }
 
+function buildStoresForBrandAndCategory(brand, category) {
+  const stores = []
+  PRIMARY_CITIES.forEach((city) => {
+    const areas = AREAS[city] || AREAS.Ahmedabad
+    const count = city === 'Ahmedabad' ? 3 : 2
+    for (let i = 0; i < count; i++) {
+      stores.push(buildStore(brand, category, city, areas[i % areas.length], i))
+    }
+  })
+  return stores
+}
+
 /** Generate mock stores for every brand × city combination. */
 function generateAllStores() {
   const stores = []
-  const primaryCities = ['Ahmedabad', 'Surat', 'Mumbai', 'Delhi', 'Bangalore', 'Pune', 'Vadodara', 'Rajkot']
 
   Object.entries(BRANDS_BY_CATEGORY).forEach(([category, brands]) => {
     brands.forEach((brand) => {
-      primaryCities.forEach((city) => {
-        const areas = AREAS[city] || AREAS.Ahmedabad
-        const count = city === 'Ahmedabad' ? 3 : 2
-        for (let i = 0; i < count; i++) {
-          stores.push(buildStore(brand, category, city, areas[i % areas.length], i))
-        }
-      })
+      stores.push(...buildStoresForBrandAndCategory(brand, category))
     })
   })
 
@@ -166,9 +178,12 @@ function generateAllStores() {
 const ALL_STORES = generateAllStores()
 
 export function getStoresForBrand(brand, category) {
-  return ALL_STORES.filter(
-    (s) => s.brand.toLowerCase() === brand.toLowerCase() && s.category === category
+  if (!brand) return []
+  const matched = ALL_STORES.filter(
+    (s) => s.brand.toLowerCase() === brand.toLowerCase() && (!category || s.category === category)
   )
+  if (matched.length > 0) return matched
+  return buildStoresForBrandAndCategory(brand, category || 'Car')
 }
 
 export function getCitiesWithStores(stores) {

@@ -36,7 +36,8 @@ const BrandSection = () => {
   ]
 
   return (
-    <section className="py-8 md:py-12 bg-gradient-to-br from-white via-blue-50 to-gray-50 rounded-2xl my-6 md:my-8">
+    <section className="py-8 md:py-12 bg-gradient-to-br from-blue-50 via-blue-50 to-gray-100 rounded-2xl my-6 md:my-8">
+  
       <div className="container mx-auto px-4">
         <div className="text-center mb-6 md:mb-8">
           <h2 className="text-h1-lg md:text-4xl text-primary-blue mb-3 md:mb-4 font-display font-bold">Why Choose Auto Bazar?</h2>

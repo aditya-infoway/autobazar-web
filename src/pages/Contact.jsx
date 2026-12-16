@@ -36,7 +36,7 @@ const Contact = () => {
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white">
       <Header />
 
-      <main className="container mx-auto px-4 py-6 md:py-10 max-w-[1400px]">
+      <main className="container mx-auto px-4 py-6 max-w-[1400px]">
         {/* Matched Navy Hero Banner */}
         <section
           className="relative min-h-[240px] sm:min-h-[260px] overflow-hidden rounded-2xl sm:rounded-3xl border border-[#091B33] px-6 py-9 sm:px-10 sm:py-11 shadow-md mb-8 flex flex-col justify-center text-white"

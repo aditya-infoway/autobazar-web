@@ -37,7 +37,6 @@ const CategoryImages = () => {
   ]
 
   return (
-    // The background color and spacing come from the band in Home.jsx
     <section>
       <div className="container mx-auto px-2 sm:px-4">
         <div className="text-center mb-6 md:mb-8">
@@ -47,7 +46,6 @@ const CategoryImages = () => {
           </p>
         </div>
 
-        {/* 2 cards per row on phones and tablets, 4 on large screens */}
         <div className="grid grid-cols-2 gap-2.5 sm:gap-5 lg:grid-cols-4">
           {categories.map((category, index) => (
             <motion.div
@@ -56,13 +54,13 @@ const CategoryImages = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-48px' }}
               transition={{ duration: 0.45, delay: index * 0.06, ease: [0.25, 0.46, 0.45, 0.94] }}
+              className="h-full"
             >
-              {/* Card style: white card, picture on top, details, black button at the bottom */}
               <Link
                 to={`/vehicles?type=${category.type}`}
-                className="group block overflow-hidden rounded-xl border border-slate-200 bg-white shadow-elevated transition-all duration-300 hover:-translate-y-1 hover:border-primary-blue/30 hover:shadow-elevated-lg sm:rounded-2xl"
+                className="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-elevated transition-all duration-300 hover:-translate-y-1 hover:border-primary-blue/30 hover:shadow-elevated-lg sm:rounded-2xl"
               >
-                <div className="relative h-28 overflow-hidden bg-slate-100 sm:h-48">
+                <div className="relative h-28 shrink-0 overflow-hidden bg-slate-100 sm:h-48">
                   <SafeImage
                     src={category.image}
                     alt=""
@@ -70,11 +68,11 @@ const CategoryImages = () => {
                   />
                 </div>
 
-                <div className="p-3 sm:p-4">
+                <div className="flex flex-1 flex-col p-3 sm:p-4">
                   <h3 className="font-display text-sm font-bold text-slate-900 sm:text-xl">
                     {category.name}
                   </h3>
-                  <p className="mt-0.5 line-clamp-1 text-[11px] text-slate-500 sm:line-clamp-2 sm:text-sm">
+                  <p className="mt-0.5 line-clamp-1 text-[11px] text-slate-500 sm:line-clamp-2 sm:min-h-[2.5rem] sm:text-sm">
                     {category.description}
                   </p>
 
@@ -87,7 +85,7 @@ const CategoryImages = () => {
                     </p>
                   </div>
 
-                  <span className="mt-3 flex min-h-9 items-center justify-center gap-2 rounded-lg bg-slate-950 px-3 text-xs font-bold text-white transition-colors group-hover:bg-primary-blue sm:min-h-11 sm:text-sm">
+                  <span className="mt-auto pt-3 flex min-h-9 items-center justify-center gap-2 rounded-lg bg-slate-950 px-3 text-xs font-bold text-white transition-colors group-hover:bg-primary-blue sm:min-h-11 sm:text-sm">
                     Explore {category.name}
                     <FaArrowRight aria-hidden="true" className="text-[10px] sm:text-xs" />
                   </span>
